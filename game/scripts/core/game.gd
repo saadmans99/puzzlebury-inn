@@ -60,6 +60,8 @@ func _ready() -> void:
 	if debug_args.has("level"):
 		current = clampi(int(debug_args["level"]) - 1, 0, maxi(0, pack().size() - 1))
 		get_tree().change_scene_to_file.call_deferred(ROOMS[current_type]["scene"])
+	if debug_args.has("daily"):
+		start_daily.call_deferred()
 	if debug_args.has("shot"):
 		get_tree().create_timer(float(debug_args.get("wait", "1.5"))).timeout.connect(_debug_shot)
 
@@ -80,7 +82,7 @@ func pack(type := "") -> Array:
 
 
 func level_data() -> Dictionary:
-	return pack()[current]
+	return daily_level if is_daily else pack()[current]
 
 
 func room_name(type := "") -> String:
@@ -100,6 +102,12 @@ func is_unlocked(type: String, i: int) -> bool:
 
 
 func record_result(s: int) -> void:
+	if is_daily:
+		var daily: Dictionary = _save.get("daily", {})
+		daily[today()] = maxi(s, int(daily.get(today(), 0)))
+		_save["daily"] = daily
+		_write_save()
+		return
 	var id := level_id(current_type, current)
 	if s > int(_save["stars"].get(id, 0)):
 		_save["stars"][id] = s
@@ -107,7 +115,97 @@ func record_result(s: int) -> void:
 
 
 func has_next() -> bool:
-	return current + 1 < pack().size()
+	return not is_daily and current + 1 < pack().size()
+
+
+# --- Floors of the inn -------------------------------------------------------------
+
+## Ground floor first. A floor opens once the player has collected `stars` in total.
+const FLOORS := [
+	{"name": "Ground floor", "rooms": ["fibbing", "seating"], "stars": 0},
+	{"name": "First floor", "rooms": ["library", "lock"], "stars": 12},
+]
+
+
+func total_stars() -> int:
+	var n := 0
+	for v in _save["stars"].values():
+		n += int(v)
+	return n
+
+
+func room_stars(type: String) -> int:
+	var n := 0
+	for i in pack(type).size():
+		n += stars(type, i)
+	return n
+
+
+func floor_unlocked(f: int) -> bool:
+	return total_stars() >= int(FLOORS[f]["stars"])
+
+
+# --- Daily puzzle --------------------------------------------------------------------
+
+var is_daily := false
+var daily_level := {}
+
+
+func today() -> String:
+	return Time.get_date_string_from_system()
+
+
+## Each day picks a room in turn and generates a fresh puzzle from the date.
+func daily_type() -> String:
+	var day := int(Time.get_unix_time_from_system() / 86400.0)
+	var rooms := ROOMS.keys()
+	return rooms[day % rooms.size()]
+
+
+func daily_done() -> bool:
+	return _save.get("daily", {}).has(today())
+
+
+## Days in a row with a solved daily puzzle (ending today or yesterday).
+func daily_streak() -> int:
+	var done: Dictionary = _save.get("daily", {})
+	var t := Time.get_unix_time_from_system()
+	var n := 0
+	var offset := 0 if done.has(today()) else 1
+	while true:
+		var key := Time.get_date_string_from_unix_time(int(t) - (n + offset) * 86400)
+		if not done.has(key):
+			break
+		n += 1
+	return n
+
+
+func start_daily() -> void:
+	current_type = daily_type()
+	current = 0
+	daily_level = Daily.make(current_type, hash(today()))
+	is_daily = true
+	_change(ROOMS[current_type]["scene"])
+
+
+# --- Settings ------------------------------------------------------------------------
+
+func haptics_on() -> bool:
+	return bool(_save.get("settings", {}).get("haptics", true))
+
+
+func set_haptics(on: bool) -> void:
+	var st: Dictionary = _save.get("settings", {})
+	st["haptics"] = on
+	_save["settings"] = st
+	_write_save()
+
+
+## Forget all stars and daily results (settings are kept).
+func reset_progress() -> void:
+	var st: Dictionary = _save.get("settings", {})
+	_save = {"version": SAVE_VERSION, "stars": {}, "settings": st}
+	_write_save()
 
 
 func _load() -> void:
@@ -137,10 +235,12 @@ func _write_save() -> void:
 # --- Navigation --------------------------------------------------------------
 
 func goto_menu() -> void:
+	is_daily = false
 	_change(MENU_SCENE)
 
 
 func goto_level(type: String, i: int) -> void:
+	is_daily = false
 	current_type = type
 	current = i
 	_change(ROOMS[type]["scene"])
@@ -167,7 +267,7 @@ func _change(path: String) -> void:
 # --- Feel --------------------------------------------------------------------
 
 func buzz(ms := 12) -> void:
-	if OS.has_feature("mobile"):
+	if OS.has_feature("mobile") and haptics_on():
 		Input.vibrate_handheld(ms, 0.5)
 
 

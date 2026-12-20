@@ -25,3 +25,9 @@
 - Any seating that makes everyone happy wins; early/mid levels have 2 valid seatings, hard ones 1.
 - Drop zone ~40% bigger (and counts the finger position too).
 - Hints: 1 think (where/how to reason), 2 nudge (glowing candidate seats or the key wish), 3 reveal one guest.
+
+## Built while user play-tests (2026-12-21) - please check these too
+- Phase 2: Lobby ("Who's fibbing?": 8 levels) and Safe ("Crack the code": 8 levels), shared screen base.
+- Phase 3: Library (number/shape patterns + riddles: 12 levels), inn map menu (ground floor: Lobby, Dining Room;
+  first floor: Library, Safe - opens at 12 stars), daily puzzle (rotates rooms, streak), settings (vibration, reset).
+- Win screen fix from issues/ (guests drew over the panel).

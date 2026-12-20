@@ -66,6 +66,8 @@ func _setup() -> void:
 
 
 func _title() -> String:
+	if Game.is_daily:
+		return "Daily " + Game.room_name()
 	return Game.room_name() + " %d" % (Game.current + 1)
 
 
@@ -483,7 +485,7 @@ func _show_win_panel(s: int) -> void:
 		buttons.add_child(next_btn)
 	else:
 		var done := Label.new()
-		done.text = "That's every %s puzzle for now!" % Game.room_name()
+		done.text = "A new daily puzzle comes tomorrow!" if Game.is_daily else "That's every %s puzzle for now!" % Game.room_name()
 		done.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		box.add_child(done)
 

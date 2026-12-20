@@ -43,6 +43,12 @@ func _draw() -> void:
 			draw_arc(c, 20 * s, -PI * 0.35, PI * 1.35, 24, ink, w, true)
 			var tip := c + Vector2(cos(-PI * 0.35), sin(-PI * 0.35)) * 20 * s
 			draw_colored_polygon(PackedVector2Array([tip + Vector2(-10, -9) * s, tip + Vector2(10, -2) * s, tip + Vector2(-2, 12) * s]), ink)
+		"gear":
+			draw_circle(c, 22 * s, ink)
+			for k in 8:
+				var a := TAU * k / 8.0
+				draw_line(c + Vector2(cos(a), sin(a)) * 18 * s, c + Vector2(cos(a), sin(a)) * 30 * s, ink, 9 * s, true)
+			draw_circle(c, 9 * s, Palette.CARD)
 		"hint":
 			var bulb := c + Vector2(0, -6) * s
 			draw_colored_polygon(DrawUtil.ellipse(bulb, 19 * s, 19 * s), Palette.STAR)
