@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 2 / step 2.5 (Code Lock screen)
-**Next action:** scripts/puzzles/lock/{lock_view.gd, dial.gd, note_pad.gd, lock_screen.gd}, scenes/puzzles/lock.tscn; desktop shots
+**Current step:** Phase 3 / step 3.1 (pattern puzzle logic)  [Phase 1 round 1 + Phase 2 builds await user play-test]
+**Next action:** scripts/puzzles/pattern/pattern_puzzle.gd + generator + tests
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -43,8 +43,15 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 2.4 Code Lock logic: clues (guess feedback, sum, even/odd, compare, contains), solver, generator, grading, tests  (8 levels baked: 3->4 digits, scores 26..78; tests 16/16)
 - [x] 2.5 Code Lock screen (Safe): padlock with dials, clue notes, digit notes pad, Try, 3-tier hints, open animation  (shots k01, k02, k08h2, k05win)
 - [x] 2.6 Bake ~8 ramped levels per new type; tests green  (seating 12, lobby 8, safe 8)
-- [ ] 2.7 Desktop screenshots of every screen; APK built; hand back (GATE: user plays all three types)
-## Phase 3: Riddles/patterns + game shell  [not started]
+- [~] 2.7 Desktop screenshots of every screen; APK built; hand back (GATE: user plays all three types)  (APK built 2026-12-21; phone not connected: user runs deploy.cmd; GATE pending user play)
+## Phase 3: Riddles/patterns + game shell  (started 2026-12-21 while user play-tests)
+- [ ] 3.1 Pattern puzzle logic ("Library"): number sequences + symbol sequences, multiple choice, rule families, distractors, generator, tests
+- [ ] 3.2 Riddle puzzle logic: original inn-themed riddle bank, letter-tile answers with decoy letters, tests
+- [ ] 3.3 Library screen (both kinds) on PuzzleScreen: choices / letter tiles, 3-tier hints, win
+- [ ] 3.4 Inn map: floors x rooms replaces the flat menu; floors unlock by total stars
+- [ ] 3.5 Daily puzzle: date-seeded, random room, generated on device; streak count
+- [ ] 3.6 Settings: haptics on/off, reset progress, about/credits (OFL fonts, Godot MIT)
+- [ ] 3.7 Shots, tests, APK; GATE: user plays an early-game run
 ## Phase 4: Art, animation, sound polish  [not started]
 ## Phase 5: Content and balance  [not started]
 ## Phase 6: Hardening and compatibility (emulator matrix)  [not started]
