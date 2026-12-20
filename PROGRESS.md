@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 1 / step 1.10f (deploy round-1 build, hand back to user)
-**Next action:** deploy.cmd, then wait for user play-test feedback round 2
+**Current step:** Phase 2 / step 2.1 (shared PuzzleScreen base + level packs)  [Phase 1 round-1 build awaits user play-test]
+**Next action:** write scripts/puzzles/puzzle_screen.gd, move seating onto it, Game packs + menu sections; verify with desktop shots + tests
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -36,7 +36,14 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
   - [x] e. UI: guest cards w/ traits + reasons, 2-row tray, bigger catch radius, 3-tier hints (think / nudge / reveal) with badge  (verified with desktop shots: --level/--hint=N/--solve)
   - [~] f. Deploy, verify, hand back to user  (APK built 2026-12-21 01:43; phone was not connected: user runs deploy.cmd)
 - [ ] 1.9 GATE: user plays, feedback -> docs/FEEDBACK.md; tag phase-1-done
-## Phase 2: Puzzle engine + who's-fibbing + code lock  [not started]
+## Phase 2: Puzzle engine + who's-fibbing + code lock  (started 2026-12-21; user play-tests round 1 in parallel)
+- [ ] 2.1 Shared PuzzleScreen base (top bar, hint badge, cards, toast, win) + Game level packs per room + menu sections; seating moved onto it
+- [ ] 2.2 Who's Fibbing logic: incident, suspects in a row, statements (culprit / honesty / traits / positions), solver, generator, grading, tests
+- [ ] 2.3 Who's Fibbing screen (Lobby): statement cards w/ live consistency, tap = truth/fib, drag magnifier = accuse, 3-tier hints, win
+- [ ] 2.4 Code Lock logic: clues (guess feedback, sum, even/odd, compare, contains), solver, generator, grading, tests
+- [ ] 2.5 Code Lock screen (Safe): padlock with dials, clue notes, digit notes pad, Try, 3-tier hints, open animation
+- [ ] 2.6 Bake ~8 ramped levels per new type; tests green
+- [ ] 2.7 Desktop screenshots of every screen; APK built; hand back (GATE: user plays all three types)
 ## Phase 3: Riddles/patterns + game shell  [not started]
 ## Phase 4: Art, animation, sound polish  [not started]
 ## Phase 5: Content and balance  [not started]

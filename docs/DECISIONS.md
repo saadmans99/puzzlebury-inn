@@ -6,3 +6,4 @@
 - 2026-12-21: Tests use a tiny built-in runner (game/tests/run_tests.gd) instead of the GUT addon: no third-party dependency, same headless command. Can switch to GUT later if needed.
 - 2026-12-21: Fonts Nunito (body) + Fredoka (titles), SIL OFL 1.1, license files in game/art/fonts.
 - 2026-12-21: Seating levels are generated offline (random seating -> add true wishes until unique -> prune unneeded), then hand-picked by difficulty. Max 2 wishes per guest.
+- 2026-12-21: User play-tests round 1 slowly (solo dev) and asked to continue into Phase 2 meanwhile. Shared PuzzleScreen base first so later feedback applies to all puzzle types.
