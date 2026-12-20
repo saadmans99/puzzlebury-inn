@@ -1,8 +1,8 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 0 / step 0.8 (export debug APK)
-**Next action:** when SDK install finishes, verify packages (android sdk list), then 0.8 export APK via toolchain/scripts/deploy.ps1 -NoInstall
-**In-flight (STARTED, not finished):** STARTED 0.8 export debug APK (deploy.ps1 -NoInstall)
+**Current step:** Phase 0 / step 0.9 (phone: USB debugging; needs user)
+**Next action:** user enables Developer options + USB debugging on S22 Ultra and connects; check `adb devices`; then run deploy.ps1
+**In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
 
@@ -14,7 +14,7 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 0.5 Android SDK (cmdline-tools, platform-tools, build-tools, platform, NDK per Godot docs) in toolchain/android-sdk  (evidence: `adb --version`, `sdkmanager --list_installed`) -> installed via Android CLI: build-tools 36.1.0, platforms android-36, ndk 29.0.14206865, cmake 3.22.1, platform-tools 37.0.3 (evidence: `android sdk list`)
 - [x] 0.6 Godot editor settings -> toolchain JDK17 + android-sdk; debug keystore at toolchain/godot/editor_data/keystores/debug.keystore (alias androiddebugkey / pass android)
 - [x] 0.7 Create game/ project (placeholder name, Compatibility renderer, portrait 1080x1920, minSdk 24, arm64+armv7)  (evidence: headless --import OK)
-- [ ] 0.8 Hello scene with a test button; export debug APK to builds/debug
+- [x] 0.8 Hello scene with a test button; export debug APK to builds/debug  (evidence: builds/debug/puzzleproto-debug.apk 53 MB debug; aapt2: minSdk 24, target 36, arm64-v8a + armeabi-v7a, portrait)
 - [ ] 0.9 S22 Ultra: enable Developer options + USB debugging, `adb devices` lists it  (needs user)
 - [ ] 0.10 Install + run APK on S22 Ultra; one-command redeploy script toolchain/scripts/deploy.ps1
 - [ ] 0.11 Tag `phase-0-done`; update memory note
