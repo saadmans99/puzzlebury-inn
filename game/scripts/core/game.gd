@@ -21,6 +21,8 @@ const ROOMS := {
 		"scene": "res://scenes/puzzles/fibbing.tscn"},
 	"lock": {"name": "Safe", "blurb": "Crack the code", "file": "res://levels/lock.json",
 		"scene": "res://scenes/puzzles/lock.tscn"},
+	"library": {"name": "Library", "blurb": "Spot the pattern, solve the riddle", "file": "res://levels/library.json",
+		"scene": "res://scenes/puzzles/library.tscn"},
 }
 
 var packs := {}            # type -> Array of level dictionaries

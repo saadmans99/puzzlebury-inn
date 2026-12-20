@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 3 / step 3.3 (Library screen)  [USER: stop after Phase 3]
-**Next action:** scripts/puzzles/library/{library_view.gd, library_screen.gd}, ROOMS entry, scenes/puzzles/library.tscn
+**Current step:** Phase 3 / step 3.4 (inn map menu)  [USER: stop after Phase 3]
+**Next action:** rewrite scripts/ui/menu.gd as inn building (floors x rooms, star-gated), room sheet with level tiles
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -47,7 +47,7 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 ## Phase 3: Riddles/patterns + game shell  (started 2026-12-21 while user play-tests)
 - [x] 3.1 Pattern puzzle logic ("Library"): number sequences + symbol sequences, multiple choice, rule families, distractors, generator, tests
 - [x] 3.2 Riddle puzzle logic: original inn-themed riddle bank, letter-tile answers with decoy letters, tests  (20 riddles; 12 Library levels baked; tests 21/21)
-- [ ] 3.3 Library screen (both kinds) on PuzzleScreen: choices / letter tiles, 3-tier hints, win
+- [x] 3.3 Library screen (both kinds) on PuzzleScreen: choices / letter tiles, 3-tier hints, win  (shots b01, b08, b09h2, b11h2)
 - [ ] 3.4 Inn map: floors x rooms replaces the flat menu; floors unlock by total stars
 - [ ] 3.5 Daily puzzle: date-seeded, random room, generated on device; streak count
 - [ ] 3.6 Settings: haptics on/off, reset progress, about/credits (OFL fonts, Godot MIT)
