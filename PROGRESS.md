@@ -34,7 +34,7 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
   - [x] c. Logic engine (human-style deduction): grading difficulty, fast solution counting, multi-solution levels (any valid seating wins)
   - [x] d. Generator driven by personalities; 12 levels with smooth climb, head-scratchers at the end; tests  (12 levels, scores 6..87, what-ifs 0..3, 21 trait wishes; tests 7/7)
   - [x] e. UI: guest cards w/ traits + reasons, 2-row tray, bigger catch radius, 3-tier hints (think / nudge / reveal) with badge  (verified with desktop shots: --level/--hint=N/--solve)
-  - [ ] f. Deploy, verify, hand back to user
+  - [~] f. Deploy, verify, hand back to user  (APK built 2026-12-21 01:43; phone was not connected: user runs deploy.cmd)
 - [ ] 1.9 GATE: user plays, feedback -> docs/FEEDBACK.md; tag phase-1-done
 ## Phase 2: Puzzle engine + who's-fibbing + code lock  [not started]
 ## Phase 3: Riddles/patterns + game shell  [not started]

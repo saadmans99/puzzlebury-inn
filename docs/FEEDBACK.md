@@ -14,3 +14,14 @@
 5. Hints must not feed answers. 3 hints per level: hint 1 = make the player think the right way,
    hint 2 = nudge further, hint 3 = answer reveal is fine. Be clever, not literal.
 6. Dining room setting fine for now.
+
+### Round 1 changes made (build 0.0.1+r1, 2026-12-21)
+- 14 themed guests (Cap'n Barnacle, Smokey, Bob, Granny Purl, Count Fangsworth, Chilly, Chef Gusto, Sir Snooze,
+  DJ Wub, Duchess Dazzle, Boo, Whiskers, Achoo Archie, Inspector Hunch), each with costume, idle face, traits, personality.
+- Traits (loud, smelly, spooky, furry, frosty, fancy, dusty) + reasons on every personality wish.
+- New situations: lamps, plants, facing the window, same/other side, next-to-or-across, between, either/or,
+  neighbors on both sides, across from someone with a trait.
+- Logic engine grades difficulty like a person solves; 12 levels, scores 6 -> 87, last 4 need 1-3 "what-if" steps.
+- Any seating that makes everyone happy wins; early/mid levels have 2 valid seatings, hard ones 1.
+- Drop zone ~40% bigger (and counts the finger position too).
+- Hints: 1 think (where/how to reason), 2 nudge (glowing candidate seats or the key wish), 3 reveal one guest.
