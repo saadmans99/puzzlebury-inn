@@ -1,14 +1,14 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 0 / step 0.2 (record environment, then install tools)
-**Next action:** record existing tool versions in docs/ENVIRONMENT.md, then download Godot 4 (portable) into toolchain/godot
+**Current step:** Phase 0 / step 0.3 (download Godot 4)
+**Next action:** find latest Godot 4 stable (Windows + export templates), download to toolchain/installers, unzip to toolchain/godot
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
 
 ## Phase 0: Toolchain and "hello phone"
 - [x] 0.1 Create F:\PuzzleProto skeleton, README, PROGRESS, docs/PLAN.md copy, git init  (evidence: folder + `git log`)
-- [ ] 0.2 Record existing environment in docs/ENVIRONMENT.md
+- [x] 0.2 Record existing environment in docs/ENVIRONMENT.md
 - [ ] 0.3 Godot 4.x stable + export templates in toolchain/godot  (evidence: `godot --version`)
 - [ ] 0.4 JDK 17 in toolchain/jdk17  (evidence: `java -version`)
 - [ ] 0.5 Android SDK (cmdline-tools, platform-tools, build-tools, platform, NDK per Godot docs) in toolchain/android-sdk  (evidence: `adb --version`, `sdkmanager --list_installed`)
