@@ -1,0 +1,11 @@
+toolchain/godot/
+toolchain/jdk17/
+toolchain/android-sdk/
+toolchain/installers/
+builds/
+secrets/
+game/.godot/
+*.apk
+*.aab
+*.keystore
+*.jks
