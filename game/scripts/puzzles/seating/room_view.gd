@@ -11,13 +11,16 @@ var table_rect := Rect2()
 var window_rects: Array[Rect2] = []
 var fire_rect := Rect2()
 var tray_rect := Rect2()
+var seat_spacing := 200.0
+var lamp_xs: Array[float] = []     # x of each hanging lamp (lights its whole column)
+var lamp_top := 0.0                # where lamp cords start
 
 var hover_seat := -1:
 	set(v):
 		if v != hover_seat:
 			hover_seat = v
 			queue_redraw()
-var hint_seat := -1
+var hint_seats := PackedInt32Array()
 var hint_color := Color.WHITE
 var hint_pulse := 0.0:
 	set(v):
@@ -59,6 +62,8 @@ func _draw() -> void:
 
 	for r in window_rects:
 		_draw_window(r, u)
+	_draw_lamp_light(u)
+	_draw_plants(u, 0)
 	if fire_rect.size.x > 0:
 		_draw_fireplace(fire_rect, u)
 		_draw_fire_glow(u)
@@ -71,6 +76,8 @@ func _draw() -> void:
 	for i in seat_points.size():
 		if puzzle.seat_cells[i].y == 1:
 			_draw_stool(i, u)
+	_draw_plants(u, 1)
+	_draw_lamps(u)
 
 	_draw_tray(u)
 
@@ -160,7 +167,7 @@ func _draw_stool(i: int, u: float) -> void:
 	var ry := 13 * u
 	if i == hover_seat:
 		draw_colored_polygon(DrawUtil.ellipse(p, rx + 14 * u, ry + 10 * u), Color(1, 1, 1, 0.75))
-	if i == hint_seat:
+	if hint_seats.has(i):
 		var a := 0.35 + 0.45 * hint_pulse
 		draw_colored_polygon(DrawUtil.ellipse(p, rx + 18 * u, ry + 13 * u), Color(hint_color, a))
 		draw_polyline(DrawUtil.closed(DrawUtil.ellipse(p, rx + 18 * u, ry + 13 * u)), hint_color.darkened(0.3), 4.0, true)
@@ -177,3 +184,60 @@ func _draw_tray(u: float) -> void:
 	DrawUtil.shape(self, DrawUtil.rounded_rect(r, 40 * u), Palette.RUG, Palette.RUG_EDGE, 5.0)
 	var inner := r.grow(-14 * u)
 	draw_polyline(DrawUtil.closed(DrawUtil.rounded_rect(inner, 30 * u)), Palette.RUG_EDGE, 3.0, true)
+
+
+## Warm pools of light on the stools under each lamp.
+func _draw_lamp_light(u: float) -> void:
+	for i in seat_points.size():
+		if puzzle.seat_tags[i].has(SeatingPuzzle.TAG_LAMP):
+			var p := seat_points[i]
+			for k in 3:
+				draw_colored_polygon(DrawUtil.ellipse(p, (58 - k * 13) * u, (26 - k * 5) * u), Color(1.0, 0.92, 0.55, 0.12))
+
+
+## Hanging lamps: cord from the ceiling, a shade, a soft cone of light.
+func _draw_lamps(u: float) -> void:
+	var shade_y := wall_bottom - token_size * 0.62
+	for x in lamp_xs:
+		draw_line(Vector2(x, lamp_top), Vector2(x, shade_y - 14 * u), Palette.INK_SOFT, 3.0)
+		var cone := PackedVector2Array([Vector2(x - 16 * u, shade_y + 8 * u), Vector2(x + 16 * u, shade_y + 8 * u),
+			Vector2(x + 46 * u, shade_y + 70 * u), Vector2(x - 46 * u, shade_y + 70 * u)])
+		draw_colored_polygon(cone, Color(1.0, 0.93, 0.6, 0.13))
+		var shade := PackedVector2Array([Vector2(x - 8 * u, shade_y - 14 * u), Vector2(x + 8 * u, shade_y - 14 * u),
+			Vector2(x + 22 * u, shade_y + 8 * u), Vector2(x - 22 * u, shade_y + 8 * u)])
+		DrawUtil.shape(self, shade, Color("#7fbfa8"), Color("#4f8f78"), 3.0)
+		draw_circle(Vector2(x, shade_y + 9 * u), 6 * u, Color("#fff3b0"))
+
+
+## Potted plants beside their seats: end seats get the pot on the outer side,
+## middle seats behind (far row) or in front (near row).
+func _draw_plants(u: float, row: int) -> void:
+	for i in seat_points.size():
+		if not puzzle.seat_tags[i].has(SeatingPuzzle.TAG_PLANT) or puzzle.seat_cells[i].y != row:
+			continue
+		var p := seat_points[i]
+		var cell := puzzle.seat_cells[i]
+		var at := p
+		if puzzle.neighbors[i].size() < 2:
+			var outward := -1.0 if cell.x == 0 or not _has_seat(cell + Vector2i(-1, 0)) else 1.0
+			at = p + Vector2(outward * seat_spacing * 0.5, 10 * u)
+		else:
+			at = p + Vector2(0, -token_size * 0.55 if row == 0 else token_size * 0.25)
+		_plant(at, u)
+
+
+func _has_seat(cell: Vector2i) -> bool:
+	return puzzle.seat_cells.has(cell)
+
+
+func _plant(base: Vector2, u: float) -> void:
+	var leaf := Color("#6cbf7a")
+	var leaf_dark := Color("#3f8f55")
+	for k in [[-0.9, 30.0], [-0.35, 38.0], [0.25, 36.0], [0.85, 28.0]]:
+		var ang: float = -PI / 2 + k[0]
+		var tip: Vector2 = base + Vector2(cos(ang), sin(ang)) * k[1] * u - Vector2(0, 14 * u)
+		var mid: Vector2 = (base - Vector2(0, 14 * u)).lerp(tip, 0.55)
+		DrawUtil.shape(self, DrawUtil.ellipse(mid, k[1] * 0.5 * u, 6.5 * u, ang), leaf, leaf_dark, 2.5)
+	var pot := PackedVector2Array([base + Vector2(-14, -16) * u, base + Vector2(14, -16) * u, base + Vector2(10, 6) * u, base + Vector2(-10, 6) * u])
+	DrawUtil.shape(self, pot, Color("#d9825b"), Color("#a85a3a"), 3.0)
+	draw_rect(Rect2(base + Vector2(-16, -20) * u, Vector2(32, 6) * u), Color("#c97350"))

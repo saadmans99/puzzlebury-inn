@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 1 / step 1.10e (UI: cards with traits, 2-row tray, catch radius, 3-tier hints)
-**Next action:** update seating_screen.gd + room_view.gd (lamps/plants/multi hint seats) + menu.gd (cast parade, 12 tiles); then desktop screenshots
+**Current step:** Phase 1 / step 1.10f (deploy round-1 build, hand back to user)
+**Next action:** deploy.cmd, then wait for user play-test feedback round 2
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -33,7 +33,7 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
   - [x] b. Rules: traits + new situations (lamp, plant, facing window, same/other side, near, between, either, crowd, not-across, trait wishes) with reasons
   - [x] c. Logic engine (human-style deduction): grading difficulty, fast solution counting, multi-solution levels (any valid seating wins)
   - [x] d. Generator driven by personalities; 12 levels with smooth climb, head-scratchers at the end; tests  (12 levels, scores 6..87, what-ifs 0..3, 21 trait wishes; tests 7/7)
-  - [ ] e. UI: guest cards w/ traits + reasons, 2-row tray, bigger catch radius, 3-tier hints (think / nudge / reveal) with badge
+  - [x] e. UI: guest cards w/ traits + reasons, 2-row tray, bigger catch radius, 3-tier hints (think / nudge / reveal) with badge  (verified with desktop shots: --level/--hint=N/--solve)
   - [ ] f. Deploy, verify, hand back to user
 - [ ] 1.9 GATE: user plays, feedback -> docs/FEEDBACK.md; tag phase-1-done
 ## Phase 2: Puzzle engine + who's-fibbing + code lock  [not started]

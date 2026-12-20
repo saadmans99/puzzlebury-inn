@@ -3,6 +3,11 @@ extends Button
 ## Round button with a vector icon: "back", "hint", "restart".
 
 var icon_name := ""
+## Small counter in the corner (e.g. hints left); empty hides it.
+var badge := "":
+	set(v):
+		badge = v
+		queue_redraw()
 
 
 func _init(p_icon := "", diameter := 120.0) -> void:
@@ -45,3 +50,12 @@ func _draw() -> void:
 			draw_rect(Rect2(c + Vector2(-9, 13) * s, Vector2(18, 13) * s), Palette.INK_SOFT)
 			draw_line(c + Vector2(-9, 18) * s, c + Vector2(9, 18) * s, Palette.CARD, 2.5 * s)
 			draw_arc(bulb + Vector2(-5, -4) * s, 8 * s, PI * 1.05, PI * 1.5, 8, Color(1, 1, 1, 0.8), 3.5 * s, true)
+	if badge != "":
+		var bc := Vector2(size.x * 0.84, size.y * 0.16)
+		var br := size.x * 0.17
+		draw_circle(bc, br, Palette.ACCENT)
+		draw_arc(bc, br, 0, TAU, 20, Color.WHITE, 3.0, true)
+		var font: Font = UiTheme.bold_font
+		var fs := int(br * 1.3)
+		var tw := font.get_string_size(badge, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(font, bc + Vector2(-tw / 2.0, fs * 0.36), badge, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)

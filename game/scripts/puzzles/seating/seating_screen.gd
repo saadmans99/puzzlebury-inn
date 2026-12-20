@@ -1,5 +1,5 @@
 extends Control
-## Seating puzzle screen: room, wish cards, drag-and-drop guests, hints, win.
+## Seating puzzle screen: room, guest cards, drag-and-drop guests, hints, win.
 ## Everything is built in code; the .tscn only holds this script.
 
 
@@ -33,6 +33,7 @@ class StatusDot:
 
 const SIDE := 30.0
 const FIRE_W := 128.0
+const FREE_HINTS := 3
 
 var puzzle: SeatingPuzzle
 var pos := PackedInt32Array()       # seat per guest, -1 = waiting on the rug
@@ -43,6 +44,7 @@ var room: RoomView
 var token_layer: Control
 var tokens: Array[GuestAvatar] = []
 var top_bar: HBoxContainer
+var hint_btn: IconButton
 var cards_scroll: ScrollContainer
 var cards_box: VBoxContainer
 var card_of := {}          # guest -> PanelContainer
@@ -95,6 +97,8 @@ func _ready() -> void:
 		_show_toast.call_deferred(puzzle.tip, 0.0)
 	if Game.debug_args.has("solve"):
 		_debug_solve.call_deferred()
+	if Game.debug_args.has("hint"):
+		_debug_hints.call_deferred(int(Game.debug_args["hint"]))
 
 
 func on_back() -> void:
@@ -121,38 +125,43 @@ func _build_top_bar() -> void:
 	var restart := IconButton.new("restart")
 	restart.pressed.connect(_on_restart)
 	top_bar.add_child(restart)
-	var hint := IconButton.new("hint")
-	hint.pressed.connect(_on_hint)
-	top_bar.add_child(hint)
+	hint_btn = IconButton.new("hint")
+	hint_btn.badge = str(FREE_HINTS)
+	hint_btn.pressed.connect(_on_hint)
+	top_bar.add_child(hint_btn)
 
 
+## One card per guest with wishes (name, trait tags, wishes + reasons);
+## guests without wishes share a compact row of chips so traits stay visible.
 func _build_cards() -> void:
 	cards_scroll = ScrollContainer.new()
 	cards_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(cards_scroll)
 	cards_box = VBoxContainer.new()
-	cards_box.add_theme_constant_override("separation", 12)
+	cards_box.add_theme_constant_override("separation", 10)
 	cards_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cards_scroll.add_child(cards_box)
 
 	rule_rows.resize(puzzle.rules.size())
-	var text_w := get_viewport_rect().size.x - SIDE * 2 - 76 - 40 - 70
+	var width := get_viewport_rect().size.x - SIDE * 2
+	var text_w := width - 84 - 40 - 64
+	var chips := HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", 10)
+	chips.add_theme_constant_override("v_separation", 10)
+
 	for g in puzzle.guest_count():
 		var mine := []
 		for i in puzzle.rules.size():
 			if puzzle.rules[i]["a"] == g:
 				mine.append(i)
-		if mine.is_empty():
-			continue
 		var card := PanelContainer.new()
 		var sb := (get_theme_stylebox("panel", "PanelContainer") as StyleBoxFlat).duplicate() as StyleBoxFlat
-		sb.content_margin_left = 16
-		sb.content_margin_right = 20
-		sb.content_margin_top = 10
-		sb.content_margin_bottom = 10
+		sb.content_margin_left = 14
+		sb.content_margin_right = 18
+		sb.content_margin_top = 6
+		sb.content_margin_bottom = 8
 		card.add_theme_stylebox_override("panel", sb)
 		card.gui_input.connect(_on_card_input.bind(g))
-		cards_box.add_child(card)
 		card_of[g] = card
 		card_style[g] = sb
 
@@ -162,21 +171,23 @@ func _build_cards() -> void:
 		card.add_child(row)
 		var face := GuestAvatar.new()
 		face.setup(puzzle.guests[g])
-		face.custom_minimum_size = Vector2(76, 76)
+		var face_size := 76.0 if not mine.is_empty() else 60.0
+		face.custom_minimum_size = Vector2(face_size, face_size)
 		face.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(face)
-		var lines := VBoxContainer.new()
-		lines.add_theme_constant_override("separation", 2)
-		lines.alignment = BoxContainer.ALIGNMENT_CENTER
-		lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(lines)
+		var col := VBoxContainer.new()
+		col.add_theme_constant_override("separation", 0)
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(col)
+		col.add_child(_name_row(g))
 		for i in mine:
 			var line := HBoxContainer.new()
-			line.add_theme_constant_override("separation", 10)
+			line.add_theme_constant_override("separation", 8)
 			line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			lines.add_child(line)
+			col.add_child(line)
 			var dot := StatusDot.new()
-			dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			dot.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			line.add_child(dot)
 			rule_rows[i] = dot
 			var text := RichTextLabel.new()
@@ -186,20 +197,67 @@ func _build_cards() -> void:
 			text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			text.custom_minimum_size = Vector2(text_w, 0)
 			text.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			text.add_theme_font_size_override("normal_font_size", 36)
-			text.add_theme_font_size_override("bold_font_size", 36)
-			text.text = puzzle.rule_text(puzzle.rules[i], _name_bb)
+			text.add_theme_font_size_override("normal_font_size", 32)
+			text.add_theme_font_size_override("bold_font_size", 32)
+			var r: Dictionary = puzzle.rules[i]
+			var s := puzzle.rule_text(r, _name_bb, false, _trait_bb)
+			if r["why"] != "":
+				s += " [color=#%s]%s[/color]" % [Palette.INK_SOFT.to_html(false), "(" + r["why"] + ")"]
+			text.text = s
 			line.add_child(text)
+		if mine.is_empty():
+			chips.add_child(card)
+		else:
+			cards_box.add_child(card)
+	if chips.get_child_count() > 0:
+		cards_box.add_child(chips)
+
+
+func _name_row(g: int) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var name := Label.new()
+	name.text = puzzle.guests[g]["name"]
+	name.add_theme_font_override("font", UiTheme.bold_font)
+	name.add_theme_font_size_override("font_size", 32)
+	name.add_theme_color_override("font_color", Cast.ink(puzzle.guests[g]["id"]))
+	row.add_child(name)
+	for t in puzzle.guests[g]["traits"]:
+		row.add_child(_trait_pill(t))
+	return row
+
+
+func _trait_pill(t: String) -> PanelContainer:
+	var info: Dictionary = Cast.TRAITS[t]
+	var pill := PanelContainer.new()
+	var sb := UiTheme.rounded_box((info["color"] as Color).lightened(0.78), 20, 2, (info["color"] as Color).lightened(0.35))
+	sb.content_margin_left = 12
+	sb.content_margin_right = 12
+	sb.content_margin_top = 0
+	sb.content_margin_bottom = 2
+	pill.add_theme_stylebox_override("panel", sb)
+	pill.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var l := Label.new()
+	l.text = info["label"]
+	l.add_theme_font_size_override("font_size", 26)
+	l.add_theme_color_override("font_color", (info["color"] as Color).darkened(0.35))
+	pill.add_child(l)
+	return pill
 
 
 func _name_bb(g: int, n: String) -> String:
-	var col: Color = (puzzle.guests[g]["color"] as Color).darkened(0.42)
-	return "[b][color=#%s]%s[/color][/b]" % [col.to_html(false), n]
+	return "[b][color=#%s]%s[/color][/b]" % [Cast.ink(puzzle.guests[g]["id"]).to_html(false), n]
+
+
+func _trait_bb(t: String) -> String:
+	return "[b][color=#%s]%s[/color][/b]" % [(Cast.TRAITS[t]["color"] as Color).darkened(0.3).to_html(false), t]
 
 
 func _build_toast() -> void:
 	toast = PanelContainer.new()
-	var sb := UiTheme.rounded_box(Color(Palette.INK, 0.92), 36)
+	var sb := UiTheme.rounded_box(Color(Palette.INK, 0.94), 36)
 	sb.content_margin_left = 34
 	sb.content_margin_right = 34
 	sb.content_margin_top = 16
@@ -207,6 +265,7 @@ func _build_toast() -> void:
 	toast.add_theme_stylebox_override("panel", sb)
 	toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast.modulate.a = 0.0
+	toast.z_index = 4000
 	toast_label = Label.new()
 	toast_label.add_theme_color_override("font_color", Color.WHITE)
 	toast_label.add_theme_font_size_override("font_size", 36)
@@ -239,29 +298,32 @@ func _layout() -> void:
 	var cols := puzzle.cols
 	var fire := str(puzzle.layout_spec.get("fire", ""))
 	var n := puzzle.guest_count()
+	var tray_rows := 2 if n >= 7 else 1
+	var per_row := ceili(float(n) / tray_rows)
 
 	var y := inset.x
 	top_bar.position = Vector2(SIDE, y)
 	top_bar.size = Vector2(W - SIDE * 2, 120)
 	y += 140
 
-	# Horizontal: table between optional fireplace and the screen edges.
+	# Horizontal: table between the optional fireplace and the screen edges.
 	var x0 := SIDE + (FIRE_W + 24 if fire == "left" else 0.0)
 	var x1 := W - SIDE - (FIRE_W + 24 if fire == "right" else 0.0)
 	var sx := minf((x1 - x0) / cols, 270.0)
-	_T = minf(minf(sx * 0.86, (W - SIDE * 2 - 30) / n * 0.96), 205.0)
+	_T = minf(minf(sx * 0.86, (W - SIDE * 2 - 30) / per_row * 0.96), 205.0)
 	var T := _T
 	room.token_size = T
+	room.seat_spacing = sx
 	var table_x := (x0 + x1) / 2.0 - sx * cols / 2.0
 
-	# Vertical budget, bottom up: tray, room scene, then the wish cards get what is left.
-	var tray_h := T * 1.16 + 70
+	# Vertical budget, bottom up: tray, room scene, then the guest cards get what is left.
+	var tray_h := T * 1.04 * tray_rows + 60
 	var tray := Rect2(SIDE, H - inset.y - 8 - tray_h, W - SIDE * 2, tray_h)
 	var window_h := T * 0.95
 	var table_h := T * (0.85 if puzzle.rows == 2 else 0.5)
 	var scene_h := window_h + 40 + T * 0.45 + table_h + (T * 0.62 + 30 if puzzle.rows == 2 else 30.0) + 20
-	var cards_max := tray.position.y - scene_h - 16 - y
-	var cards_h := minf(cards_box.get_combined_minimum_size().y, maxf(cards_max, 160.0))
+	var cards_max := tray.position.y - scene_h - 56 - y
+	var cards_h := minf(cards_box.get_combined_minimum_size().y, maxf(cards_max, 200.0))
 	cards_scroll.position = Vector2(SIDE, y)
 	cards_scroll.size = Vector2(W - SIDE * 2, cards_h)
 	cards_box.custom_minimum_size.x = W - SIDE * 2
@@ -270,6 +332,7 @@ func _layout() -> void:
 	var extra := maxf(0.0, tray.position.y - board_top - scene_h)
 	var wy := board_top + extra * 0.3
 	room.wall_bottom = wy + window_h + 40
+	room.lamp_top = board_top - 16
 	var row0_y := room.wall_bottom + T * 0.45
 	var table := Rect2(table_x + 10, row0_y + T * 0.05, sx * cols - 20, table_h)
 	var row1_y := table.end.y + T * 0.62
@@ -285,6 +348,9 @@ func _layout() -> void:
 	for col in puzzle.layout_spec.get("windows", []):
 		var cx := table_x + sx * (int(col) + 0.5)
 		room.window_rects.append(Rect2(cx - ww / 2, wy + 6, ww, window_h - 20))
+	room.lamp_xs.clear()
+	for col in puzzle.layout_spec.get("lamps", []):
+		room.lamp_xs.append(table_x + sx * (int(col) + 0.5))
 	if fire != "":
 		var fx := SIDE if fire == "left" else W - SIDE - FIRE_W
 		var fh := T * 1.25
@@ -294,9 +360,13 @@ func _layout() -> void:
 
 	room.tray_rect = tray
 	_tray_slots.clear()
-	var slot_w := tray.size.x / n
 	for g in n:
-		_tray_slots.append(Vector2(tray.position.x + slot_w * (g + 0.5), tray.end.y - T * 0.12 - 12))
+		var r := g / per_row
+		var k := g % per_row
+		var in_row := mini(per_row, n - r * per_row)
+		var slot_w := tray.size.x / in_row
+		var base_y := tray.position.y + 34 + T * 0.92 + r * T * 1.04
+		_tray_slots.append(Vector2(tray.position.x + slot_w * (k + 0.5), base_y))
 
 	for t in tokens:
 		t.size = Vector2(T, T)
@@ -310,7 +380,8 @@ func _layout() -> void:
 
 
 func _place_toast() -> void:
-	toast.position = Vector2((size.x - toast.size.x) / 2.0, room.tray_rect.position.y - toast.size.y * 0.5)
+	# Top of the screen, over the cards: hints highlight seats on the table, so never cover it.
+	toast.position = Vector2((size.x - toast.size.x) / 2.0, top_bar.position.y + top_bar.size.y + 8)
 
 
 func _anchor(g: int) -> Vector2:
@@ -357,7 +428,7 @@ func _token_hit(p: Vector2) -> int:
 	var best_z := -100000
 	for g in tokens.size():
 		var t := tokens[g]
-		var body := Rect2(t.position + Vector2(_T * 0.08, _T * 0.18), Vector2(_T * 0.84, _T * 0.8))
+		var body := Rect2(t.position + Vector2(_T * 0.05, _T * 0.12), Vector2(_T * 0.9, _T * 0.86))
 		if body.has_point(p) and t.z_index > best_z:
 			best = g
 			best_z = t.z_index
@@ -384,10 +455,10 @@ func _on_drag(p: Vector2) -> void:
 	if _moved:
 		var t := tokens[_drag]
 		t.position = p + _drag_offset
-		room.hover_seat = _seat_at(t.position + Vector2(_T / 2, _T * 0.92))
+		room.hover_seat = _seat_at(t.position + Vector2(_T / 2, _T * 0.92), p)
 
 
-func _on_release(_p: Vector2) -> void:
+func _on_release(p: Vector2) -> void:
 	var g := _drag
 	var t := tokens[g]
 	_drag = -1
@@ -397,7 +468,7 @@ func _on_release(_p: Vector2) -> void:
 		_place_tokens(true)
 		_on_guest_tapped(g)
 		return
-	var s := _seat_at(t.position + Vector2(_T / 2, _T * 0.92))
+	var s := _seat_at(t.position + Vector2(_T / 2, _T * 0.92), p)
 	if s >= 0:
 		var occ := puzzle.occupancy(pos)
 		var other := occ[s]
@@ -409,15 +480,18 @@ func _on_release(_p: Vector2) -> void:
 	_after_move()
 
 
-func _seat_at(p: Vector2) -> int:
+## Nearest stool to the guest's feet or to the finger, whichever is closer.
+## The catch zone is generous (about a stool and a half) so a slightly-off drop still lands.
+func _seat_at(feet: Vector2, finger: Vector2) -> int:
 	var best := -1
-	var best_d := _T * 0.6
+	var best_d := _T * 0.85
 	for i in room.seat_points.size():
-		var d := room.seat_points[i] - p
-		var dist := Vector2(d.x, d.y * 1.4).length()
-		if dist < best_d:
-			best = i
-			best_d = dist
+		for q in [feet, finger + Vector2(0, _T * 0.25)]:
+			var d: Vector2 = room.seat_points[i] - q
+			var dist := Vector2(d.x, d.y * 1.25).length()
+			if dist < best_d:
+				best = i
+				best_d = dist
 	return best
 
 
@@ -486,57 +560,164 @@ func _on_restart() -> void:
 
 
 # --- Hints -------------------------------------------------------------------
+## Three steps, each about the same next deduction:
+##   1 THINK  - where to look and how to reason (no seat shown)
+##   2 NUDGE  - the few seats it narrows down to, or the wish that decides it
+##   3 REVEAL - that guest is seated for you (also every press after the third)
+## Mistakes on the table are handled first, with the same three steps.
 
-## Escalating help that never solves the puzzle outright:
-## 1) point at a broken wish, 2) point at someone in a wrong seat, 3) show one correct seat.
 func _on_hint() -> void:
 	if solved:
 		return
 	hints_used += 1
+	var left := FREE_HINTS - hints_used
+	hint_btn.badge = str(left) if left > 0 else "!"
+	var tier := mini(hints_used, 3)
 	_clear_hint()
+
+	var logic := SeatingLogic.new(puzzle)
 	var occ := puzzle.occupancy(pos)
+	var broken := -1
 	for i in puzzle.rules.size():
 		if puzzle.rule_status(puzzle.rules[i], pos, occ) == SeatingPuzzle.Status.BROKEN:
-			var a: int = puzzle.rules[i]["a"]
-			_shake(a)
-			_flash_card(a)
-			cards_scroll.ensure_control_visible(card_of[a])
-			_show_toast("%s isn't happy with that." % puzzle.guests[a]["name"], 2.8)
-			return
-	for g in pos.size():
-		if pos[g] >= 0 and pos[g] != puzzle.solution[g]:
-			_shake(g)
-			tokens[g].glow = true
-			_show_toast("%s is in the wrong seat." % puzzle.guests[g]["name"], 2.8)
-			return
-	var pick := -1
-	var best := -1
-	for g in pos.size():
-		if pos[g] < 0:
-			var weight := 0
-			for r in puzzle.rules:
-				if r["a"] == g or r["b"] == g:
-					weight += 1
-			if weight > best:
-				best = weight
-				pick = g
-	if pick < 0:
+			broken = i
+			break
+	if broken >= 0 or logic.count_solutions(logic.domains(pos), 1) == 0:
+		_hint_mistake(tier, broken)
+	else:
+		_hint_deduce(tier, logic.explain(pos))
+
+
+func _gname(g: int) -> String:
+	return puzzle.guests[g]["name"]
+
+
+func _hint_mistake(tier: int, broken: int) -> void:
+	# The valid seating that keeps the most of the player's work tells us who is out of place.
+	var best := PackedInt32Array()
+	var best_match := -1
+	for sol in SeatingLogic.new(puzzle).solutions([], 60):
+		var m := 0
+		for g in pos.size():
+			if pos[g] >= 0 and pos[g] == sol[g]:
+				m += 1
+		if m > best_match:
+			best_match = m
+			best = sol
+	var culprit := -1
+	if broken >= 0:
+		var owner: int = puzzle.rules[broken]["a"]
+		if pos[owner] >= 0 and pos[owner] != best[owner]:
+			culprit = owner
+	if culprit < 0:
+		for g in pos.size():
+			if pos[g] >= 0 and pos[g] != best[g]:
+				culprit = g
+				break
+	match tier:
+		1:
+			if broken >= 0:
+				var owner: int = puzzle.rules[broken]["a"]
+				_shake(owner)
+				_flash_card(owner)
+				_show_toast("%s isn't happy. Read their wishes again: who would they rather have nearby?" % _gname(owner), 4.0)
+			else:
+				_show_toast("Everyone seated looks happy, but there's no room left that works for the guests still waiting. Someone is in the wrong spot.", 4.5)
+		2:
+			_shake(culprit)
+			tokens[culprit].glow = true
+			_show_toast("%s is sitting somewhere that can't work out." % _gname(culprit), 4.0)
+		_:
+			_reveal(culprit, best[culprit], "%s moves to a seat that works." % _gname(culprit))
+
+
+func _hint_deduce(tier: int, e: Dictionary) -> void:
+	if not e.has("guest"):
+		_show_toast("Check the red marks: someone's wish isn't met yet.", 3.0)
 		return
-	tokens[pick].glow = true
-	_hop(pick)
-	room.hint_seat = puzzle.solution[pick]
-	room.hint_color = puzzle.guests[pick]["color"]
-	_hint_tween = create_tween().set_loops()
-	_hint_tween.tween_property(room, "hint_pulse", 1.0, 0.5).set_trans(Tween.TRANS_SINE)
-	_hint_tween.tween_property(room, "hint_pulse", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
-	_show_toast("%s belongs on the glowing seat." % puzzle.guests[pick]["name"], 3.5)
+	var g: int = e["guest"]
+	var name := _gname(g)
+	var rules: Array = e["rules"]
+	var seats: PackedInt32Array = e["seats"]
+	match tier:
+		1:
+			_flash_card(g)
+			for i in rules:
+				_flash_card(puzzle.rules[i]["a"])
+			_show_toast(_think_text(e, g, name, rules), 4.5)
+		2:
+			tokens[g].glow = true
+			_hop(g)
+			if seats.size() >= 2 and seats.size() <= 4:
+				room.hint_seats = seats
+				room.hint_color = puzzle.guests[g]["color"]
+				_hint_tween = create_tween().set_loops()
+				_hint_tween.tween_property(room, "hint_pulse", 1.0, 0.5).set_trans(Tween.TRANS_SINE)
+				_hint_tween.tween_property(room, "hint_pulse", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
+				var extra := ""
+				if e["kind"] == "what_if":
+					extra = " One of them leaves another guest with nowhere to go."
+				elif not rules.is_empty():
+					extra = " Which wish rules out the others?"
+				_show_toast("%s can only be on a glowing seat.%s" % [name, extra], 4.5)
+			elif not rules.is_empty():
+				var r: Dictionary = puzzle.rules[rules[-1]]
+				_flash_card(r["a"])
+				_show_toast("The key wish: %s" % puzzle.rule_text(r), 4.5)
+			else:
+				_show_toast("Count the seats %s could still take. It's fewer than it looks." % name, 4.0)
+		_:
+			_reveal(g, e["seat"], "%s sits here." % name)
+
+
+## Tier-1 wording: point at the reasoning, not the seat.
+func _think_text(e: Dictionary, g: int, name: String, rules: Array) -> String:
+	var r: Dictionary = puzzle.rules[rules[0]] if not rules.is_empty() else {}
+	match e["tech"]:
+		"direct":
+			return "Start with %s. Their wishes leave only a few seats." % name
+		"single", "only_seat":
+			return "Every guest needs a seat. Look at what's left: is there a spot only %s can take?" % name
+		"pair":
+			var other: int = r["b"] if r["a"] == g else r["a"]
+			return "%s and %s are linked. Where could both of them fit?" % [name, _gname(other)]
+		"group":
+			match r.get("type", ""):
+				"apart_trait", "next_trait", "across_trait":
+					var members := puzzle.trait_members(r["trait"], r["a"])
+					var who := []
+					for m in members:
+						who.append(_gname(m))
+					return "Who here is %s? (%s) That changes where %s can sit." % [r["trait"], ", ".join(who), name]
+				"between", "crowd":
+					return "Some wishes need a guest on both sides. End seats can't do that. Where does that leave %s?" % name
+				"alone":
+					return "Someone wants empty seats beside them. Where is that even possible, and who does it push away?"
+			return "Look at the wishes about %s." % name
+		"what_if":
+			return "Try a \"what if\": imagine %s in each seat they could take. Does everyone else still fit?" % name
+		"free":
+			return "%s has more than one good seat now. Any choice that keeps everyone happy works!" % name
+	return "Look closely at %s." % name
+
+
+## Seat a guest for the player (sending anyone in that seat back to the rug).
+func _reveal(g: int, seat: int, text: String) -> void:
+	var occ := puzzle.occupancy(pos)
+	if occ[seat] >= 0 and occ[seat] != g:
+		pos[occ[seat]] = -1
+	pos[g] = seat
+	_after_move()
+	if not solved:
+		_hop(g)
+		_show_toast(text, 2.5)
 
 
 func _clear_hint() -> void:
 	if _hint_tween:
 		_hint_tween.kill()
 		_hint_tween = null
-	room.hint_seat = -1
+	room.hint_seats = PackedInt32Array()
 	room.queue_redraw()
 	for t in tokens:
 		t.glow = false
@@ -563,12 +744,12 @@ func _flash_card(g: int) -> void:
 	if not card_style.has(g):
 		return
 	var sb: StyleBoxFlat = card_style[g]
-	var col: Color = (puzzle.guests[g]["color"] as Color).darkened(0.15)
-	sb.border_color = col
+	sb.border_color = (puzzle.guests[g]["color"] as Color).darkened(0.2)
 	sb.set_border_width_all(6)
 	var card: PanelContainer = card_of[g]
 	card.queue_redraw()
-	get_tree().create_timer(1.3).timeout.connect(func():
+	cards_scroll.ensure_control_visible(card)
+	get_tree().create_timer(1.6).timeout.connect(func():
 		sb.border_color = Palette.CARD_EDGE
 		sb.set_border_width_all(3)
 		if is_instance_valid(card):
@@ -597,10 +778,16 @@ func _hide_toast() -> void:
 
 # --- Win ---------------------------------------------------------------------
 
+func _stars() -> int:
+	if hints_used == 0:
+		return 3
+	return 2 if hints_used < FREE_HINTS else 1
+
+
 func _win() -> void:
 	solved = true
 	_hide_toast()
-	var s := 3 if hints_used == 0 else (2 if hints_used == 1 else 1)
+	var s := _stars()
 	Game.record_result(Game.current, s)
 	Game.buzz(40)
 	for g in tokens.size():
@@ -621,6 +808,7 @@ func _show_win_panel(s: int) -> void:
 	var dim := ColorRect.new()
 	dim.color = Color(Palette.INK, 0.0)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.z_index = 4090
 	add_child(dim)
 	dim.create_tween().tween_property(dim, "color:a", 0.35, 0.25)
 
@@ -631,6 +819,7 @@ func _show_win_panel(s: int) -> void:
 	sb.content_margin_top = 44
 	sb.content_margin_bottom = 48
 	panel.add_theme_stylebox_override("panel", sb)
+	panel.z_index = 4095
 	add_child(panel)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 26)
@@ -700,3 +889,11 @@ func _debug_solve() -> void:
 	await get_tree().process_frame
 	pos = puzzle.solution.duplicate()
 	_after_move()
+
+
+## --hint=N presses the hint button N times (desktop screenshot testing).
+func _debug_hints(n: int) -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	for i in n:
+		_on_hint()

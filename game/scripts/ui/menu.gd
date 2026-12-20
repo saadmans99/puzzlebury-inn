@@ -125,12 +125,12 @@ func _ready() -> void:
 	bottom_pad.custom_minimum_size.y = 50
 	root.add_child(bottom_pad)
 
-	for g in SeatingGenerator.ROSTER.slice(0, 5):
+	for id in ["barnacle", "smokey", "bob", "count", "chilly"]:
 		var a := GuestAvatar.new()
-		a.setup({"name": g["name"], "color": Color(g["color"]), "acc": g["acc"]})
+		a.setup({"id": id})
 		a.size = Vector2(170, 170)
 		a.pivot_offset = Vector2(85, 156)
-		a.mood = GuestAvatar.Mood.HAPPY
+
 		add_child(a)
 		_parade.append(a)
 	resized.connect(_layout_parade)

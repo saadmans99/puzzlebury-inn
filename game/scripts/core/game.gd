@@ -15,7 +15,8 @@ var levels: Array = []
 var current := 0
 var debug_args := {}
 
-var _save := {"version": 1, "stars": {}}
+const SAVE_VERSION := 2   # bump when level ids change meaning (old stars are dropped)
+var _save := {"version": SAVE_VERSION, "stars": {}}
 var _fade: ColorRect
 var _busy := false
 
@@ -78,7 +79,7 @@ func _load() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
 	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if data is Dictionary and data.has("stars"):
+	if data is Dictionary and data.has("stars") and int(data.get("version", 0)) == SAVE_VERSION:
 		_save = data
 
 
