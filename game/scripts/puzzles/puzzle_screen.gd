@@ -211,8 +211,13 @@ func layout_cards(y: float, max_h: float) -> float:
 
 
 func _place_toast() -> void:
-	# Top of the screen, over the cards: hints highlight things on the board, so never cover it.
-	toast.position = Vector2((size.x - toast.size.x) / 2.0, top_bar.position.y + top_bar.size.y + 8)
+	toast.position = Vector2((size.x - toast.size.x) / 2.0, _toast_y(toast.size.y))
+
+
+## Where messages appear (override). Default: top of the screen, over the cards,
+## because hints highlight things on the board and must not be covered.
+func _toast_y(_h: float) -> float:
+	return top_bar.position.y + top_bar.size.y + 8
 
 
 # --- Cards ---------------------------------------------------------------------------
