@@ -1,21 +1,33 @@
 extends Node
-## Autoload: levels, saved progress, scene changes with a fade, Android back button, haptics.
+## Autoload: level packs per room, saved progress, scene changes with a fade,
+## Android back button, haptics.
 ##
 ## Debug command-line args (after `--`):
+##   --type=seating|fibbing|lock   which room (default seating)
 ##   --level=N       open level N directly
-##   --solve         auto-place the solution (to see the win screen)
-##   --shot=PATH     save a screenshot after ~1.5 s and quit (desktop testing)
+##   --solve         auto-solve (to see the win screen)
+##   --hint=N        press the hint button N times
+##   --shot=PATH     save a screenshot after ~1.5 s (--wait=S to change) and quit
 
 const SAVE_PATH := "user://save.json"
-const LEVELS_PATH := "res://levels/seating.json"
+const SAVE_VERSION := 2   # bump when level ids change meaning (old stars are dropped)
 const MENU_SCENE := "res://scenes/shell/menu.tscn"
-const SEATING_SCENE := "res://scenes/puzzles/seating.tscn"
 
-var levels: Array = []
+## One entry per puzzle type ("room" of the inn).
+const ROOMS := {
+	"seating": {"name": "Dining Room", "blurb": "Seat every guest happily", "file": "res://levels/seating.json",
+		"scene": "res://scenes/puzzles/seating.tscn"},
+	"fibbing": {"name": "Lobby", "blurb": "Who's fibbing? Who did it?", "file": "res://levels/fibbing.json",
+		"scene": "res://scenes/puzzles/fibbing.tscn"},
+	"lock": {"name": "Safe", "blurb": "Crack the code", "file": "res://levels/lock.json",
+		"scene": "res://scenes/puzzles/lock.tscn"},
+}
+
+var packs := {}            # type -> Array of level dictionaries
+var current_type := "seating"
 var current := 0
 var debug_args := {}
 
-const SAVE_VERSION := 2   # bump when level ids change meaning (old stars are dropped)
 var _save := {"version": SAVE_VERSION, "stars": {}}
 var _fade: ColorRect
 var _busy := false
@@ -24,7 +36,9 @@ var _busy := false
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	get_tree().quit_on_go_back = false
-	levels = JSON.parse_string(FileAccess.get_file_as_string(LEVELS_PATH))
+	for type in ROOMS:
+		var path: String = ROOMS[type]["file"]
+		packs[type] = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else []
 	_load()
 
 	var layer := CanvasLayer.new()
@@ -39,9 +53,11 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		debug_args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	if debug_args.has("type"):
+		current_type = debug_args["type"]
 	if debug_args.has("level"):
-		current = clampi(int(debug_args["level"]) - 1, 0, levels.size() - 1)
-		get_tree().change_scene_to_file.call_deferred(SEATING_SCENE)
+		current = clampi(int(debug_args["level"]) - 1, 0, maxi(0, pack().size() - 1))
+		get_tree().change_scene_to_file.call_deferred(ROOMS[current_type]["scene"])
 	if debug_args.has("shot"):
 		get_tree().create_timer(float(debug_args.get("wait", "1.5"))).timeout.connect(_debug_shot)
 
@@ -55,24 +71,41 @@ func _notification(what: int) -> void:
 			get_tree().quit()
 
 
-# --- Progress ---------------------------------------------------------------
+# --- Levels & progress -----------------------------------------------------------
 
-func level_id(i: int) -> String:
-	return str(levels[i]["id"])
-
-
-func stars(i: int) -> int:
-	return int(_save["stars"].get(level_id(i), 0))
+func pack(type := "") -> Array:
+	return packs.get(type if type != "" else current_type, [])
 
 
-func is_unlocked(i: int) -> bool:
-	return i == 0 or stars(i - 1) > 0
+func level_data() -> Dictionary:
+	return pack()[current]
 
 
-func record_result(i: int, s: int) -> void:
-	if s > stars(i):
-		_save["stars"][level_id(i)] = s
+func room_name(type := "") -> String:
+	return ROOMS[type if type != "" else current_type]["name"]
+
+
+func level_id(type: String, i: int) -> String:
+	return str(pack(type)[i]["id"])
+
+
+func stars(type: String, i: int) -> int:
+	return int(_save["stars"].get(level_id(type, i), 0))
+
+
+func is_unlocked(type: String, i: int) -> bool:
+	return i == 0 or stars(type, i - 1) > 0
+
+
+func record_result(s: int) -> void:
+	var id := level_id(current_type, current)
+	if s > int(_save["stars"].get(id, 0)):
+		_save["stars"][id] = s
 		_write_save()
+
+
+func has_next() -> bool:
+	return current + 1 < pack().size()
 
 
 func _load() -> void:
@@ -105,13 +138,10 @@ func goto_menu() -> void:
 	_change(MENU_SCENE)
 
 
-func goto_level(i: int) -> void:
+func goto_level(type: String, i: int) -> void:
+	current_type = type
 	current = i
-	_change(SEATING_SCENE)
-
-
-func has_next() -> bool:
-	return current + 1 < levels.size()
+	_change(ROOMS[type]["scene"])
 
 
 func _change(path: String) -> void:

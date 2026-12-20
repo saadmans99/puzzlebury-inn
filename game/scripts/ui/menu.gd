@@ -65,7 +65,7 @@ func _ready() -> void:
 	add_child(root)
 
 	var top_pad := Control.new()
-	top_pad.custom_minimum_size.y = 170
+	top_pad.custom_minimum_size.y = 120
 	root.add_child(top_pad)
 
 	var title := Label.new()
@@ -82,47 +82,31 @@ func _ready() -> void:
 	root.add_child(sub)
 
 	var parade_space := Control.new()
-	parade_space.custom_minimum_size.y = 330
+	parade_space.custom_minimum_size.y = 300
 	parade_space.name = "Parade"
 	root.add_child(parade_space)
 
-	var section := PanelContainer.new()
-	var sb := UiTheme.rounded_box(Color(Palette.CARD, 0.92), 48, 4, Palette.CARD_EDGE)
-	sb.content_margin_left = 40
-	sb.content_margin_right = 40
-	sb.content_margin_top = 30
-	sb.content_margin_bottom = 44
-	section.add_theme_stylebox_override("panel", sb)
-	section.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	root.add_child(section)
-	var sbox := VBoxContainer.new()
-	sbox.add_theme_constant_override("separation", 26)
-	section.add_child(sbox)
-	var room_title := Label.new()
-	room_title.text = "Dining Room"
-	room_title.add_theme_font_override("font", UiTheme.title_font)
-	room_title.add_theme_font_size_override("font_size", 60)
-	room_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sbox.add_child(room_title)
-	var grid := GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation", 24)
-	grid.add_theme_constant_override("v_separation", 24)
-	sbox.add_child(grid)
-	for i in Game.levels.size():
-		var tile := LevelTile.new(i + 1, Game.stars(i), not Game.is_unlocked(i))
-		tile.pressed.connect(Game.goto_level.bind(i))
-		grid.add_child(tile)
+	# One section per room (puzzle type), in a scrolling list.
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(scroll)
+	var rooms := VBoxContainer.new()
+	rooms.add_theme_constant_override("separation", 30)
+	rooms.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(rooms)
+	for type in Game.ROOMS:
+		rooms.add_child(_room_section(type))
 
 	var footer := Label.new()
 	footer.text = "v%s" % Branding.VERSION
 	footer.add_theme_color_override("font_color", Palette.INK_SOFT)
 	footer.add_theme_font_size_override("font_size", 30)
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	footer.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+	footer.size_flags_vertical = Control.SIZE_SHRINK_END
 	root.add_child(footer)
 	var bottom_pad := Control.new()
-	bottom_pad.custom_minimum_size.y = 50
+	bottom_pad.custom_minimum_size.y = 30
 	root.add_child(bottom_pad)
 
 	for id in ["barnacle", "smokey", "bob", "count", "chilly"]:
@@ -182,3 +166,45 @@ func _draw() -> void:
 	while y < size.y:
 		draw_line(Vector2(0, y), Vector2(w, y), Palette.FLOOR_LINE, 3.0)
 		y += 60.0
+
+
+func _room_section(type: String) -> Control:
+	var center := CenterContainer.new()
+	var section := PanelContainer.new()
+	var sb := UiTheme.rounded_box(Color(Palette.CARD, 0.92), 48, 4, Palette.CARD_EDGE)
+	sb.content_margin_left = 40
+	sb.content_margin_right = 40
+	sb.content_margin_top = 26
+	sb.content_margin_bottom = 40
+	section.add_theme_stylebox_override("panel", sb)
+	center.add_child(section)
+	var sbox := VBoxContainer.new()
+	sbox.add_theme_constant_override("separation", 18)
+	section.add_child(sbox)
+	var room_title := Label.new()
+	room_title.text = Game.room_name(type)
+	room_title.add_theme_font_override("font", UiTheme.title_font)
+	room_title.add_theme_font_size_override("font_size", 60)
+	room_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sbox.add_child(room_title)
+	var blurb := Label.new()
+	blurb.text = Game.ROOMS[type]["blurb"]
+	blurb.add_theme_color_override("font_color", Palette.INK_SOFT)
+	blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sbox.add_child(blurb)
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 24)
+	grid.add_theme_constant_override("v_separation", 24)
+	sbox.add_child(grid)
+	var levels := Game.pack(type)
+	for i in levels.size():
+		var tile := LevelTile.new(i + 1, Game.stars(type, i), not Game.is_unlocked(type, i))
+		tile.pressed.connect(Game.goto_level.bind(type, i))
+		grid.add_child(tile)
+	if levels.is_empty():
+		var soon := Label.new()
+		soon.text = "Coming soon"
+		soon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sbox.add_child(soon)
+	return center

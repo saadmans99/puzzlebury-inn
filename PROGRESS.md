@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 2 / step 2.1 (shared PuzzleScreen base + level packs)  [Phase 1 round-1 build awaits user play-test]
-**Next action:** write scripts/puzzles/puzzle_screen.gd, move seating onto it, Game packs + menu sections; verify with desktop shots + tests
+**Current step:** Phase 2 / step 2.2 (Who's Fibbing logic)
+**Next action:** scripts/puzzles/fibbing/{fib_puzzle.gd, fib_generator.gd}, tests/test_fibbing.gd, tools/gen_fibbing.gd
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -37,7 +37,7 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
   - [~] f. Deploy, verify, hand back to user  (APK built 2026-12-21 01:43; phone was not connected: user runs deploy.cmd)
 - [ ] 1.9 GATE: user plays, feedback -> docs/FEEDBACK.md; tag phase-1-done
 ## Phase 2: Puzzle engine + who's-fibbing + code lock  (started 2026-12-21; user play-tests round 1 in parallel)
-- [ ] 2.1 Shared PuzzleScreen base (top bar, hint badge, cards, toast, win) + Game level packs per room + menu sections; seating moved onto it
+- [x] 2.1 Shared PuzzleScreen base (top bar, hint badge, cards, toast, win) + Game level packs per room + menu sections; seating moved onto it  (seating regression-checked by shots; tests 7/7)
 - [ ] 2.2 Who's Fibbing logic: incident, suspects in a row, statements (culprit / honesty / traits / positions), solver, generator, grading, tests
 - [ ] 2.3 Who's Fibbing screen (Lobby): statement cards w/ live consistency, tap = truth/fib, drag magnifier = accuse, 3-tier hints, win
 - [ ] 2.4 Code Lock logic: clues (guess feedback, sum, even/odd, compare, contains), solver, generator, grading, tests
