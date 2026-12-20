@@ -8,3 +8,10 @@ Recorded: 2026-12-20
 - winget: v1.30.320
 - adb on PATH: none
 - godot on PATH: none
+
+## Project toolchain (all inside F:\PuzzleProto\toolchain, verified by SHA)
+- Godot 4.8-stable (4.8.stable.official.6b1d9928d), self-contained mode (`._sc_`), data in toolchain/godot/editor_data
+- Export templates 4.8.stable in toolchain/godot/editor_data/export_templates/4.8.stable
+- JDK: Temurin 17.0.21.1+2 at toolchain/jdk17/jdk-17.0.21.1+2 (system Java 21 untouched)
+- Android cmdline-tools 17093898 at toolchain/android-sdk/cmdline-tools/latest
+- SDK packages per Godot 4.8 docs: platform-tools, build-tools 36.1.0, platforms android-36, NDK 29.0.14206865, CMake 3.22.1

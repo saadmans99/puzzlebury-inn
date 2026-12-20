@@ -1,16 +1,16 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 0 / step 0.3 (download Godot 4)
-**Next action:** find latest Godot 4 stable (Windows + export templates), download to toolchain/installers, unzip to toolchain/godot
-**In-flight (STARTED, not finished):** none
+**Current step:** Phase 0 / step 0.5 (Android SDK packages)
+**Next action:** verify SDK packages, then 0.6 editor settings
+**In-flight (STARTED, not finished):** STARTED 0.5 sdkmanager install platform-tools build-tools;36.1.0 platforms;android-36 ndk;29.0.14206865 cmake;3.22.1 (re-run is safe; check `sdkmanager --list_installed`)
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
 
 ## Phase 0: Toolchain and "hello phone"
 - [x] 0.1 Create F:\PuzzleProto skeleton, README, PROGRESS, docs/PLAN.md copy, git init  (evidence: folder + `git log`)
 - [x] 0.2 Record existing environment in docs/ENVIRONMENT.md
-- [ ] 0.3 Godot 4.x stable + export templates in toolchain/godot  (evidence: `godot --version`)
-- [ ] 0.4 JDK 17 in toolchain/jdk17  (evidence: `java -version`)
+- [x] 0.3 Godot 4.8-stable editor (self-contained, toolchain/godot) + export templates 4.8.stable  (evidence: `godot --version`, editor_data/export_templates/4.8.stable/version.txt)
+- [x] 0.4 JDK 17 in toolchain/jdk17  (evidence: `java -version`) -> 17.0.21.1+2 at toolchain/jdk17/jdk-17.0.21.1+2
 - [ ] 0.5 Android SDK (cmdline-tools, platform-tools, build-tools, platform, NDK per Godot docs) in toolchain/android-sdk  (evidence: `adb --version`, `sdkmanager --list_installed`)
 - [ ] 0.6 Godot editor settings: Java/SDK paths, debug keystore  (evidence: export dialog shows no errors)
 - [ ] 0.7 Create game/ project (placeholder name, Compatibility renderer, portrait 1080x1920, minSdk 24, arm64+armv7)
