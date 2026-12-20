@@ -512,3 +512,13 @@ func _shake(g: int) -> void:
 	var tw := t.create_tween()
 	for a in [0.12, -0.12, 0.08, -0.06, 0.0]:
 		tw.tween_property(t, "rotation", a, 0.06)
+
+
+## Messages go on the wall between the wish cards and the windows when there's room,
+## so neither the wishes nor the stools (which hints light up) get covered.
+func _toast_y(h: float) -> float:
+	var top := cards_scroll.position.y + cards_scroll.size.y + 12
+	var windows_top := room.wall_bottom - _T * 0.95 - 40
+	if windows_top - top >= h:
+		return top + (windows_top - top - h) / 2.0
+	return top

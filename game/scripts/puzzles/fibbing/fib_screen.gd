@@ -217,7 +217,7 @@ func _home_pos() -> Vector2:
 func _place_magnifier(animated: bool) -> void:
 	var target := _home_pos()
 	if accused >= 0:
-		target = lobby.spots[accused] - Vector2(_T * 0.62, _T * 1.25)
+		target = lobby.spots[accused] - Vector2(_T * 0.42, _T * 1.62)   # hovering over their head
 	if animated:
 		magnifier.create_tween().tween_property(magnifier, "position", target, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	else:

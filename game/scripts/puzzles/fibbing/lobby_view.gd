@@ -104,7 +104,7 @@ func _draw_portrait(r: Rect2, u: float) -> void:
 func _draw_badge(at: Vector2, i: int, u: float) -> void:
 	var m: int = marks[i] if i < marks.size() else Mark.NONE
 	var font: Font = UiTheme.bold_font
-	var fs := clampi(int(26 * u * 0.9 + 6), 22, 30)
+	var fs := clampi(int(token_size * 0.2), 30, 42)
 	var text := "?"
 	var fill := Color(Palette.CARD, 0.95)
 	var ink := Palette.INK_SOFT
@@ -118,6 +118,7 @@ func _draw_badge(at: Vector2, i: int, u: float) -> void:
 			fill = Palette.BAD
 			ink = Color.WHITE
 	var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	var r := Rect2(at.x - tw / 2.0 - 16, at.y, tw + 32, fs + 16)
+	var w := maxf(tw + 36, fs * 2.2)   # the "?" pill stays big enough to notice
+	var r := Rect2(at.x - w / 2.0, at.y, w, fs + 18)
 	DrawUtil.shape(self, DrawUtil.rounded_rect(r, r.size.y / 2.0), fill, fill.darkened(0.2) if m != Mark.NONE else Palette.CARD_EDGE, 2.5)
-	draw_string(font, Vector2(r.position.x + 16, r.position.y + fs + 4), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
+	draw_string(font, Vector2(r.get_center().x - tw / 2.0, r.position.y + fs + 4), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, ink)
