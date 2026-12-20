@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 1 / step 1.8 (deploy + test on S22 Ultra)
-**Next action:** deploy.cmd; drive drags with adb input swipe; screenshots; fix issues
+**Current step:** Phase 1 / step 1.9 GATE (user play-test on S22 Ultra)
+**Next action:** collect user feedback into docs/FEEDBACK.md, apply changes, redeploy; then tag phase-1-done
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -27,7 +27,7 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 1.5 Puzzle screen: room + table + seats, tray, drag/snap/swap, rule cards with live status
 - [x] 1.6 Hint system (broken rule -> wrong seat -> one correct placement) + toast; win celebration (confetti, stars, next)
 - [x] 1.7 Level select, save progress (atomic write), Android back button, fade transitions, haptics  (verified on desktop via --level/--solve/--shot debug args)
-- [ ] 1.8 Deploy to S22 Ultra; scripted taps/drags via adb + screenshots; fix issues
+- [~] 1.8 Deploy to S22 Ultra; scripted taps/drags via adb + screenshots; fix issues  (build installed 2026-12-21; desktop screenshots OK; on-phone scripted test skipped: phone was locked)
 - [ ] 1.9 GATE: user plays, feedback -> docs/FEEDBACK.md; tag phase-1-done
 ## Phase 2: Puzzle engine + who's-fibbing + code lock  [not started]
 ## Phase 3: Riddles/patterns + game shell  [not started]
