@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 1 / step 1.10a (feedback round 1: cast)
-**Next action:** write scripts/core/cast.gd, then puzzle rules/logic engine (1.10b-c)
+**Current step:** Phase 1 / step 1.10e (UI: cards with traits, 2-row tray, catch radius, 3-tier hints)
+**Next action:** update seating_screen.gd + room_view.gd (lamps/plants/multi hint seats) + menu.gd (cast parade, 12 tiles); then desktop screenshots
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -29,10 +29,10 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 1.7 Level select, save progress (atomic write), Android back button, fade transitions, haptics  (verified on desktop via --level/--solve/--shot debug args)
 - [~] 1.8 Deploy to S22 Ultra; scripted taps/drags via adb + screenshots; fix issues  (build installed 2026-12-21; desktop screenshots OK; on-phone scripted test skipped: phone was locked)
 - [ ] 1.10 Feedback round 1 (see docs/FEEDBACK.md):
-  - [ ] a. Cast: ~14 themed characters (names, costumes, traits, personalities, idle faces) in scripts/core/cast.gd + avatar drawing
-  - [ ] b. Rules: traits + new situations (lamp, plant, facing window, same/other side, near, between, either, crowd, not-across, trait wishes) with reasons
-  - [ ] c. Logic engine (human-style deduction): grading difficulty, fast solution counting, multi-solution levels (any valid seating wins)
-  - [ ] d. Generator driven by personalities; 12 levels with smooth climb, head-scratchers at the end; tests
+  - [x] a. Cast: ~14 themed characters (names, costumes, traits, personalities, idle faces) in scripts/core/cast.gd + avatar drawing
+  - [x] b. Rules: traits + new situations (lamp, plant, facing window, same/other side, near, between, either, crowd, not-across, trait wishes) with reasons
+  - [x] c. Logic engine (human-style deduction): grading difficulty, fast solution counting, multi-solution levels (any valid seating wins)
+  - [x] d. Generator driven by personalities; 12 levels with smooth climb, head-scratchers at the end; tests  (12 levels, scores 6..87, what-ifs 0..3, 21 trait wishes; tests 7/7)
   - [ ] e. UI: guest cards w/ traits + reasons, 2-row tray, bigger catch radius, 3-tier hints (think / nudge / reveal) with badge
   - [ ] f. Deploy, verify, hand back to user
 - [ ] 1.9 GATE: user plays, feedback -> docs/FEEDBACK.md; tag phase-1-done

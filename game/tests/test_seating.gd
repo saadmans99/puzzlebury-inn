@@ -1,23 +1,32 @@
 extends RefCounted
-## Seating puzzle logic: layout, rules, solver uniqueness, generator, shipped levels.
+## Seating puzzle logic: layout, wishes, engine vs brute force, generator, shipped levels, hints.
 
 const LEVELS_PATH := "res://levels/seating.json"
+const S := SeatingPuzzle.Status
 
 
 func _table() -> SeatingPuzzle:
 	var p := SeatingPuzzle.new()
-	p.build_layout({"cols": 3, "rows": 2, "windows": [1], "fire": "left"})
+	p.build_layout({"cols": 3, "rows": 2, "windows": [1], "fire": "left", "lamps": [2], "plants": [[0, 1]]})
+	return p
+
+
+func _with_guests(p: SeatingPuzzle, ids: Array) -> SeatingPuzzle:
+	for id in ids:
+		p.add_guest(id)
 	return p
 
 
 func test_layout_neighbors_and_tags(t) -> void:
 	var p := _table()
 	t.equal(p.seat_count(), 6)
-	# Seat 1 is (col 1, row 0): neighbors 0 and 2, across is seat 4.
 	t.equal(Array(p.neighbors[1]), [0, 2])
 	t.equal(p.across[1], 4)
 	t.check(p.seat_tags[1].has("window"), "middle top seat is a window seat")
 	t.check(p.seat_tags[0].has("fire") and p.seat_tags[3].has("fire"), "left column is by the fire")
+	t.check(p.seat_tags[2].has("lamp") and p.seat_tags[5].has("lamp"), "lamp covers its column")
+	t.check(p.seat_tags[3].has("plant"), "plant seat")
+	t.check(p.seat_tags[4].has("view") and not p.seat_tags[1].has("view"), "near side faces the window")
 	t.check(p.seat_tags[0].has("end") and not p.seat_tags[1].has("end"), "end tags")
 
 
@@ -29,64 +38,121 @@ func test_missing_seat_changes_ends(t) -> void:
 
 
 func test_rule_status(t) -> void:
-	var p := _table()
-	for i in 3:
-		p.guests.append({"name": "G%d" % i, "color": Color.WHITE, "acc": ""})
-	var pos := PackedInt32Array([1, 4, -1])
+	var p := _with_guests(_table(), ["smokey", "duchess", "chilly", "bob"])
+	# Smokey top-middle (window), Duchess facing him, Chilly top-left (fire), Bob waiting.
+	var pos := PackedInt32Array([1, 4, 0, -1])
 	var occ := p.occupancy(pos)
-	var S := SeatingPuzzle.Status
 	t.equal(p.rule_status(SeatingPuzzle.make_rule("across", 0, 1), pos, occ), S.OK)
 	t.equal(p.rule_status(SeatingPuzzle.make_rule("next", 0, 1), pos, occ), S.BROKEN)
-	t.equal(p.rule_status(SeatingPuzzle.make_rule("next", 0, 2), pos, occ), S.PENDING)
-	t.equal(p.rule_status(SeatingPuzzle.make_rule("tag", 0, -1, "window"), pos, occ), S.OK)
-	t.equal(p.rule_status(SeatingPuzzle.make_rule("not_tag", 1, -1, "fire"), pos, occ), S.OK)
-	t.equal(p.rule_status(SeatingPuzzle.make_rule("alone", 0), pos, occ), S.OK)
-	pos[2] = 0
-	occ = p.occupancy(pos)
-	t.equal(p.rule_status(SeatingPuzzle.make_rule("alone", 0), pos, occ), S.BROKEN)
+	t.equal(p.rule_status(SeatingPuzzle.make_rule("next", 0, 3), pos, occ), S.PENDING)
+	t.equal(p.rule_status(SeatingPuzzle.make_rule("same_side", 0, 2), pos, occ), S.OK)
+	t.equal(p.rule_status(SeatingPuzzle.make_rule("other_side", 0, 1), pos, occ), S.OK)
+	t.equal(p.rule_status(SeatingPuzzle.make_rule("near", 2, 0), pos, occ), S.OK)
+	var apart := SeatingPuzzle.make_rule("apart_trait", 1)
+	apart["trait"] = "smelly"
+	t.equal(p.rule_status(apart, pos, occ), S.OK, "Duchess has no smelly neighbor yet")
+	apart["a"] = 2
+	t.equal(p.rule_status(apart, pos, occ), S.BROKEN, "Chilly sits beside smelly Smokey")
+	var either := SeatingPuzzle.make_rule("either", 2, -1, "lamp")
+	either["tag2"] = "fire"
+	t.equal(p.rule_status(either, pos, occ), S.OK)
+	var between := SeatingPuzzle.make_rule("between", 0, 2)
+	between["c"] = 3
+	t.equal(p.rule_status(between, pos, occ), S.PENDING)
+	t.equal(p.rule_status(SeatingPuzzle.make_rule("crowd", 0), pos, occ), S.PENDING)
+	t.equal(p.rule_status(SeatingPuzzle.make_rule("alone", 1), pos, occ), S.OK)
 
 
-func test_solver_counts(t) -> void:
-	var p := SeatingPuzzle.new()
-	p.build_layout({"cols": 3, "rows": 1, "windows": [0]})
-	for i in 3:
-		p.guests.append({"name": "G%d" % i, "color": Color.WHITE, "acc": ""})
-	var s := SeatingSolver.new()
-	t.equal(s.count_solutions(p, 100), 6, "no rules: 3! seatings")
-	p.rules.append(SeatingPuzzle.make_rule("tag", 0, -1, "window"))
-	t.equal(s.count_solutions(p, 100), 2)
-	p.rules.append(SeatingPuzzle.make_rule("next", 2, 0))
-	t.equal(s.count_solutions(p, 100), 1)
-	t.equal(Array(s.first_solution), [0, 2, 1])
+func test_engine_matches_brute_force(t) -> void:
+	var rng := RandomNumberGenerator.new()
+	var compared := 0
+	var specs := [
+		{"cols": 3, "rows": 2, "windows": [0, 2], "fire": "left", "lamps": [1]},
+		{"cols": 5, "rows": 1, "windows": [1, 2], "fire": "right", "plants": [[4, 0]]},
+	]
+	for seed in 30:
+		rng.seed = seed
+		var spec: Dictionary = specs[seed % 2]
+		# Generate with a loose solution cap so counts above 1 get compared too.
+		var d := SeatingGenerator.generate(spec, 5 if seed % 2 == 0 else 4, rng, {"max_solutions": 4, "max_trials": 9})
+		if d.is_empty():
+			continue
+		var p := SeatingPuzzle.from_dict(d)
+		var fast := SeatingLogic.new(p).count_solutions([], 100)
+		var slow := SeatingSolver.new().count_solutions(p, 100)
+		t.equal(fast, slow, "seed %d engine vs brute force" % seed)
+		# Drop a wish: counts must still agree (catches unsound pruning).
+		p.rules.remove_at(0)
+		t.equal(SeatingLogic.new(p).count_solutions([], 100), SeatingSolver.new().count_solutions(p, 100), "seed %d minus one wish" % seed)
+		compared += 1
+	t.check(compared >= 10, "compared enough puzzles (%d)" % compared)
 
 
-func test_generator_makes_unique_puzzles(t) -> void:
+func test_generator_respects_solution_cap(t) -> void:
 	var rng := RandomNumberGenerator.new()
 	var made := 0
-	for seed in 20:
-		rng.seed = seed
-		var d := SeatingGenerator.generate({"cols": 3, "rows": 2, "windows": [0, 2], "fire": "left"}, 5, rng)
+	for seed in 12:
+		rng.seed = 100 + seed
+		var d := SeatingGenerator.generate({"cols": 4, "rows": 2, "windows": [1, 2], "fire": "left", "lamps": [3]}, 6, rng, {"max_solutions": 2})
 		if d.is_empty():
 			continue
 		made += 1
 		var p := SeatingPuzzle.from_dict(d)
-		t.equal(SeatingSolver.new().count_solutions(p), 1, "seed %d unique" % seed)
-		t.check(p.is_solved(p.solution), "seed %d stored solution valid" % seed)
-	t.check(made >= 10, "generator succeeds most of the time (%d/20)" % made)
+		var n := SeatingLogic.new(p).count_solutions([], 10)
+		t.check(n >= 1 and n <= 2, "seed %d has 1-2 seatings (%d)" % [seed, n])
+		t.check(p.is_solved(p.solution), "seed %d stored seating valid" % seed)
+	t.check(made >= 4, "generator succeeds often enough (%d/12)" % made)
 
 
-func test_shipped_levels_are_unique(t) -> void:
+func test_shipped_levels(t) -> void:
 	if not FileAccess.file_exists(LEVELS_PATH):
 		t.check(false, "missing " + LEVELS_PATH)
 		return
 	var data = JSON.parse_string(FileAccess.get_file_as_string(LEVELS_PATH))
-	t.check(data is Array and data.size() > 0, "levels file has levels")
+	t.check(data is Array and data.size() >= 12, "12+ levels")
+	var prev_score := -1
 	for d in data:
 		var p := SeatingPuzzle.from_dict(d)
-		t.equal(SeatingSolver.new().count_solutions(p), 1, "level %s unique" % p.id)
-		t.check(p.is_solved(p.solution), "level %s stored solution valid" % p.id)
+		var n := SeatingLogic.new(p).count_solutions([], 10)
+		t.check(n >= 1 and n <= 3, "level %s has 1-3 valid seatings (%d)" % [p.id, n])
+		t.check(p.is_solved(p.solution), "level %s stored seating valid" % p.id)
+		var grade := SeatingLogic.new(p).grade(3)
+		t.check(grade["ok"], "level %s solvable by logic" % p.id)
 		var per := {}
 		for r in p.rules:
 			per[r["a"]] = per.get(r["a"], 0) + 1
+			t.check(r["b"] < p.guest_count() and r["c"] < p.guest_count(), "level %s rule refs valid" % p.id)
 		for g in per:
 			t.check(per[g] <= 2, "level %s: guest %d has at most 2 wishes" % [p.id, g])
+		if grade["ok"]:
+			t.check(grade["score"] >= prev_score - 2, "level %s not much easier than the one before" % p.id)
+			prev_score = grade["score"]
+		# Personality consistency: nobody wants to be close to someone they can't stand.
+		for r in p.rules:
+			if r["type"] in ["next", "across", "near", "same_side", "between"]:
+				for other in [r["b"], r["c"]]:
+					if other >= 0:
+						t.check(not SeatingGenerator._dislikes(p, r["a"], other),
+							"level %s: %s" % [p.id, p.rule_text(r)])
+
+
+func test_hints_point_to_a_real_answer(t) -> void:
+	var data = JSON.parse_string(FileAccess.get_file_as_string(LEVELS_PATH))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
+	for d in data:
+		var p := SeatingPuzzle.from_dict(d)
+		# Start from a partial, correct seating: some guests already in their answer seats.
+		var pos := p.empty_assignment()
+		for g in p.guest_count():
+			if rng.randf() < 0.3:
+				pos[g] = p.solution[g]
+		var logic := SeatingLogic.new(p)
+		var e := logic.explain(pos)
+		if e["kind"] == "done":
+			continue
+		t.check(e.has("guest") and pos[e["guest"]] < 0, "level %s hint is about a waiting guest" % p.id)
+		var pos2 := pos.duplicate()
+		pos2[e["guest"]] = e["seat"]
+		t.check(SeatingLogic.new(p).count_solutions(SeatingLogic.new(p).domains(pos2), 1) == 1, "level %s hinted seat keeps the table solvable" % p.id)
+		t.check((e["seats"] as PackedInt32Array).has(e["seat"]), "level %s candidate seats include the answer" % p.id)

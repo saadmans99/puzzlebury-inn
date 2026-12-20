@@ -9,12 +9,12 @@ func _initialize() -> void:
 		var p := SeatingPuzzle.from_dict(d)
 		var names := []
 		for g in p.guests:
-			names.append(g["name"])
-		print("\n== %s  %dx%d seats, guests: %s" % [p.id, p.cols, p.rows, ", ".join(names)])
+			var tr: Array = g["traits"]
+			names.append(g["name"] + (" (%s)" % ", ".join(tr) if not tr.is_empty() else ""))
+		var grade := SeatingLogic.new(p).grade(3)
+		print("\n== %s  %dx%d  score %d, what-ifs %d, valid seatings %d" % [p.id, p.cols, p.rows,
+			grade.get("score", -1), grade.get("trials", -1), SeatingLogic.new(p).count_solutions([], 10)])
+		print("   guests: " + ", ".join(names))
 		for r in p.rules:
-			print("   - " + p.rule_text(r))
-		var sol := []
-		for g in p.guest_count():
-			sol.append("%s@%s%s" % [p.guests[g]["name"], p.seat_cells[p.solution[g]], p.seat_tags[p.solution[g]]])
-		print("   solution: " + " ".join(sol))
+			print("   - " + p.rule_text(r) + (" (%s)" % r["why"] if r["why"] != "" else ""))
 	quit(0)
