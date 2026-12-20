@@ -1,0 +1,585 @@
+[
+	{
+		"guests": [
+			{
+				"acc": "sprout",
+				"color": "#7fd1ae",
+				"name": "Mint"
+			},
+			{
+				"acc": "beret",
+				"color": "#b58ad8",
+				"name": "Plum"
+			},
+			{
+				"acc": "scarf",
+				"color": "#f4a6c6",
+				"name": "Rose"
+			}
+		],
+		"id": "s01",
+		"layout": {
+			"cols": 3,
+			"rows": 1,
+			"windows": [
+				0
+			]
+		},
+		"rules": [
+			{
+				"a": 1,
+				"b": 0,
+				"type": "apart"
+			},
+			{
+				"a": 0,
+				"tag": "window",
+				"type": "tag"
+			}
+		],
+		"solution": [
+			0,
+			2,
+			1
+		],
+		"tip": "Drag each guest onto a seat. Make every wish come true!"
+	},
+	{
+		"guests": [
+			{
+				"acc": "flower",
+				"color": "#f7b58b",
+				"name": "Peach"
+			},
+			{
+				"acc": "scarf",
+				"color": "#f4a6c6",
+				"name": "Rose"
+			},
+			{
+				"acc": "bow",
+				"color": "#f28b82",
+				"name": "Coral"
+			},
+			{
+				"acc": "glasses",
+				"color": "#f6c85f",
+				"name": "Sunny"
+			}
+		],
+		"id": "s02",
+		"layout": {
+			"cols": 4,
+			"fire": "right",
+			"rows": 1,
+			"windows": [
+				1,
+				2
+			]
+		},
+		"rules": [
+			{
+				"a": 2,
+				"b": 3,
+				"type": "apart"
+			},
+			{
+				"a": 1,
+				"b": 2,
+				"type": "next"
+			},
+			{
+				"a": 1,
+				"tag": "fire",
+				"type": "tag"
+			}
+		],
+		"solution": [
+			1,
+			3,
+			2,
+			0
+		],
+		"tip": "\"Next to\" means side by side."
+	},
+	{
+		"guests": [
+			{
+				"acc": "glasses",
+				"color": "#f6c85f",
+				"name": "Sunny"
+			},
+			{
+				"acc": "beret",
+				"color": "#b58ad8",
+				"name": "Plum"
+			},
+			{
+				"acc": "scarf",
+				"color": "#f4a6c6",
+				"name": "Rose"
+			},
+			{
+				"acc": "beanie",
+				"color": "#8ec5f0",
+				"name": "Sky"
+			}
+		],
+		"id": "s03",
+		"layout": {
+			"cols": 5,
+			"fire": "right",
+			"rows": 1,
+			"windows": [
+				0,
+				1
+			]
+		},
+		"rules": [
+			{
+				"a": 2,
+				"b": 1,
+				"type": "next"
+			},
+			{
+				"a": 3,
+				"b": 1,
+				"type": "next"
+			},
+			{
+				"a": 1,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 0,
+				"b": 3,
+				"type": "next"
+			}
+		],
+		"solution": [
+			3,
+			1,
+			0,
+			2
+		],
+		"tip": "More seats than guests, so one seat stays empty."
+	},
+	{
+		"guests": [
+			{
+				"acc": "beret",
+				"color": "#b58ad8",
+				"name": "Plum"
+			},
+			{
+				"acc": "beanie",
+				"color": "#8ec5f0",
+				"name": "Sky"
+			},
+			{
+				"acc": "bow",
+				"color": "#f28b82",
+				"name": "Coral"
+			},
+			{
+				"acc": "glasses",
+				"color": "#f6c85f",
+				"name": "Sunny"
+			}
+		],
+		"id": "s04",
+		"layout": {
+			"cols": 2,
+			"fire": "right",
+			"rows": 2,
+			"windows": [
+				0
+			]
+		},
+		"rules": [
+			{
+				"a": 3,
+				"b": 2,
+				"type": "across"
+			},
+			{
+				"a": 2,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 0,
+				"b": 3,
+				"type": "next"
+			}
+		],
+		"solution": [
+			3,
+			1,
+			0,
+			2
+		],
+		"tip": "\"Across\" means facing each other over the table."
+	},
+	{
+		"guests": [
+			{
+				"acc": "sprout",
+				"color": "#7fd1ae",
+				"name": "Mint"
+			},
+			{
+				"acc": "beret",
+				"color": "#b58ad8",
+				"name": "Plum"
+			},
+			{
+				"acc": "beanie",
+				"color": "#8ec5f0",
+				"name": "Sky"
+			},
+			{
+				"acc": "tophat",
+				"color": "#a8c686",
+				"name": "Sage"
+			},
+			{
+				"acc": "bow",
+				"color": "#f28b82",
+				"name": "Coral"
+			}
+		],
+		"id": "s05",
+		"layout": {
+			"cols": 3,
+			"fire": "left",
+			"rows": 2,
+			"windows": [
+				0,
+				2
+			]
+		},
+		"rules": [
+			{
+				"a": 0,
+				"b": 3,
+				"type": "across"
+			},
+			{
+				"a": 3,
+				"type": "alone"
+			},
+			{
+				"a": 4,
+				"b": 1,
+				"type": "apart"
+			},
+			{
+				"a": 0,
+				"b": 4,
+				"type": "next"
+			},
+			{
+				"a": 1,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 1,
+				"tag": "fire",
+				"type": "not_tag"
+			}
+		],
+		"solution": [
+			3,
+			2,
+			5,
+			0,
+			4
+		],
+		"tip": "Stuck? The bulb gives a small hint."
+	},
+	{
+		"guests": [
+			{
+				"acc": "bow",
+				"color": "#f28b82",
+				"name": "Coral"
+			},
+			{
+				"acc": "glasses",
+				"color": "#f6c85f",
+				"name": "Sunny"
+			},
+			{
+				"acc": "scarf",
+				"color": "#f4a6c6",
+				"name": "Rose"
+			},
+			{
+				"acc": "beret",
+				"color": "#b58ad8",
+				"name": "Plum"
+			},
+			{
+				"acc": "flower",
+				"color": "#f7b58b",
+				"name": "Peach"
+			},
+			{
+				"acc": "tophat",
+				"color": "#a8c686",
+				"name": "Sage"
+			}
+		],
+		"id": "s06",
+		"layout": {
+			"cols": 3,
+			"fire": "right",
+			"rows": 2,
+			"windows": [
+				1
+			]
+		},
+		"rules": [
+			{
+				"a": 1,
+				"b": 0,
+				"type": "next"
+			},
+			{
+				"a": 4,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 3,
+				"b": 1,
+				"type": "across"
+			},
+			{
+				"a": 4,
+				"b": 0,
+				"type": "apart"
+			},
+			{
+				"a": 5,
+				"b": 0,
+				"type": "apart"
+			},
+			{
+				"a": 0,
+				"tag": "window",
+				"type": "tag"
+			}
+		],
+		"solution": [
+			1,
+			0,
+			2,
+			3,
+			5,
+			4
+		]
+	},
+	{
+		"guests": [
+			{
+				"acc": "bow",
+				"color": "#f28b82",
+				"name": "Coral"
+			},
+			{
+				"acc": "glasses",
+				"color": "#f6c85f",
+				"name": "Sunny"
+			},
+			{
+				"acc": "sprout",
+				"color": "#7fd1ae",
+				"name": "Mint"
+			},
+			{
+				"acc": "tophat",
+				"color": "#a8c686",
+				"name": "Sage"
+			},
+			{
+				"acc": "beret",
+				"color": "#b58ad8",
+				"name": "Plum"
+			},
+			{
+				"acc": "scarf",
+				"color": "#f4a6c6",
+				"name": "Rose"
+			}
+		],
+		"id": "s07",
+		"layout": {
+			"cols": 4,
+			"fire": "left",
+			"rows": 2,
+			"windows": [
+				1,
+				2
+			]
+		},
+		"rules": [
+			{
+				"a": 2,
+				"b": 4,
+				"type": "across"
+			},
+			{
+				"a": 0,
+				"b": 1,
+				"type": "apart"
+			},
+			{
+				"a": 1,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 0,
+				"b": 5,
+				"type": "next"
+			},
+			{
+				"a": 4,
+				"tag": "window",
+				"type": "not_tag"
+			},
+			{
+				"a": 5,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 4,
+				"b": 5,
+				"type": "next"
+			},
+			{
+				"a": 3,
+				"b": 2,
+				"type": "next"
+			}
+		],
+		"solution": [
+			1,
+			4,
+			7,
+			6,
+			3,
+			2
+		]
+	},
+	{
+		"guests": [
+			{
+				"acc": "bow",
+				"color": "#f28b82",
+				"name": "Coral"
+			},
+			{
+				"acc": "beanie",
+				"color": "#8ec5f0",
+				"name": "Sky"
+			},
+			{
+				"acc": "tophat",
+				"color": "#a8c686",
+				"name": "Sage"
+			},
+			{
+				"acc": "scarf",
+				"color": "#f4a6c6",
+				"name": "Rose"
+			},
+			{
+				"acc": "glasses",
+				"color": "#f6c85f",
+				"name": "Sunny"
+			},
+			{
+				"acc": "flower",
+				"color": "#f7b58b",
+				"name": "Peach"
+			},
+			{
+				"acc": "beret",
+				"color": "#b58ad8",
+				"name": "Plum"
+			}
+		],
+		"id": "s08",
+		"layout": {
+			"cols": 4,
+			"fire": "right",
+			"rows": 2,
+			"windows": [
+				0,
+				3
+			]
+		},
+		"rules": [
+			{
+				"a": 3,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 6,
+				"b": 1,
+				"type": "next"
+			},
+			{
+				"a": 2,
+				"b": 3,
+				"type": "apart"
+			},
+			{
+				"a": 1,
+				"b": 4,
+				"type": "next"
+			},
+			{
+				"a": 4,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 2,
+				"tag": "window",
+				"type": "not_tag"
+			},
+			{
+				"a": 5,
+				"tag": "window",
+				"type": "not_tag"
+			},
+			{
+				"a": 3,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 0,
+				"b": 6,
+				"type": "next"
+			}
+		],
+		"solution": [
+			4,
+			6,
+			1,
+			3,
+			7,
+			2,
+			5
+		]
+	}
+]

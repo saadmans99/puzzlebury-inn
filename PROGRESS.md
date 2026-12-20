@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 0 DONE (tag phase-0-done). Next: Phase 1 look-and-feel prototype (seating puzzle)
-**Next action:** expand Phase 1 into steps in this file, then build the style guide + one seating puzzle
+**Current step:** Phase 1 / step 1.4-1.5 (guest avatars + puzzle screen)
+**Next action:** write scripts/ui/guest_avatar.gd, room view, puzzle screen; register autoloads (UiTheme, Game)
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -19,7 +19,16 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 0.10 Install + run APK on S22 Ultra; one-command redeploy script toolchain/scripts/deploy.ps1  (evidence: cold deploy 23 s, app focused, 0 crashes; also F:PuzzleProtodeploy.cmd double-click)
 - [x] 0.11 Tag `phase-0-done`; update memory note
 
-## Phase 1: Look and feel prototype (seating puzzle)  [not started]
+## Phase 1: Look and feel prototype (seating puzzle)
+- [x] 1.1 Fonts (OFL: Nunito body, Fredoka titles) + palette + global theme autoload
+- [x] 1.2 Seating logic (pure GDScript): model, rule evaluation, solver (unique-solution count), generator; headless test runner  (evidence: tests/run_tests.gd 6/6 pass)
+- [x] 1.3 Generate + pick ~8 ramped levels -> game/levels/seating.json (each verified unique by tests)  (tools/gen_levels.gd; review with tools/print_levels.gd)
+- [ ] 1.4 Guest avatars: procedural vector drawing, color + accessory per guest (colorblind-safe), moods, blink
+- [ ] 1.5 Puzzle screen: room + table + seats, tray, drag/snap/swap, rule cards with live status
+- [ ] 1.6 Hint system (broken rule -> wrong seat -> one correct placement) + toast; win celebration (confetti, stars, next)
+- [ ] 1.7 Level select, save progress (atomic write), Android back button, fade transitions, haptics
+- [ ] 1.8 Deploy to S22 Ultra; scripted taps/drags via adb + screenshots; fix issues
+- [ ] 1.9 GATE: user plays, feedback -> docs/FEEDBACK.md; tag phase-1-done
 ## Phase 2: Puzzle engine + who's-fibbing + code lock  [not started]
 ## Phase 3: Riddles/patterns + game shell  [not started]
 ## Phase 4: Art, animation, sound polish  [not started]
