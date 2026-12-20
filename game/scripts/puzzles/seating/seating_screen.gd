@@ -799,7 +799,10 @@ func _win() -> void:
 		tw.tween_interval(0.25 + g * 0.07)
 		tw.tween_property(t, "position:y", base.y - 46, 0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		tw.tween_property(t, "position:y", base.y, 0.22).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
-	add_child(Confetti.new())
+	# Draw order: guests use z 0-3500 (by depth); confetti, dim layer and panel sit above them.
+	var confetti := Confetti.new()
+	confetti.z_index = 4092
+	add_child(confetti)
 	await get_tree().create_timer(1.0).timeout
 	_show_win_panel(s)
 
@@ -808,7 +811,7 @@ func _show_win_panel(s: int) -> void:
 	var dim := ColorRect.new()
 	dim.color = Color(Palette.INK, 0.0)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dim.z_index = 4090
+	dim.z_index = 10   # above the room, below the guests: the happy table stays lit
 	add_child(dim)
 	dim.create_tween().tween_property(dim, "color:a", 0.35, 0.25)
 
@@ -870,7 +873,15 @@ func _show_win_panel(s: int) -> void:
 		box.add_child(done)
 
 	panel.reset_size()
-	panel.position = (size - panel.size) / 2.0
+	# Over the (now empty) waiting rug, so the seated guests stay visible above it.
+	var lowest := 0.0
+	for p in room.seat_points:
+		lowest = maxf(lowest, p.y)
+	# Below the table if it fits, otherwise over the wish cards (no longer needed once solved).
+	var py := lowest + _T * 0.22
+	if py + panel.size.y > size.y - 24:
+		py = top_bar.position.y + top_bar.size.y + 24
+	panel.position = Vector2((size.x - panel.size.x) / 2.0, py)
 	panel.pivot_offset = panel.size / 2.0
 	panel.scale = Vector2(0.85, 0.85)
 	panel.modulate.a = 0.0
