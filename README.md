@@ -18,3 +18,6 @@ Everything for the project lives in this folder.
 - `secrets/`    signing keystore (git-ignored, back up elsewhere)
 
 Test device: Samsung S22 Ultra only. Support floor: Android 7.0 (API 24).
+
+## Build and run on the phone
+Connect the S22 Ultra by USB (unlocked, USB debugging on), then double-click `deploy.cmd`.

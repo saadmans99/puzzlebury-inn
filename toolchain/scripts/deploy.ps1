@@ -10,13 +10,24 @@ $pkg    = 'com.placeholder.puzzleproto'
 
 New-Item -ItemType Directory -Force (Split-Path $apk) | Out-Null
 if (Test-Path $apk) { Remove-Item $apk }
-& $godot --headless --path (Join-Path $root 'game') --export-debug 'Android' $apk
-if (-not (Test-Path $apk)) { throw "Export failed: no APK at $apk" }
+& $godot --headless --path (Join-Path $root 'game') --export-debug 'Android' $apk *> (Join-Path $root 'builds\debug\export.log')
+if (-not (Test-Path $apk)) { throw "Export failed: see builds\debug\export.log" }
 "APK: {0:N1} MB" -f ((Get-Item $apk).Length / 1MB)
 if ($NoInstall) { return }
 
+# Start the adb server fully detached. If adb spawns it from this script, the server
+# inherits our console/pipe handles and whoever launched the script waits forever.
+# Start-Process without -Wait uses ShellExecute, so no handles are inherited.
+function Test-AdbServer { try { $c = New-Object Net.Sockets.TcpClient; $c.Connect('127.0.0.1', 5037); $c.Close(); $true } catch { $false } }
+if (-not (Test-AdbServer)) {
+    Start-Process -FilePath $adb -ArgumentList 'start-server' -WindowStyle Hidden
+    for ($i = 0; $i -lt 40 -and -not (Test-AdbServer); $i++) { Start-Sleep -Milliseconds 250 }
+}
 $devices = & $adb devices | Select-String "`tdevice$"
 if (-not $devices) { throw 'No phone found. Plug in the S22 Ultra, unlock it, allow USB debugging.' }
-& $adb install -r $apk
-& $adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1 | Out-Null
-"Launched $pkg"
+# --no-incremental: incremental install leaves a streaming adb helper running, which hangs callers.
+& $adb install -r --no-incremental $apk
+$activity = (& $adb shell cmd package resolve-activity --brief $pkg | Select-Object -Last 1).Trim()
+& $adb shell am force-stop $pkg
+& $adb shell am start -n $activity | Out-Null
+"Launched $activity"

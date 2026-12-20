@@ -19,3 +19,10 @@ Recorded: 2026-12-20
 ## Files outside F:\PuzzleProto (unavoidable / standard)
 - `C:\Users\pc\.android\` (~260 MB): Google's Android CLI unpacks itself here (`bin\android-cli.exe`, `cli\`). Analytics is opted out (`analytics.settings` hasOptedIn=false). adb also keeps its USB-debugging key pair (`adbkey`) here, the standard location. Safe to delete when the project is finished; it is re-created on demand.
 - Note: `sdkmanager` is deprecated and forwards to the Android CLI (`android sdk install ...`). Do not include `cmdline-tools/latest` in an install run: it tries to overwrite its own running exe and aborts the whole run.
+
+## Phone deploy (verified 2026-12-21)
+- Device: Samsung S22 Ultra SM-S908U, Adreno 730, screen 1440x3088, game view 1080x2316.
+- Phone settings: Developer options on, USB debugging on, Auto Blocker off, USB mode "Transfer files".
+- Deploy: double-click `F:\PuzzleProto\deploy.cmd` (or run toolchain\scripts\deploy.ps1). ~25 s build+install+launch.
+- deploy.ps1 gotchas fixed: adb server must be started detached (else callers hang on inherited handles);
+  install uses --no-incremental (incremental leaves a streaming adb helper running).

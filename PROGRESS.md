@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 0 / step 0.9 (phone: USB debugging; needs user)
-**Next action:** user enables Developer options + USB debugging on S22 Ultra and connects; check `adb devices`; then run deploy.ps1
+**Current step:** Phase 0 DONE (tag phase-0-done). Next: Phase 1 look-and-feel prototype (seating puzzle)
+**Next action:** expand Phase 1 into steps in this file, then build the style guide + one seating puzzle
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -15,9 +15,9 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 0.6 Godot editor settings -> toolchain JDK17 + android-sdk; debug keystore at toolchain/godot/editor_data/keystores/debug.keystore (alias androiddebugkey / pass android)
 - [x] 0.7 Create game/ project (placeholder name, Compatibility renderer, portrait 1080x1920, minSdk 24, arm64+armv7)  (evidence: headless --import OK)
 - [x] 0.8 Hello scene with a test button; export debug APK to builds/debug  (evidence: builds/debug/puzzleproto-debug.apk 53 MB debug; aapt2: minSdk 24, target 36, arm64-v8a + armeabi-v7a, portrait)
-- [ ] 0.9 S22 Ultra: enable Developer options + USB debugging, `adb devices` lists it  (needs user)
-- [ ] 0.10 Install + run APK on S22 Ultra; one-command redeploy script toolchain/scripts/deploy.ps1
-- [ ] 0.11 Tag `phase-0-done`; update memory note
+- [x] 0.9 S22 Ultra: enable Developer options + USB debugging, `adb devices` lists it  (needs user)  (S22 Ultra = SM-S908U, device, USB mode "Transfer files", Auto Blocker off)
+- [x] 0.10 Install + run APK on S22 Ultra; one-command redeploy script toolchain/scripts/deploy.ps1  (evidence: cold deploy 23 s, app focused, 0 crashes; also F:PuzzleProtodeploy.cmd double-click)
+- [x] 0.11 Tag `phase-0-done`; update memory note
 
 ## Phase 1: Look and feel prototype (seating puzzle)  [not started]
 ## Phase 2: Puzzle engine + who's-fibbing + code lock  [not started]
