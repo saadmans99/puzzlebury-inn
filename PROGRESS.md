@@ -1,6 +1,6 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** STOPPED after Phase 3 (user instruction). Waiting for user play-test of Phases 1-3.
+**Current step:** STOPPED after Phase 3 (user instruction). Build installed on S22 Ultra 2026-12-21 and smoke-tested on the phone (menu, room sheets, Lobby tap+drag, Dining drag, daily riddle; no errors). Waiting for user play-test.
 **Next action:** user installs (deploy.cmd), plays all 4 rooms + daily, posts issues/feedback; then apply feedback; Phase 4 (art/sound polish) only when user says go
 **In-flight (STARTED, not finished):** none
 
