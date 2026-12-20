@@ -41,8 +41,8 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 2.2 Who's Fibbing logic: incident, suspects in a row, statements (culprit / honesty / traits / positions), solver, generator, grading, tests  (8 levels baked: scores 17..98; tests 11/11)
 - [x] 2.3 Who's Fibbing screen (Lobby): statement cards w/ live consistency, tap = truth/fib, drag magnifier = accuse, 3-tier hints, win  (desktop shots: f06, f06h2, f03win)
 - [x] 2.4 Code Lock logic: clues (guess feedback, sum, even/odd, compare, contains), solver, generator, grading, tests  (8 levels baked: 3->4 digits, scores 26..78; tests 16/16)
-- [ ] 2.5 Code Lock screen (Safe): padlock with dials, clue notes, digit notes pad, Try, 3-tier hints, open animation
-- [ ] 2.6 Bake ~8 ramped levels per new type; tests green
+- [x] 2.5 Code Lock screen (Safe): padlock with dials, clue notes, digit notes pad, Try, 3-tier hints, open animation  (shots k01, k02, k08h2, k05win)
+- [x] 2.6 Bake ~8 ramped levels per new type; tests green  (seating 12, lobby 8, safe 8)
 - [ ] 2.7 Desktop screenshots of every screen; APK built; hand back (GATE: user plays all three types)
 ## Phase 3: Riddles/patterns + game shell  [not started]
 ## Phase 4: Art, animation, sound polish  [not started]
