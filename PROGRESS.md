@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 3 / step 3.1 (pattern puzzle logic)  [Phase 1 round 1 + Phase 2 builds await user play-test]
-**Next action:** scripts/puzzles/pattern/pattern_puzzle.gd + generator + tests
+**Current step:** Phase 3 / step 3.3 (Library screen)  [USER: stop after Phase 3]
+**Next action:** scripts/puzzles/library/{library_view.gd, library_screen.gd}, ROOMS entry, scenes/puzzles/library.tscn
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -45,8 +45,8 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 2.6 Bake ~8 ramped levels per new type; tests green  (seating 12, lobby 8, safe 8)
 - [~] 2.7 Desktop screenshots of every screen; APK built; hand back (GATE: user plays all three types)  (APK built 2026-12-21; phone not connected: user runs deploy.cmd; GATE pending user play)
 ## Phase 3: Riddles/patterns + game shell  (started 2026-12-21 while user play-tests)
-- [ ] 3.1 Pattern puzzle logic ("Library"): number sequences + symbol sequences, multiple choice, rule families, distractors, generator, tests
-- [ ] 3.2 Riddle puzzle logic: original inn-themed riddle bank, letter-tile answers with decoy letters, tests
+- [x] 3.1 Pattern puzzle logic ("Library"): number sequences + symbol sequences, multiple choice, rule families, distractors, generator, tests
+- [x] 3.2 Riddle puzzle logic: original inn-themed riddle bank, letter-tile answers with decoy letters, tests  (20 riddles; 12 Library levels baked; tests 21/21)
 - [ ] 3.3 Library screen (both kinds) on PuzzleScreen: choices / letter tiles, 3-tier hints, win
 - [ ] 3.4 Inn map: floors x rooms replaces the flat menu; floors unlock by total stars
 - [ ] 3.5 Daily puzzle: date-seeded, random room, generated on device; streak count

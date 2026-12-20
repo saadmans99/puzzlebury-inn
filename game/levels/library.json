@@ -1,0 +1,406 @@
+[
+	{
+		"answer": 1,
+		"blank": 4,
+		"explain": "Each number is three times the one before.",
+		"family": "multiply",
+		"id": "b01",
+		"kind": "numbers",
+		"options": [
+			144,
+			324,
+			116,
+			216
+		],
+		"terms": [
+			4,
+			12,
+			36,
+			108,
+			324
+		],
+		"tip": "What comes next? Tap the right answer. Careful: a wrong guess costs a star, like a hint."
+	},
+	{
+		"a": "BELL",
+		"id": "b02",
+		"kind": "riddle",
+		"letters": [
+			"L",
+			"I",
+			"E",
+			"B",
+			"L",
+			"L"
+		],
+		"nudge": "It's sitting on the lobby desk.",
+		"q": "Tap me on the front desk and someone comes running. Ding!",
+		"tip": "Solve the riddle: tap letters to spell the answer. Tap a placed letter to take it back."
+	},
+	{
+		"answer": 3,
+		"blank": 5,
+		"explain": "Look closely: the colors repeat every 3.",
+		"family": "shapes1",
+		"id": "b03",
+		"kind": "shapes",
+		"options": [
+			{
+				"color": "#f6c85f",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 180
+			},
+			{
+				"color": "#8ec5f0",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 1,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			}
+		],
+		"terms": [
+			{
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			}
+		],
+		"tip": "Shapes follow patterns too. What fills the gap?"
+	},
+	{
+		"answer": 0,
+		"blank": 4,
+		"explain": "The jumps grow by one each time (+3, +4, +5...).",
+		"family": "grow",
+		"id": "b04",
+		"kind": "numbers",
+		"options": [
+			19,
+			21,
+			26,
+			16
+		],
+		"terms": [
+			1,
+			4,
+			8,
+			13,
+			19
+		]
+	},
+	{
+		"a": "GHOST",
+		"id": "b05",
+		"kind": "riddle",
+		"letters": [
+			"T",
+			"O",
+			"G",
+			"T",
+			"S",
+			"H",
+			"T",
+			"T"
+		],
+		"nudge": "Spooky and see-through.",
+		"q": "Boo is one. You can see right through me, and I say boo at night."
+	},
+	{
+		"answer": 3,
+		"blank": 5,
+		"explain": "Look closely: the dots go 1, 3, 2 and repeat, and the colors repeat every 3.",
+		"family": "shapes2",
+		"id": "b06",
+		"kind": "shapes",
+		"options": [
+			{
+				"color": "#f28b82",
+				"dots": 3,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 2,
+				"shape": "circle",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 180
+			},
+			{
+				"color": "#f28b82",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 0
+			}
+		],
+		"terms": [
+			{
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 3,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 3,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 0
+			}
+		]
+	},
+	{
+		"answer": 3,
+		"blank": 2,
+		"explain": "They are square numbers plus 1 (9, 16, 25...).",
+		"family": "squares",
+		"id": "b07",
+		"kind": "numbers",
+		"options": [
+			24,
+			34,
+			27,
+			26
+		],
+		"terms": [
+			10,
+			17,
+			26,
+			37,
+			50,
+			65
+		],
+		"tip": "The gap can be in the middle now."
+	},
+	{
+		"a": "FOOTSTEPS",
+		"id": "b08",
+		"kind": "riddle",
+		"letters": [
+			"R",
+			"T",
+			"O",
+			"E",
+			"S",
+			"P",
+			"L",
+			"T",
+			"S",
+			"O",
+			"F",
+			"H"
+		],
+		"nudge": "Walk across the room and look back.",
+		"q": "The more you take, the more you leave behind, especially on a muddy lobby carpet."
+	},
+	{
+		"answer": 0,
+		"blank": 5,
+		"explain": "Look closely: the shapes repeat every 2, and one more dot each time, and each one turns a little more (45 degrees).",
+		"family": "shapes3",
+		"id": "b09",
+		"kind": "shapes",
+		"options": [
+			{
+				"color": "#b58ad8",
+				"dots": 6,
+				"shape": "heart",
+				"turn": 225
+			},
+			{
+				"color": "#f28b82",
+				"dots": 6,
+				"shape": "heart",
+				"turn": 225
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 5,
+				"shape": "heart",
+				"turn": 225
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 6,
+				"shape": "square",
+				"turn": 225
+			}
+		],
+		"terms": [
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 45
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 3,
+				"shape": "triangle",
+				"turn": 90
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 4,
+				"shape": "heart",
+				"turn": 135
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 5,
+				"shape": "triangle",
+				"turn": 180
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 6,
+				"shape": "heart",
+				"turn": 225
+			}
+		]
+	},
+	{
+		"answer": 3,
+		"blank": 2,
+		"explain": "It takes turns: add 4, then double, add 4, then double...",
+		"family": "add_mul",
+		"id": "b10",
+		"kind": "numbers",
+		"options": [
+			11,
+			8,
+			10,
+			12
+		],
+		"terms": [
+			2,
+			6,
+			12,
+			16,
+			32,
+			36
+		]
+	},
+	{
+		"a": "MAGNIFIER",
+		"id": "b11",
+		"kind": "riddle",
+		"letters": [
+			"M",
+			"S",
+			"F",
+			"T",
+			"I",
+			"I",
+			"R",
+			"D",
+			"E",
+			"G",
+			"H",
+			"N",
+			"A"
+		],
+		"nudge": "It's what you drag to accuse someone!",
+		"q": "Inspector Hunch looks through me to make small things big."
+	},
+	{
+		"answer": 3,
+		"blank": 3,
+		"explain": "Each number is the two before it added together.",
+		"family": "fib",
+		"id": "b12",
+		"kind": "numbers",
+		"options": [
+			17,
+			24,
+			16,
+			20
+		],
+		"terms": [
+			4,
+			8,
+			12,
+			20,
+			32,
+			52,
+			84
+		]
+	}
+]
