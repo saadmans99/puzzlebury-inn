@@ -1,0 +1,452 @@
+[
+	{
+		"clues": [
+			{
+				"close": 0,
+				"g": [
+					1,
+					0,
+					7
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					0,
+					8,
+					5
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					4,
+					9,
+					1
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					3,
+					9,
+					4
+				],
+				"right": 2,
+				"type": "guess"
+			}
+		],
+		"digits": 3,
+		"id": "l01",
+		"owner": "chef",
+		"solution": [
+			3,
+			8,
+			4
+		],
+		"tip": "Find the 3-digit code: roll the dials, then press Try. Tap digits on the notepad to cross them out."
+	},
+	{
+		"clues": [
+			{
+				"close": 0,
+				"g": [
+					2,
+					6,
+					3
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					6,
+					0,
+					3
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					4,
+					9,
+					6
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					5,
+					8,
+					4
+				],
+				"right": 2,
+				"type": "guess"
+			}
+		],
+		"digits": 3,
+		"id": "l02",
+		"owner": "smokey",
+		"solution": [
+			0,
+			8,
+			4
+		]
+	},
+	{
+		"clues": [
+			{
+				"close": 0,
+				"g": [
+					4,
+					0,
+					1
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					6,
+					4,
+					2
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					2,
+					7,
+					9
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					4,
+					1,
+					3
+				],
+				"right": 1,
+				"type": "guess"
+			}
+		],
+		"digits": 3,
+		"id": "l03",
+		"owner": "granny",
+		"solution": [
+			2,
+			9,
+			3
+		]
+	},
+	{
+		"clues": [
+			{
+				"close": 1,
+				"g": [
+					7,
+					8,
+					0
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					9,
+					3,
+					1
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					8,
+					7,
+					6
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"n": 13,
+				"type": "sum"
+			}
+		],
+		"digits": 3,
+		"id": "l04",
+		"owner": "bob",
+		"solution": [
+			2,
+			3,
+			8
+		],
+		"tip": "Some clues are about the numbers themselves, like what they add up to."
+	},
+	{
+		"clues": [
+			{
+				"close": 0,
+				"g": [
+					6,
+					5,
+					3
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					7,
+					0,
+					4
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					3,
+					9,
+					4
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					8,
+					2,
+					7
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"n": 2,
+				"type": "even"
+			},
+			{
+				"a": 0,
+				"b": 1,
+				"type": "bigger"
+			}
+		],
+		"digits": 3,
+		"id": "l05",
+		"owner": "duchess",
+		"solution": [
+			8,
+			0,
+			9
+		]
+	},
+	{
+		"clues": [
+			{
+				"close": 0,
+				"g": [
+					2,
+					0,
+					8,
+					9
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 3,
+				"g": [
+					6,
+					2,
+					1,
+					3
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					8,
+					7,
+					5,
+					1
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					2,
+					1,
+					3,
+					7
+				],
+				"right": 1,
+				"type": "guess"
+			}
+		],
+		"digits": 4,
+		"id": "l06",
+		"owner": "hunch",
+		"solution": [
+			4,
+			6,
+			3,
+			1
+		],
+		"tip": "Four digits now! Every digit is still different."
+	},
+	{
+		"clues": [
+			{
+				"close": 1,
+				"g": [
+					3,
+					4,
+					8,
+					6
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					6,
+					1,
+					2,
+					5
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 2,
+				"g": [
+					2,
+					6,
+					3,
+					0
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 0,
+				"g": [
+					0,
+					7,
+					6,
+					2
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"d": 5,
+				"type": "lacks"
+			}
+		],
+		"digits": 4,
+		"id": "l07",
+		"owner": "whiskers",
+		"solution": [
+			0,
+			1,
+			8,
+			3
+		]
+	},
+	{
+		"clues": [
+			{
+				"close": 0,
+				"g": [
+					8,
+					6,
+					2,
+					5
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					1,
+					9,
+					6,
+					7
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					5,
+					9,
+					4,
+					1
+				],
+				"right": 1,
+				"type": "guess"
+			},
+			{
+				"close": 1,
+				"g": [
+					4,
+					8,
+					5,
+					9
+				],
+				"right": 0,
+				"type": "guess"
+			},
+			{
+				"a": 0,
+				"b": 1,
+				"type": "bigger"
+			},
+			{
+				"i": 0,
+				"type": "odd"
+			}
+		],
+		"digits": 4,
+		"id": "l08",
+		"owner": "dj",
+		"solution": [
+			3,
+			1,
+			4,
+			7
+		]
+	}
+]

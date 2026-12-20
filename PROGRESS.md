@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 2 / step 2.4 (Code Lock logic)
-**Next action:** scripts/puzzles/lock/{lock_puzzle.gd, lock_generator.gd}, tests/test_lock.gd, tools/gen_lock.gd
+**Current step:** Phase 2 / step 2.5 (Code Lock screen)
+**Next action:** scripts/puzzles/lock/{lock_view.gd, dial.gd, note_pad.gd, lock_screen.gd}, scenes/puzzles/lock.tscn; desktop shots
 **In-flight (STARTED, not finished):** none
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
@@ -40,7 +40,7 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 2.1 Shared PuzzleScreen base (top bar, hint badge, cards, toast, win) + Game level packs per room + menu sections; seating moved onto it  (seating regression-checked by shots; tests 7/7)
 - [x] 2.2 Who's Fibbing logic: incident, suspects in a row, statements (culprit / honesty / traits / positions), solver, generator, grading, tests  (8 levels baked: scores 17..98; tests 11/11)
 - [x] 2.3 Who's Fibbing screen (Lobby): statement cards w/ live consistency, tap = truth/fib, drag magnifier = accuse, 3-tier hints, win  (desktop shots: f06, f06h2, f03win)
-- [ ] 2.4 Code Lock logic: clues (guess feedback, sum, even/odd, compare, contains), solver, generator, grading, tests
+- [x] 2.4 Code Lock logic: clues (guess feedback, sum, even/odd, compare, contains), solver, generator, grading, tests  (8 levels baked: 3->4 digits, scores 26..78; tests 16/16)
 - [ ] 2.5 Code Lock screen (Safe): padlock with dials, clue notes, digit notes pad, Try, 3-tier hints, open animation
 - [ ] 2.6 Bake ~8 ramped levels per new type; tests green
 - [ ] 2.7 Desktop screenshots of every screen; APK built; hand back (GATE: user plays all three types)
