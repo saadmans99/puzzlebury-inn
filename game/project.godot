@@ -4,9 +4,10 @@ config_version=5
 [application]
 
 config/name="Puzzle Game"
-run/main_scene="res://scenes/hello.tscn"
+run/main_scene="res://scenes/shell/menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/low_processor_mode=true
+config/quit_on_go_back=false
 config/icon="res://icon.svg"
 
 [display]
@@ -28,3 +29,8 @@ pointing/emulate_touch_from_mouse=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
+
+[autoload]
+
+UiTheme="*res://scripts/core/ui_theme.gd"
+Game="*res://scripts/core/game.gd"

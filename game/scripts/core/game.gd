@@ -1,0 +1,145 @@
+extends Node
+## Autoload: levels, saved progress, scene changes with a fade, Android back button, haptics.
+##
+## Debug command-line args (after `--`):
+##   --level=N       open level N directly
+##   --solve         auto-place the solution (to see the win screen)
+##   --shot=PATH     save a screenshot after ~1.5 s and quit (desktop testing)
+
+const SAVE_PATH := "user://save.json"
+const LEVELS_PATH := "res://levels/seating.json"
+const MENU_SCENE := "res://scenes/shell/menu.tscn"
+const SEATING_SCENE := "res://scenes/puzzles/seating.tscn"
+
+var levels: Array = []
+var current := 0
+var debug_args := {}
+
+var _save := {"version": 1, "stars": {}}
+var _fade: ColorRect
+var _busy := false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().quit_on_go_back = false
+	levels = JSON.parse_string(FileAccess.get_file_as_string(LEVELS_PATH))
+	_load()
+
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	add_child(layer)
+	_fade = ColorRect.new()
+	_fade.color = Color(Palette.BG, 0.0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_fade)
+
+	for a in OS.get_cmdline_user_args():
+		var kv := a.trim_prefix("--").split("=", true, 1)
+		debug_args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	if debug_args.has("level"):
+		current = clampi(int(debug_args["level"]) - 1, 0, levels.size() - 1)
+		get_tree().change_scene_to_file.call_deferred(SEATING_SCENE)
+	if debug_args.has("shot"):
+		get_tree().create_timer(float(debug_args.get("wait", "1.5"))).timeout.connect(_debug_shot)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		var scene := get_tree().current_scene
+		if scene and scene.has_method("on_back"):
+			scene.on_back()
+		else:
+			get_tree().quit()
+
+
+# --- Progress ---------------------------------------------------------------
+
+func level_id(i: int) -> String:
+	return str(levels[i]["id"])
+
+
+func stars(i: int) -> int:
+	return int(_save["stars"].get(level_id(i), 0))
+
+
+func is_unlocked(i: int) -> bool:
+	return i == 0 or stars(i - 1) > 0
+
+
+func record_result(i: int, s: int) -> void:
+	if s > stars(i):
+		_save["stars"][level_id(i)] = s
+		_write_save()
+
+
+func _load() -> void:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return
+	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	if data is Dictionary and data.has("stars"):
+		_save = data
+
+
+## Write to a temp file, then rename over the old save, so a power cut never leaves half a file.
+func _write_save() -> void:
+	var tmp := SAVE_PATH + ".tmp"
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		push_warning("Could not write save: %d" % FileAccess.get_open_error())
+		return
+	f.store_string(JSON.stringify(_save))
+	f.close()
+	var from := ProjectSettings.globalize_path(tmp)
+	var to := ProjectSettings.globalize_path(SAVE_PATH)
+	if DirAccess.rename_absolute(from, to) != OK:
+		DirAccess.remove_absolute(to)
+		DirAccess.rename_absolute(from, to)
+
+
+# --- Navigation --------------------------------------------------------------
+
+func goto_menu() -> void:
+	_change(MENU_SCENE)
+
+
+func goto_level(i: int) -> void:
+	current = i
+	_change(SEATING_SCENE)
+
+
+func has_next() -> bool:
+	return current + 1 < levels.size()
+
+
+func _change(path: String) -> void:
+	if _busy:
+		return
+	_busy = true
+	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.18)
+	await tw.finished
+	get_tree().change_scene_to_file(path)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var tw2 := create_tween()
+	tw2.tween_property(_fade, "color:a", 0.0, 0.22)
+	await tw2.finished
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_busy = false
+
+
+# --- Feel --------------------------------------------------------------------
+
+func buzz(ms := 12) -> void:
+	if OS.has_feature("mobile"):
+		Input.vibrate_handheld(ms, 0.5)
+
+
+func _debug_shot() -> void:
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(debug_args["shot"])
+	print("screenshot: ", debug_args["shot"])
+	get_tree().quit()
