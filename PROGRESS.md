@@ -1,10 +1,10 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phases 8/9 done. FINAL pass next.
-**Next action:** FINAL: tests, bot, 80-level screenshots x2, perf probe, web check, APK; report; disarm watchdog (builds/watchdog.disarm); delete cron eacc2317
+**Current step:** ALL PHASES DONE (unattended run 2026-12-21). Waiting for the user: install 0.1.0 (deploy.cmd), play, decide name/package/store items. Read docs/HANDOFF.md.
+**Next action:** user play-test + decisions (docs/HANDOFF.md, docs/STORE.md). Do NOT upload or publish anything without the user.
 **In-flight (STARTED, not finished):** none
 
-**UNATTENDED RUN (user, 2026-12-21 ~16:15, user AFK for hours):**
+**UNATTENDED RUN (2026-12-21, finished ~17:35; watchdog disarmed, cron deleted):**
 - Do ALL remaining phases 4-9; after EACH phase run the full QA pass from docs/QA.md (tests, bot, screenshots at 2 phone shapes, hand-play new levels, daily timing). User does the final check.
 - NO Play Store, uploads, hosting or publishing of any kind until the user is back. Phase 7 = local prep only.
 - Shutdown watchdog running (toolchain/scripts/watchdog.ps1, pid in builds/watchdog.pid, log builds/watchdog.log): PC shuts down after 70 min with no project file writes (= stopped by usage limit, reset > 1 h). Disarm with builds/watchdog.disarm when finished.
@@ -83,4 +83,4 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 ## Phase 8/9: Web build (local only, not hosted); post-launch plan
 - [x] 8.1 Web export (preset "Web", single-threaded, installable), tested locally in headless Edge via DevTools (web-check.js): runs, daily works, no console errors. Not hosted. docs/WEB.md
 - [x] 9.1 docs/POSTLAUNCH.md (vitals, content updates, releases)
-- [ ] FINAL: full QA pass, APK, report; disarm watchdog; delete cron eacc2317
+- [x] FINAL: QA pass (tests 32, bot 514, 160 screenshots, web check), APK 0.1.0; docs/HANDOFF.md; watchdog disarmed; cron deleted

@@ -91,3 +91,11 @@ Noted, not changed (for content/polish phases):
   colours simulated for protanopia/deuteranopia: worst pair was deltaE 11.9 (blue/purple),
   palette changed so the worst is 24.0. Level files remapped; re-bake is byte-identical.
 - Bot 514/514 over all 80 levels. APK 54.1 MB (debug). Phone not connected.
+
+## Final pass (2026-12-21, after Phases 7-9)
+
+- Unit tests 32/32. Bot 514/514 (all 80 levels through real input, hints, mistakes, back,
+  restart, daily, settings, reset). Screenshots of all 80 levels at both phone shapes reviewed.
+- Web build: runs in headless Edge (~2 s to start), daily puzzle opens, no console errors.
+- APK 0.1.0 (versionCode 2), 54.2 MB debug. Phone not connected: not installed.
+- Issues folder: nothing new from the user.
