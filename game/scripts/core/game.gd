@@ -67,6 +67,8 @@ func _ready() -> void:
 		get_tree().create_timer(float(debug_args.get("wait", "1.5"))).timeout.connect(_debug_shot)
 	if debug_args.has("bot") and ResourceLoader.exists("res://tests/qa_bot.gd"):   # desktop QA only (tests/ isn't exported)
 		add_child(load("res://tests/qa_bot.gd").new())
+	if debug_args.has("tool") and str(debug_args["tool"]).begins_with("res://tools/") and ResourceLoader.exists(debug_args["tool"]):
+		add_child(load(debug_args["tool"]).new())   # desktop art/QA tools that need the running game
 
 
 func _notification(what: int) -> void:

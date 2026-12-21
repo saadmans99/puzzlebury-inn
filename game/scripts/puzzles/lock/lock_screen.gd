@@ -31,6 +31,7 @@ var try_btn: Button
 var clue_dots: Array = []
 var _shake_tween: Tween
 var _revealed := 0
+var _pad_label: Label
 
 
 # --- Hooks ---------------------------------------------------------------------
@@ -84,6 +85,13 @@ func _build_overlay() -> void:
 		dials.append(d)
 	notepad = NotePad.new()
 	add_child(notepad)
+	_pad_label = Label.new()
+	_pad_label.text = "Your notes: tap a digit to cross it out or circle it"
+	_pad_label.add_theme_font_size_override("font_size", 28)
+	_pad_label.add_theme_color_override("font_color", Palette.INK_SOFT)
+	_pad_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_pad_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_pad_label)
 	try_btn = Button.new()
 	try_btn.text = "Try"
 	try_btn.focus_mode = Control.FOCUS_NONE
@@ -105,6 +113,8 @@ func _layout() -> void:
 	var pad_h := minf((W - SIDE * 2) / 10.0, 100.0)
 	notepad.position = Vector2(SIDE, btn.position.y - 30 - pad_h)
 	notepad.size = Vector2(W - SIDE * 2, pad_h)
+	_pad_label.position = Vector2(SIDE, notepad.position.y - 46)
+	_pad_label.size = Vector2(W - SIDE * 2, 40)
 	var dial_w := minf(180.0, (W - 200) / puzzle.digits - 20)
 	var body := Rect2()
 	body.size = Vector2(puzzle.digits * (dial_w + 24) + 90, dial_w * 1.45 + 80)

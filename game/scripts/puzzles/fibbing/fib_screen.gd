@@ -39,6 +39,7 @@ func _build_board() -> void:
 	lobby = LobbyView.new()
 	lobby.set_anchors_preset(Control.PRESET_FULL_RECT)
 	lobby.marks = marks
+	lobby.incident = puzzle.incident
 	add_child(lobby)
 
 
@@ -72,6 +73,18 @@ func _build_overlay() -> void:
 	magnifier = Magnifier.new()
 	magnifier.z_index = 3600
 	add_child(magnifier)
+	# Unmarked suspects fidget now and then (one short tween every few seconds).
+	var fidget := Timer.new()
+	fidget.wait_time = 3.1
+	fidget.autostart = true
+	fidget.timeout.connect(func():
+		var idle := []
+		for i in marks.size():
+			if marks[i] == NONE and i != accused:
+				idle.append(i)
+		if not idle.is_empty() and not solved:
+			_hop(idle[randi() % idle.size()]))
+	add_child(fidget)
 
 
 func _layout() -> void:

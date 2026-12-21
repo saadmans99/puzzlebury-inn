@@ -43,3 +43,14 @@ Noted, not changed (for content/polish phases):
 - Plants are drawn but no wish uses them.
 - Lobby 7 is about a mustache on the portrait, but the portrait has none.
 - The Safe notepad has no label.
+
+## Pass 2 (2026-12-21, after Phase 4: sound, icon, polish)
+
+- Unit tests 29/29 (new test_audio: every sound measured for level and end clicks, music loop
+  for silence gaps and seam). It caught a real click at the end of "wrong"; fixed, plus a 6 ms
+  fade-out on every effect.
+- Bot 274/274 (adds Sound/Music/Vibration switches; music stops/starts with the setting).
+- Screenshots of all 40 levels at both phone shapes: no regressions. Lobby incident props checked
+  one by one (vase shards and mud prints were first hidden behind the suspects; moved).
+- APK 54.1 MB with launcher icon, adaptive icon (foreground/background/monochrome) and splash
+  (aapt2 badging + zip listing). Phone not connected: not installed.

@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 4 started (QA pass 1 done, commit 2f1d2ff).
-**Next action:** 4.3 app icon + boot splash
+**Current step:** Phase 4 done. Phase 5 (content) next.
+**Next action:** 5.1 Dining Room levels 13-24
 **In-flight (STARTED, not finished):** none
 
 **UNATTENDED RUN (user, 2026-12-21 ~16:15, user AFK for hours):**
@@ -63,9 +63,9 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 ## Phase 4: Art, animation, sound polish  (started 2026-12-21, unattended run)
 - [x] 4.1 Sound effects: synthesized offline (tools/gen_audio.gd -> game/audio/*.wav, no licensing), Sfx autoload, hooked into every screen
 - [x] 4.2 Music: 46 s music-box loop synthesized offline (QOA in the APK); settings Sound/Music/Vibration (saved)  (test_audio: levels, no clicks, seamless loop; bot 274)
-- [ ] 4.3 App icon (launcher + adaptive) and boot splash in the game's style (no Godot logo)
-- [ ] 4.4 Animation polish: button press feedback, guest idle fidgets (cheap: low_processor_mode), win sparkle, Lobby props per incident (mustache portrait...), Safe notepad label
-- [ ] 4.5 QA pass 2 + APK
+- [x] 4.3 App icon (launcher + adaptive fg/bg/monochrome) and boot splash, rendered by tools/render_art.gd from the game's own drawing (Inspector Hunch + "?")
+- [x] 4.4 Polish: buttons squish, waiting guests/suspects fidget, Lobby prop per incident (mustache, mud, shards...), Safe notepad label
+- [x] 4.5 QA pass 2 + APK (docs/QA.md; tests 29, bot 274, APK 54.1 MB)
 ## Phase 5: Content and balance
 - [ ] 5.1 Dining Room to ~24 levels (plant wishes, smooth climb, compact cards on short screens)
 - [ ] 5.2 Lobby to ~16, Safe to ~16, Library to ~24 (more original riddles)

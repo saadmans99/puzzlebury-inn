@@ -16,6 +16,18 @@ func _ready() -> void:
 	title_font = make_font(TITLE_FONT_PATH, 600)
 	theme = _build_theme()
 	get_tree().root.theme = theme
+	get_tree().node_added.connect(_on_node_added)
+
+
+## Every button squishes a little under the finger.
+func _on_node_added(n: Node) -> void:
+	if n is BaseButton:
+		var b := n as BaseButton
+		b.button_down.connect(func():
+			b.pivot_offset = b.size / 2.0
+			b.create_tween().tween_property(b, "scale", Vector2(0.94, 0.94), 0.06))
+		b.button_up.connect(func():
+			b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT))
 
 
 func make_font(path: String, weight: int) -> FontVariation:

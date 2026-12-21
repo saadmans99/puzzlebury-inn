@@ -72,6 +72,18 @@ func _build_overlay() -> void:
 		token_layer.add_child(t)
 		tokens.append(t)
 		_moods.append(GuestAvatar.Mood.NEUTRAL)
+	# Now and then a waiting guest fidgets on the rug (cheap: one short tween every few seconds).
+	var fidget := Timer.new()
+	fidget.wait_time = 2.6
+	fidget.autostart = true
+	fidget.timeout.connect(func():
+		var waiting := []
+		for g in pos.size():
+			if pos[g] < 0 and g != _drag:
+				waiting.append(g)
+		if not waiting.is_empty() and not solved:
+			_hop(waiting[randi() % waiting.size()]))
+	add_child(fidget)
 
 
 func _layout() -> void:

@@ -12,6 +12,7 @@ var token_size := 180.0
 var wall_bottom := 600.0
 var desk_rect := Rect2()
 var home_rect := Rect2()           # where the magnifier rests
+var incident := ""                 # FibPuzzle.INCIDENTS key: a prop shows what happened
 var highlight := -1:               # suspect spot to glow (hints)
 	set(v):
 		highlight = v
@@ -57,6 +58,7 @@ func _draw() -> void:
 	if desk_rect.size.x > 0:
 		_draw_portrait(Rect2(desk_rect.position.x + desk_rect.size.x * 0.1, desk_rect.position.y - 190 * u * 0.9, 120 * u, 140 * u * 0.9), u)
 		_draw_desk(desk_rect, u)
+		_draw_incident(desk_rect, u)
 
 	for i in spots.size():
 		var p := spots[i]
@@ -96,8 +98,80 @@ func _draw_portrait(r: Rect2, u: float) -> void:
 	DrawUtil.shape(self, DrawUtil.rounded_rect(r, 6 * u), Color("#c9a24a"), Color("#8f6f2a"), 3.0)
 	var inner := r.grow(-9 * u)
 	draw_rect(inner, Color("#a8c8e0"))
-	draw_circle(inner.get_center() + Vector2(0, -8 * u), inner.size.x * 0.22, Color("#f6c9a0"))
+	var face := inner.get_center() + Vector2(0, -8 * u)
+	draw_circle(face, inner.size.x * 0.22, Color("#f6c9a0"))
 	draw_rect(Rect2(inner.position.x + inner.size.x * 0.2, inner.get_center().y + 6 * u, inner.size.x * 0.6, inner.size.y * 0.4), Color("#5a6f9a"))
+	if incident == "portrait":
+		# Someone drew a curly mustache on it.
+		var m := face + Vector2(0, inner.size.x * 0.08)
+		for sx in [-1.0, 1.0]:
+			var pts := PackedVector2Array()
+			for k in 9:
+				var t := k / 8.0
+				pts.append(m + Vector2(sx * t * 24 * u, -sin(t * PI) * 6 * u + t * t * t * -11 * u))
+			draw_polyline(pts, Palette.INK, 6 * u, true)
+
+
+## A prop for what happened, so the scene tells the story.
+func _draw_incident(r: Rect2, u: float) -> void:
+	var top := Vector2(r.position.x + r.size.x * 0.5, r.position.y)
+	match incident:
+		"mud":
+			# A trail across the open floor beside the magnifier's spot (the suspects hide the rest).
+			var y0 := home_rect.get_center().y if home_rect.size.y > 0 else size.y - 120 * u
+			for k in 8:
+				var side := 0.08 + k * 0.035 if k < 4 else 0.78 + (k - 4) * 0.035
+				var p := Vector2(size.x * side, y0 - 30 * u + (k % 2) * 26 * u - k % 4 * 12 * u)
+				draw_colored_polygon(DrawUtil.ellipse(p, 9 * u, 14 * u, 0.25), Color("#8a6a4a", 0.6))
+				for t in 3:
+					draw_circle(p + Vector2((t - 1) * 6 * u, -18 * u), 3 * u, Color("#8a6a4a", 0.6))
+		"vase":
+			# What's left of the vase, on the desk.
+			for k in 5:
+				var p := top + Vector2((k - 2) * 15 * u, -4 * u - (k % 2) * 6 * u)
+				DrawUtil.shape(self, PackedVector2Array([p, p + Vector2(14, 4) * u, p + Vector2(4, -12) * u]), Color("#7fb3d8"), Color("#4f86ad"), 2.0)
+			DrawUtil.shape(self, DrawUtil.ellipse(top + Vector2(38, -10) * u, 7 * u, 7 * u), Color("#f28b82"), Color("#c45c55"), 2.0)
+		"cake":
+			DrawUtil.shape(self, DrawUtil.ellipse(top + Vector2(0, -6 * u), 30 * u, 8 * u), Color.WHITE, Palette.CARD_EDGE, 2.0)
+			for k in 5:
+				draw_circle(top + Vector2((k - 2) * 9 * u, -8 * u + (k % 2) * 3 * u), 2.5 * u, Color("#c98a5a"))
+			draw_line(top + Vector2(22, -12) * u, top + Vector2(40, -30) * u, Color("#9aa3ad"), 3 * u, true)
+		"tea":
+			var cup := Rect2(top + Vector2(-16, -26) * u, Vector2(32, 24) * u)
+			DrawUtil.shape(self, DrawUtil.rounded_rect(cup, 8 * u), Color.WHITE, Palette.INK_SOFT, 2.0)
+			draw_arc(cup.position + Vector2(cup.size.x, cup.size.y * 0.45), 8 * u, -PI * 0.5, PI * 0.5, 10, Palette.INK_SOFT, 2.5 * u, true)
+			var shaker := Rect2(top + Vector2(26, -24) * u, Vector2(12, 22) * u)
+			DrawUtil.shape(self, DrawUtil.rounded_rect(shaker, 4 * u), Color("#f4f4f4"), Palette.INK_SOFT, 2.0)
+			for k in 3:
+				draw_circle(shaker.position + Vector2((k + 1) * 3 * u, 4 * u), 1.2 * u, Palette.INK_SOFT)
+		"piano":
+			var font: Font = UiTheme.title_font
+			for k in 3:
+				var p := Vector2(size.x * (0.62 + k * 0.1), wall_bottom - 170 * u + (k % 2) * 30 * u)
+				draw_circle(p, 8 * u, Color(Palette.ACCENT, 0.7))
+				draw_line(p + Vector2(7 * u, 0), p + Vector2(7 * u, -30 * u), Color(Palette.ACCENT, 0.7), 3 * u)
+				draw_line(p + Vector2(7 * u, -30 * u), p + Vector2(16 * u, -22 * u), Color(Palette.ACCENT, 0.7), 3 * u)
+		"hat":
+			var dome := PackedVector2Array()
+			for i in 13:
+				var t := PI + PI * i / 12.0
+				dome.append(top + Vector2(cos(t) * 24 * u, sin(t) * 20 * u - 4 * u))
+			DrawUtil.shape(self, dome, Color("#f2b33d"), Color("#b8862a"), 2.5)
+			draw_rect(Rect2(top.x - 32 * u, top.y - 6 * u, 64 * u, 6 * u), Color("#b8862a"))
+			DrawUtil.shape(self, DrawUtil.ellipse(top + Vector2(0, -26 * u), 16 * u, 7 * u), Color("#7fd1ae"), Color("#4fa883"), 2.0)
+		"carrot":
+			DrawUtil.shape(self, PackedVector2Array([top + Vector2(-28, -18) * u, top + Vector2(28, -18) * u, top + Vector2(18, 0) * u, top + Vector2(-18, 0) * u]), Color.WHITE, Palette.INK_SOFT, 2.0)
+			draw_rect(Rect2(top + Vector2(-24, -20) * u, Vector2(48, 4) * u), Color("#e9a65a"))
+			DrawUtil.shape(self, PackedVector2Array([top + Vector2(4, -18) * u, top + Vector2(14, -18) * u, top + Vector2(22, -44) * u]), Color("#f08a3c"), Color("#c0612a"), 2.0)
+		"tiara":
+			DrawUtil.shape(self, DrawUtil.rounded_rect(Rect2(top + Vector2(-30, -16) * u, Vector2(60, 16) * u), 8 * u), Color("#b58ad8"), Color("#8a5fb0"), 2.0)
+			for k in 5:   # dotted outline where the tiara was
+				draw_circle(top + Vector2((k - 2) * 10 * u, -26 * u - absf(k - 2) * -3 * u), 2 * u, Color(Palette.INK_SOFT, 0.7))
+		"bell":
+			var b := Vector2(r.end.x - r.size.x * 0.18, r.position.y - 30 * u)
+			for a in [-0.9, -0.5, 0.5, 0.9]:
+				var d := Vector2(sin(a), -cos(a))
+				draw_line(b + d * 24 * u, b + d * 36 * u, Palette.ACCENT, 3 * u, true)
 
 
 ## Mark badge under a suspect: ? (unmarked), a green tick pill (truthful) or a red pill (fibbing).
