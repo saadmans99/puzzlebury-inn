@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 4 done. Phase 5 (content) next.
-**Next action:** 5.1 Dining Room levels 13-24
+**Current step:** Phase 5: QA pass 3 running (bot 513/514 = bot expectation fixed; screenshots of 80 levels x 2 shapes).
+**Next action:** review QA pass 3 sheets, commit, then Phase 6 (emulator NOT possible: Windows Hypervisor Platform disabled, enabling needs reboot -> desktop resolution matrix instead)
 **In-flight (STARTED, not finished):** none
 
 **UNATTENDED RUN (user, 2026-12-21 ~16:15, user AFK for hours):**
@@ -67,9 +67,9 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 4.4 Polish: buttons squish, waiting guests/suspects fidget, Lobby prop per incident (mustache, mud, shards...), Safe notepad label
 - [x] 4.5 QA pass 2 + APK (docs/QA.md; tests 29, bot 274, APK 54.1 MB)
 ## Phase 5: Content and balance
-- [ ] 5.1 Dining Room to ~24 levels (plant wishes, smooth climb, compact cards on short screens)
-- [ ] 5.2 Lobby to ~16, Safe to ~16, Library to ~24 (more original riddles)
-- [ ] 5.3 Floor gates / menu for the bigger packs; difficulty ramp tests
+- [x] 5.1 Dining Room: 24 levels, score 6->96, what-ifs from level 14, plant wishes (generator option require_tag), hand-solved s09 + s24
+- [x] 5.2 Lobby 16 (6 new incidents + props; hand-solved f13-f16), Safe 16 (hand-solved l16), Library 24 (10 new riddles; finale = doubling gaps)
+- [x] 5.3 Level sheet 5 columns for 24-level rooms (fits 16:9); SAVE_VERSION 3 (old stars dropped, settings + daily kept); floor gate stays 12 stars
 - [ ] 5.4 QA pass 3 (hand-solve the new hardest levels) + APK
 ## Phase 6: Hardening and compatibility
 - [ ] 6.1 App lifecycle (pause/resume/quit save), save corruption recovery, back button everywhere

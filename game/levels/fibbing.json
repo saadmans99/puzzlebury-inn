@@ -2,7 +2,82 @@
 	{
 		"culprit_lies": true,
 		"id": "f01",
-		"incident": "bell",
+		"incident": "portrait",
+		"liars": 1,
+		"solution": {
+			"culprit": 1,
+			"liars": [
+				1
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "not",
+				"x": 2
+			},
+			{
+				"by": 1,
+				"type": "not",
+				"x": 1
+			},
+			{
+				"by": 2,
+				"type": "not",
+				"x": 0
+			}
+		],
+		"suspects": [
+			"smokey",
+			"count",
+			"chef"
+		],
+		"tip": "Tap a suspect to mark them truthful or fibbing. Drag the magnifier onto whoever did it!"
+	},
+	{
+		"culprit_lies": true,
+		"id": "f02",
+		"incident": "feathers",
+		"liars": 1,
+		"solution": {
+			"culprit": 2,
+			"liars": [
+				2
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "not",
+				"x": 0
+			},
+			{
+				"by": 1,
+				"type": "not",
+				"x": 0
+			},
+			{
+				"by": 2,
+				"type": "not",
+				"x": 2
+			},
+			{
+				"by": 3,
+				"type": "not",
+				"x": 1
+			}
+		],
+		"suspects": [
+			"archie",
+			"dj",
+			"snooze",
+			"hunch"
+		]
+	},
+	{
+		"culprit_lies": true,
+		"id": "f03",
+		"incident": "cookies",
 		"liars": 1,
 		"solution": {
 			"culprit": 2,
@@ -18,26 +93,31 @@
 			},
 			{
 				"by": 1,
-				"type": "not",
-				"x": 1
+				"type": "did",
+				"x": 2
 			},
 			{
 				"by": 2,
+				"type": "not",
+				"x": 2
+			},
+			{
+				"by": 3,
 				"type": "did",
-				"x": 1
+				"x": 2
 			}
 		],
 		"suspects": [
-			"count",
-			"barnacle",
-			"hunch"
-		],
-		"tip": "Tap a suspect to mark them truthful or fibbing. Drag the magnifier onto whoever did it!"
+			"smokey",
+			"archie",
+			"snooze",
+			"dj"
+		]
 	},
 	{
-		"culprit_lies": true,
-		"id": "f02",
-		"incident": "cake",
+		"culprit_lies": false,
+		"id": "f04",
+		"incident": "clock",
 		"liars": 1,
 		"solution": {
 			"culprit": 3,
@@ -48,53 +128,13 @@
 		"statements": [
 			{
 				"by": 0,
-				"type": "not",
-				"x": 0
-			},
-			{
-				"by": 1,
 				"type": "did",
 				"x": 3
-			},
-			{
-				"by": 2,
-				"type": "did",
-				"x": 3
-			},
-			{
-				"by": 3,
-				"type": "not",
-				"x": 3
-			}
-		],
-		"suspects": [
-			"granny",
-			"dj",
-			"archie",
-			"duchess"
-		]
-	},
-	{
-		"culprit_lies": false,
-		"id": "f03",
-		"incident": "carrot",
-		"liars": 1,
-		"solution": {
-			"culprit": 2,
-			"liars": [
-				1
-			]
-		},
-		"statements": [
-			{
-				"by": 0,
-				"type": "did",
-				"x": 2
 			},
 			{
 				"by": 1,
 				"type": "either",
-				"x": 1,
+				"x": 3,
 				"y": 0
 			},
 			{
@@ -109,62 +149,63 @@
 			}
 		],
 		"suspects": [
-			"smokey",
-			"bob",
-			"barnacle",
-			"archie"
+			"whiskers",
+			"archie",
+			"chef",
+			"granny"
 		],
 		"tip": "One guest is fibbing, but it might not be the culprit!"
 	},
 	{
 		"culprit_lies": false,
-		"id": "f04",
-		"incident": "piano",
+		"id": "f05",
+		"incident": "mud",
 		"liars": 1,
 		"solution": {
-			"culprit": 3,
+			"culprit": 2,
 			"liars": [
-				0
+				3
 			]
 		},
 		"statements": [
 			{
 				"by": 0,
-				"trait": "smelly",
+				"trait": "loud",
 				"type": "not_trait"
 			},
 			{
 				"by": 1,
 				"type": "either",
-				"x": 3,
-				"y": 1
+				"x": 2,
+				"y": 3
 			},
 			{
 				"by": 2,
-				"type": "not",
-				"x": 1
+				"trait": "loud",
+				"type": "not_trait"
 			},
 			{
 				"by": 3,
-				"trait": "smelly",
-				"type": "trait"
+				"type": "either",
+				"x": 3,
+				"y": 1
 			}
 		],
 		"suspects": [
+			"chilly",
 			"snooze",
-			"boo",
-			"granny",
-			"chef"
+			"archie",
+			"hunch"
 		],
 		"tip": "Some statements are about traits. Check who's loud, smelly, spooky..."
 	},
 	{
 		"culprit_lies": false,
-		"id": "f05",
-		"incident": "tea",
+		"id": "f06",
+		"incident": "map",
 		"liars": 1,
 		"solution": {
-			"culprit": 2,
+			"culprit": 4,
 			"liars": [
 				4
 			]
@@ -177,8 +218,8 @@
 			},
 			{
 				"by": 1,
-				"type": "did",
-				"x": 2
+				"type": "not",
+				"x": 1
 			},
 			{
 				"by": 2,
@@ -187,34 +228,173 @@
 			},
 			{
 				"by": 3,
+				"type": "not",
+				"x": 1
+			},
+			{
+				"by": 4,
+				"type": "not",
+				"x": 4
+			}
+		],
+		"suspects": [
+			"bob",
+			"chef",
+			"hunch",
+			"snooze",
+			"duchess"
+		]
+	},
+	{
+		"culprit_lies": false,
+		"id": "f07",
+		"incident": "carrot",
+		"liars": 1,
+		"solution": {
+			"culprit": 2,
+			"liars": [
+				4
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "did",
+				"x": 2
+			},
+			{
+				"by": 1,
+				"type": "not",
+				"x": 4
+			},
+			{
+				"by": 2,
+				"type": "either",
+				"x": 0,
+				"y": 2
+			},
+			{
+				"by": 3,
 				"type": "fibbing",
 				"x": 4
 			},
 			{
 				"by": 4,
-				"type": "either",
-				"x": 1,
-				"y": 0
+				"type": "did",
+				"x": 0
 			}
 		],
 		"suspects": [
-			"hunch",
+			"granny",
+			"whiskers",
 			"snooze",
 			"count",
-			"bob",
-			"dj"
+			"boo"
 		],
 		"tip": "\"X is telling the truth\" or \"X is fibbing\": if the speaker is honest, believe them about X. If the speaker fibs, the opposite is true."
 	},
 	{
 		"culprit_lies": false,
-		"id": "f06",
-		"incident": "vase",
+		"id": "f08",
+		"incident": "bell",
+		"liars": 1,
+		"solution": {
+			"culprit": 3,
+			"liars": [
+				3
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "either",
+				"x": 4,
+				"y": 3
+			},
+			{
+				"by": 1,
+				"type": "honest",
+				"x": 4
+			},
+			{
+				"by": 2,
+				"type": "honest",
+				"x": 0
+			},
+			{
+				"by": 3,
+				"type": "not",
+				"x": 3
+			},
+			{
+				"by": 4,
+				"type": "honest",
+				"x": 0
+			}
+		],
+		"suspects": [
+			"dj",
+			"boo",
+			"granny",
+			"duchess",
+			"barnacle"
+		]
+	},
+	{
+		"culprit_lies": false,
+		"id": "f09",
+		"incident": "hat",
 		"liars": 2,
 		"solution": {
-			"culprit": 2,
+			"culprit": 1,
 			"liars": [
-				0,
+				1,
+				3
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "near"
+			},
+			{
+				"by": 1,
+				"type": "fibbing",
+				"x": 0
+			},
+			{
+				"by": 2,
+				"type": "near"
+			},
+			{
+				"by": 3,
+				"type": "fibbing",
+				"x": 2
+			},
+			{
+				"by": 4,
+				"type": "honest",
+				"x": 0
+			}
+		],
+		"suspects": [
+			"duchess",
+			"chilly",
+			"granny",
+			"smokey",
+			"archie"
+		],
+		"tip": "Where they stand matters now: \"next to me\" means right beside them in the line."
+	},
+	{
+		"culprit_lies": false,
+		"id": "f10",
+		"incident": "piano",
+		"liars": 2,
+		"solution": {
+			"culprit": 3,
+			"liars": [
+				1,
 				4
 			]
 		},
@@ -222,106 +402,54 @@
 			{
 				"by": 0,
 				"trait": "spooky",
-				"type": "trait"
+				"type": "not_trait"
 			},
 			{
 				"by": 1,
-				"type": "near"
-			},
-			{
-				"by": 2,
-				"type": "either",
-				"x": 2,
-				"y": 1
-			},
-			{
-				"by": 3,
-				"type": "near"
-			},
-			{
-				"by": 4,
-				"type": "did",
-				"x": 4
-			}
-		],
-		"suspects": [
-			"hunch",
-			"archie",
-			"whiskers",
-			"count",
-			"bob"
-		],
-		"tip": "Where they stand matters now: \"next to me\" means right beside them in the line."
-	},
-	{
-		"culprit_lies": false,
-		"id": "f07",
-		"incident": "portrait",
-		"liars": 2,
-		"solution": {
-			"culprit": 4,
-			"liars": [
-				0,
-				3
-			]
-		},
-		"statements": [
-			{
-				"by": 0,
 				"type": "fibbing",
-				"x": 5
-			},
-			{
-				"by": 1,
-				"trait": "smelly",
-				"type": "not_trait"
+				"x": 0
 			},
 			{
 				"by": 2,
 				"type": "did",
-				"x": 4
+				"x": 3
 			},
 			{
 				"by": 3,
-				"trait": "loud",
-				"type": "not_trait"
+				"type": "fibbing",
+				"x": 1
 			},
 			{
 				"by": 4,
-				"type": "honest",
-				"x": 2
-			},
-			{
-				"by": 5,
-				"type": "near"
+				"type": "fibbing",
+				"x": 0
 			}
 		],
 		"suspects": [
-			"chef",
-			"chilly",
-			"smokey",
-			"barnacle",
+			"count",
+			"snooze",
+			"hunch",
 			"dj",
-			"granny"
+			"boo"
 		]
 	},
 	{
 		"culprit_lies": false,
-		"id": "f08",
-		"incident": "mud",
-		"liars": -1,
+		"id": "f11",
+		"incident": "yarn",
+		"liars": 2,
 		"solution": {
-			"culprit": 1,
+			"culprit": 3,
 			"liars": [
+				2,
 				3
 			]
 		},
 		"statements": [
 			{
 				"by": 0,
-				"type": "either",
-				"x": 1,
-				"y": 0
+				"trait": "spooky",
+				"type": "not_trait"
 			},
 			{
 				"by": 1,
@@ -330,7 +458,223 @@
 			{
 				"by": 2,
 				"type": "honest",
+				"x": 3
+			},
+			{
+				"by": 3,
+				"type": "fibbing",
+				"x": 1
+			},
+			{
+				"by": 4,
+				"type": "did",
+				"x": 3
+			},
+			{
+				"by": 5,
+				"type": "either",
+				"x": 5,
+				"y": 3
+			}
+		],
+		"suspects": [
+			"boo",
+			"whiskers",
+			"archie",
+			"barnacle",
+			"dj",
+			"chilly"
+		]
+	},
+	{
+		"culprit_lies": true,
+		"id": "f12",
+		"incident": "tiara",
+		"liars": 2,
+		"solution": {
+			"culprit": 3,
+			"liars": [
+				3,
+				5
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "either",
+				"x": 1,
+				"y": 3
+			},
+			{
+				"by": 1,
+				"type": "far"
+			},
+			{
+				"by": 2,
+				"type": "either",
+				"x": 5,
+				"y": 3
+			},
+			{
+				"by": 3,
+				"type": "either",
+				"x": 1,
+				"y": 0
+			},
+			{
+				"by": 4,
+				"type": "fibbing",
+				"x": 3
+			},
+			{
+				"by": 5,
+				"type": "either",
+				"x": 5,
+				"y": 2
+			}
+		],
+		"suspects": [
+			"chilly",
+			"hunch",
+			"dj",
+			"granny",
+			"bob",
+			"boo"
+		]
+	},
+	{
+		"culprit_lies": false,
+		"id": "f13",
+		"incident": "cake",
+		"liars": 3,
+		"solution": {
+			"culprit": 1,
+			"liars": [
+				0,
+				2,
+				3
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "far"
+			},
+			{
+				"by": 1,
+				"trait": "frosty",
+				"type": "not_trait"
+			},
+			{
+				"by": 2,
+				"type": "either",
+				"x": 5,
+				"y": 4
+			},
+			{
+				"by": 3,
+				"type": "fibbing",
+				"x": 4
+			},
+			{
+				"by": 4,
+				"type": "fibbing",
 				"x": 0
+			},
+			{
+				"by": 5,
+				"type": "not",
+				"x": 5
+			}
+		],
+		"suspects": [
+			"snooze",
+			"smokey",
+			"hunch",
+			"archie",
+			"chilly",
+			"dj"
+		]
+	},
+	{
+		"culprit_lies": false,
+		"id": "f14",
+		"incident": "tea",
+		"liars": 3,
+		"solution": {
+			"culprit": 0,
+			"liars": [
+				1,
+				3,
+				4
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "not",
+				"x": 5
+			},
+			{
+				"by": 1,
+				"type": "honest",
+				"x": 3
+			},
+			{
+				"by": 2,
+				"type": "did",
+				"x": 0
+			},
+			{
+				"by": 3,
+				"type": "honest",
+				"x": 1
+			},
+			{
+				"by": 4,
+				"type": "honest",
+				"x": 3
+			},
+			{
+				"by": 5,
+				"trait": "loud",
+				"type": "not_trait"
+			}
+		],
+		"suspects": [
+			"chilly",
+			"hunch",
+			"whiskers",
+			"archie",
+			"chef",
+			"smokey"
+		]
+	},
+	{
+		"culprit_lies": false,
+		"id": "f15",
+		"incident": "socks",
+		"liars": -1,
+		"solution": {
+			"culprit": 5,
+			"liars": [
+				3
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "far"
+			},
+			{
+				"by": 1,
+				"type": "honest",
+				"x": 0
+			},
+			{
+				"by": 2,
+				"type": "honest",
+				"x": 5
 			},
 			{
 				"by": 3,
@@ -339,24 +683,80 @@
 			},
 			{
 				"by": 4,
-				"type": "not",
-				"x": 0
+				"type": "did",
+				"x": 5
 			},
 			{
 				"by": 5,
 				"type": "either",
 				"x": 1,
-				"y": 2
+				"y": 5
 			}
 		],
 		"suspects": [
 			"whiskers",
-			"count",
-			"duchess",
-			"barnacle",
+			"hunch",
+			"bob",
+			"dj",
 			"chef",
-			"chilly"
+			"archie"
 		],
 		"tip": "Nobody knows how many are fibbing this time. Listen carefully!"
+	},
+	{
+		"culprit_lies": false,
+		"id": "f16",
+		"incident": "vase",
+		"liars": -1,
+		"solution": {
+			"culprit": 5,
+			"liars": [
+				0,
+				1,
+				2,
+				3
+			]
+		},
+		"statements": [
+			{
+				"by": 0,
+				"type": "honest",
+				"x": 3
+			},
+			{
+				"by": 1,
+				"type": "not",
+				"x": 5
+			},
+			{
+				"by": 2,
+				"type": "either",
+				"x": 0,
+				"y": 2
+			},
+			{
+				"by": 3,
+				"n": 3,
+				"type": "count"
+			},
+			{
+				"by": 4,
+				"type": "not",
+				"x": 2
+			},
+			{
+				"by": 5,
+				"trait": "frosty",
+				"type": "not_trait"
+			}
+		],
+		"suspects": [
+			"chilly",
+			"granny",
+			"duchess",
+			"chef",
+			"dj",
+			"snooze"
+		]
 	}
 ]

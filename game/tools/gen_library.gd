@@ -7,21 +7,33 @@ const EASY := ["add", "multiply"]
 const MID := ["grow", "alternate", "squares"]
 const HARD := ["fib", "add_mul", "double_gap"]
 
-## Riddle indices refer to LibraryGenerator.RIDDLES (short answers first).
+## Riddle indices refer to LibraryGenerator.RIDDLES (short, easy answers first).
 const PLAN := [
 	{"kind": "numbers", "fams": EASY, "n": 5, "middle": false,
 		"tip": "What comes next? Tap the right answer. Careful: a wrong guess costs a star, like a hint."},
 	{"kind": "riddle", "index": 1, "decoys": 2, "tip": "Solve the riddle: tap letters to spell the answer. Tap a placed letter to take it back."},
 	{"kind": "shapes", "varying": 1, "tip": "Shapes follow patterns too. What fills the gap?"},
+	{"kind": "numbers", "fams": EASY, "n": 5, "middle": false},
+	{"kind": "riddle", "index": 28, "decoys": 2},
+	{"kind": "shapes", "varying": 1},
 	{"kind": "numbers", "fams": ["grow", "multiply"], "n": 5, "middle": false},
 	{"kind": "riddle", "index": 7, "decoys": 3},
 	{"kind": "shapes", "varying": 2},
 	{"kind": "numbers", "fams": MID, "n": 6, "middle": true, "tip": "The gap can be in the middle now."},
-	{"kind": "riddle", "index": 14, "decoys": 3},
+	{"kind": "riddle", "index": 22, "decoys": 3},
+	{"kind": "shapes", "varying": 2},
+	{"kind": "numbers", "fams": MID, "n": 6, "middle": true},
+	{"kind": "riddle", "index": 27, "decoys": 3},
+	{"kind": "shapes", "varying": 2},
+	{"kind": "numbers", "fams": ["squares", "alternate", "fib"], "n": 6, "middle": true},
+	{"kind": "riddle", "index": 29, "decoys": 4},
 	{"kind": "shapes", "varying": 3},
 	{"kind": "numbers", "fams": HARD, "n": 6, "middle": true},
-	{"kind": "riddle", "index": 18, "decoys": 4},
+	{"kind": "riddle", "index": 14, "decoys": 4},
+	{"kind": "shapes", "varying": 3},
 	{"kind": "numbers", "fams": HARD, "n": 7, "middle": true},
+	{"kind": "riddle", "index": 18, "decoys": 4},
+	{"kind": "numbers", "fams": ["double_gap"], "n": 7, "middle": true},
 ]
 
 
@@ -32,7 +44,7 @@ func _initialize() -> void:
 		var pl: Dictionary = PLAN[i]
 		var d := {}
 		for seed in 50:
-			rng.seed = hash([i, seed, "lib1"])
+			rng.seed = hash([i, seed, "lib2"])
 			match pl["kind"]:
 				"numbers": d = LibraryGenerator.numbers_level(pl["fams"], pl["n"], pl["middle"], rng)
 				"shapes": d = LibraryGenerator.shapes_level(pl["varying"], 6, rng)

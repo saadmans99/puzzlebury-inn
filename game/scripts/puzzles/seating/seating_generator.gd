@@ -106,20 +106,37 @@ static func generate(spec: Dictionary, n_guests: int, rng: RandomNumberGenerator
 	var candidates := _candidates(p, pos, occ, rng).filter(func(r): return allowed.has(r["type"]))
 	var min_trait: int = opts.get("min_trait", 0)
 
+	# A level can insist on a wish about one room feature (e.g. "plant"), so a feature that's
+	# drawn also matters. A wish with a personal reason is preferred.
+	var req_tag: String = opts.get("require_tag", "")
+	if req_tag != "":
+		var tag_cands := candidates.filter(func(r): return r["type"] in ["tag", "not_tag", "either"] and (r["tag"] == req_tag or r["tag2"] == req_tag))
+		if tag_cands.is_empty():
+			return {}
+		var pick: Dictionary = tag_cands[rng.randi_range(0, tag_cands.size() - 1)]
+		for r in tag_cands:
+			if r.get("_p", false):
+				pick = r
+				break
+		p.rules.append(pick)
+		candidates.erase(pick)
+
 	# Trait wishes ("won't sit next to anyone smelly") go in first, up to the level's quota,
 	# at most one per guest so they are spread around the table.
 	var trait_cands := candidates.filter(func(r): return SeatingPuzzle.TRAIT_RULES.has(r["type"]))
 	_shuffle(trait_cands, rng)
 	var owners_used := {}
+	var traits_added := 0
 	for r in trait_cands:
-		if p.rules.size() >= min_trait:
+		if traits_added >= min_trait:
 			break
 		if owners_used.has(r["a"]):
 			continue
 		owners_used[r["a"]] = true
 		p.rules.append(r)
 		candidates.erase(r)
-	if p.rules.size() < min_trait:
+		traits_added += 1
+	if traits_added < min_trait:
 		return {}
 	var protected := p.rules.duplicate()
 
@@ -142,7 +159,7 @@ static func generate(spec: Dictionary, n_guests: int, rng: RandomNumberGenerator
 
 	# Drop wishes that are not needed: generic ones first, so character-driven wishes
 	# survive; the trait quota is never dropped.
-	var generic := p.rules.filter(func(r): return not r.get("_p", false))
+	var generic := p.rules.filter(func(r): return not r.get("_p", false) and not protected.has(r))
 	var personal := p.rules.filter(func(r): return r.get("_p", false) and not protected.has(r))
 	_shuffle(generic, rng)
 	_shuffle(personal, rng)

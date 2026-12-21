@@ -10,13 +10,13 @@ class LevelTile:
 	var earned := 0
 	var locked := false
 
-	func _init(n: int, s: int, is_locked: bool) -> void:
+	func _init(n: int, s: int, is_locked: bool, tile := Vector2(196, 210)) -> void:
 		number = n
 		earned = s
 		locked = is_locked
 		disabled = is_locked
 		focus_mode = Control.FOCUS_NONE
-		custom_minimum_size = Vector2(196, 210)
+		custom_minimum_size = tile
 		var normal := UiTheme.rounded_box(Palette.CARD, 40, 4, Palette.CARD_EDGE)
 		normal.shadow_color = Color(0.29, 0.23, 0.32, 0.12)
 		normal.shadow_size = 4
@@ -315,13 +315,16 @@ func _open_room(type: String) -> void:
 	blurb.add_theme_color_override("font_color", Palette.INK_SOFT)
 	blurb.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(blurb)
+	# Bigger rooms get five smaller tiles per row, so the sheet still fits a 16:9 phone.
+	var count := Game.pack(type).size()
+	var big := count > 16
 	var grid := GridContainer.new()
-	grid.columns = 4
-	grid.add_theme_constant_override("h_separation", 24)
-	grid.add_theme_constant_override("v_separation", 24)
+	grid.columns = 5 if big else 4
+	grid.add_theme_constant_override("h_separation", 18 if big else 24)
+	grid.add_theme_constant_override("v_separation", 18 if big else 24)
 	box.add_child(grid)
-	for i in Game.pack(type).size():
-		var tile := LevelTile.new(i + 1, Game.stars(type, i), not Game.is_unlocked(type, i))
+	for i in count:
+		var tile := LevelTile.new(i + 1, Game.stars(type, i), not Game.is_unlocked(type, i), Vector2(168, 184) if big else Vector2(196, 210))
 		tile.pressed.connect(Game.goto_level.bind(type, i))
 		grid.add_child(tile)
 	box.add_child(_close_button())

@@ -24,6 +24,12 @@ const INCIDENTS := {
 	"hat": {"text": "Bob's hard hat is full of jelly!", "victim": "bob"},
 	"carrot": {"text": "Chilly's carrot nose ended up in the soup!", "victim": "chilly"},
 	"portrait": {"text": "Someone drew a mustache on the lobby portrait!", "victim": ""},
+	"feathers": {"text": "A pillow fight! Feathers all over the lobby!", "victim": ""},
+	"cookies": {"text": "The cookie jar on the front desk is empty!", "victim": "chef"},
+	"clock": {"text": "Someone turned the lobby clock back an hour!", "victim": ""},
+	"socks": {"text": "A smelly sock was left on the front desk!", "victim": ""},
+	"map": {"text": "Cap'n Barnacle's treasure map has a bite out of it!", "victim": "barnacle"},
+	"yarn": {"text": "Granny Purl's yarn is tangled all over the lobby!", "victim": "granny"},
 }
 
 const CULPRIT_ONLY := ["did", "not", "either", "trait", "not_trait", "near", "far"]

@@ -279,9 +279,9 @@ func number_clue() -> int:
 	return -1
 
 
-## The two guess clues (not "nothing is right") that share the most digits:
+## The two guess clues (not "nothing is right") that share the most digits not yet ruled out:
 ## [i, j, [digits]], or [] if none share any.
-func shared_clues() -> Array:
+func shared_clues(never := []) -> Array:
 	var best := []
 	var useful := func(c: Dictionary) -> bool: return c["type"] == "guess" and c["right"] + c["close"] > 0
 	for i in clues.size():
@@ -290,7 +290,7 @@ func shared_clues() -> Array:
 				continue
 			var common := []
 			for v in clues[i]["g"]:
-				if (clues[j]["g"] as PackedInt32Array).has(v):
+				if (clues[j]["g"] as PackedInt32Array).has(v) and not never.has(v):
 					common.append(v)
 			if common.size() > (0 if best.is_empty() else (best[2] as Array).size()):
 				best = [i, j, common]

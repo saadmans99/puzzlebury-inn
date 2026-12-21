@@ -2,13 +2,13 @@
 	{
 		"guests": [
 			{
-				"id": "count"
-			},
-			{
-				"id": "chef"
+				"id": "dj"
 			},
 			{
 				"id": "bob"
+			},
+			{
+				"id": "granny"
 			}
 		],
 		"id": "s01",
@@ -21,37 +21,37 @@
 		},
 		"rules": [
 			{
-				"a": 2,
-				"tag": "end",
-				"type": "tag",
-				"why": "needs elbow room"
-			},
-			{
 				"a": 0,
 				"tag": "end",
 				"type": "tag"
+			},
+			{
+				"a": 1,
+				"b": 0,
+				"type": "next",
+				"why": "swapping stories"
 			}
 		],
 		"solution": [
-			0,
+			2,
 			1,
-			2
+			0
 		],
 		"tip": "Drag each guest onto a stool. Make every wish come true!"
 	},
 	{
 		"guests": [
 			{
-				"id": "count"
+				"id": "boo"
+			},
+			{
+				"id": "chilly"
 			},
 			{
 				"id": "smokey"
 			},
 			{
-				"id": "bob"
-			},
-			{
-				"id": "chef"
+				"id": "count"
 			}
 		],
 		"id": "s02",
@@ -66,43 +66,44 @@
 		},
 		"rules": [
 			{
-				"a": 1,
+				"a": 2,
 				"tag": "window",
 				"type": "tag",
 				"why": "puffs out the window"
 			},
 			{
-				"a": 3,
+				"a": 1,
 				"tag": "window",
-				"type": "tag"
+				"type": "tag",
+				"why": "loves a cool breeze"
 			},
 			{
-				"a": 2,
+				"a": 0,
 				"tag": "fire",
-				"type": "not_tag"
+				"type": "tag"
 			}
 		],
 		"solution": [
 			3,
 			2,
-			0,
-			1
+			1,
+			0
 		],
 		"tip": "\"Next to\" means side by side."
 	},
 	{
 		"guests": [
 			{
-				"id": "snooze"
+				"id": "smokey"
 			},
 			{
-				"id": "chilly"
-			},
-			{
-				"id": "granny"
+				"id": "count"
 			},
 			{
 				"id": "dj"
+			},
+			{
+				"id": "whiskers"
 			}
 		],
 		"id": "s03",
@@ -117,48 +118,49 @@
 		},
 		"rules": [
 			{
+				"a": 3,
+				"tag": "window",
+				"type": "tag",
+				"why": "watches the birds"
+			},
+			{
+				"a": 1,
+				"tag": "window",
+				"type": "not_tag",
+				"why": "sunlight!"
+			},
+			{
 				"a": 1,
 				"tag": "end",
 				"type": "tag"
 			},
 			{
-				"a": 0,
-				"tag": "window",
-				"type": "not_tag"
-			},
-			{
-				"a": 3,
-				"tag": "window",
-				"type": "not_tag"
-			},
-			{
-				"a": 3,
-				"b": 1,
-				"type": "next",
-				"why": "best buddies"
+				"a": 2,
+				"tag": "end",
+				"type": "tag"
 			}
 		],
 		"solution": [
-			2,
+			3,
 			4,
-			1,
-			3
+			0,
+			1
 		],
 		"tip": "More stools than guests, so one stays empty."
 	},
 	{
 		"guests": [
 			{
-				"id": "duchess"
+				"id": "dj"
+			},
+			{
+				"id": "granny"
 			},
 			{
 				"id": "barnacle"
 			},
 			{
-				"id": "dj"
-			},
-			{
-				"id": "smokey"
+				"id": "snooze"
 			}
 		],
 		"id": "s04",
@@ -172,26 +174,33 @@
 		},
 		"rules": [
 			{
-				"a": 3,
-				"b": 1,
-				"type": "next"
+				"a": 2,
+				"tag": "view",
+				"type": "tag",
+				"why": "keeps an eye on the sea"
+			},
+			{
+				"a": 0,
+				"b": 2,
+				"type": "apart"
 			},
 			{
 				"a": 1,
 				"tag": "fire",
-				"type": "tag"
+				"type": "tag",
+				"why": "has cold hands"
 			},
 			{
 				"a": 1,
-				"tag": "view",
-				"type": "tag",
-				"why": "keeps an eye on the sea"
+				"b": 2,
+				"type": "apart",
+				"why": "old rivals"
 			}
 		],
 		"solution": [
+			0,
 			1,
 			3,
-			0,
 			2
 		],
 		"tip": "\"Across\" means facing each other over the table."
@@ -199,19 +208,19 @@
 	{
 		"guests": [
 			{
-				"id": "whiskers"
+				"id": "count"
 			},
 			{
-				"id": "dj"
+				"id": "barnacle"
 			},
 			{
-				"id": "smokey"
+				"id": "chef"
 			},
 			{
-				"id": "snooze"
+				"id": "hunch"
 			},
 			{
-				"id": "granny"
+				"id": "archie"
 			}
 		],
 		"id": "s05",
@@ -226,51 +235,115 @@
 		},
 		"rules": [
 			{
-				"a": 3,
-				"trait": "loud",
-				"type": "apart_trait",
-				"why": "needs his beauty sleep"
-			},
-			{
-				"a": 2,
-				"tag": "window",
-				"type": "tag",
-				"why": "puffs out the window"
+				"a": 1,
+				"b": 2,
+				"type": "next"
 			},
 			{
 				"a": 1,
+				"tag": "view",
+				"type": "tag",
+				"why": "keeps an eye on the sea"
+			},
+			{
+				"a": 2,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 4,
+				"b": 0,
+				"type": "next",
+				"why": "sharing a dessert"
+			},
+			{
+				"a": 0,
 				"tag": "window",
-				"type": "not_tag"
+				"type": "not_tag",
+				"why": "sunlight!"
+			},
+			{
+				"a": 3,
+				"tag": "window",
+				"type": "tag"
+			}
+		],
+		"solution": [
+			1,
+			4,
+			3,
+			2,
+			0
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "barnacle"
+			},
+			{
+				"id": "smokey"
+			},
+			{
+				"id": "duchess"
+			},
+			{
+				"id": "count"
+			},
+			{
+				"id": "chef"
+			}
+		],
+		"id": "s06",
+		"layout": {
+			"cols": 3,
+			"fire": "left",
+			"rows": 2,
+			"windows": [
+				1
+			]
+		},
+		"rules": [
+			{
+				"a": 3,
+				"trait": "smelly",
+				"type": "apart_trait",
+				"why": "garlic breath? no thanks"
 			},
 			{
 				"a": 4,
 				"tag": "fire",
-				"type": "tag",
-				"why": "has cold hands"
+				"type": "tag"
 			},
 			{
-				"a": 4,
-				"tag": "window",
-				"type": "not_tag"
+				"a": 3,
+				"tag": "end",
+				"type": "tag"
 			},
 			{
-				"a": 1,
-				"b": 2,
-				"type": "apart"
+				"a": 2,
+				"trait": "smelly",
+				"type": "apart_trait",
+				"why": "how dreadful!"
+			},
+			{
+				"a": 2,
+				"b": 3,
+				"type": "next"
 			},
 			{
 				"a": 0,
-				"b": 2,
-				"type": "across",
-				"why": "wants to chat"
+				"tag": "window",
+				"type": "tag",
+				"why": "watches for ships"
 			}
 		],
 		"solution": [
-			5,
-			4,
-			2,
 			1,
-			3
+			2,
+			4,
+			3,
+			0
 		],
 		"tip": "Guests have traits like loud or smelly. Some wishes are about them!"
 	},
@@ -280,22 +353,22 @@
 				"id": "archie"
 			},
 			{
-				"id": "smokey"
+				"id": "granny"
 			},
 			{
-				"id": "count"
+				"id": "snooze"
 			},
 			{
-				"id": "bob"
+				"id": "chilly"
+			},
+			{
+				"id": "duchess"
 			},
 			{
 				"id": "dj"
-			},
-			{
-				"id": "chef"
 			}
 		],
-		"id": "s06",
+		"id": "s07",
 		"layout": {
 			"cols": 3,
 			"fire": "right",
@@ -309,72 +382,152 @@
 		},
 		"rules": [
 			{
-				"a": 0,
-				"trait": "smelly",
+				"a": 2,
+				"trait": "loud",
 				"type": "apart_trait",
-				"why": "makes him sneeze"
+				"why": "needs his beauty sleep"
+			},
+			{
+				"a": 1,
+				"tag": "fire",
+				"type": "tag",
+				"why": "has cold hands"
+			},
+			{
+				"a": 2,
+				"tag": "end",
+				"type": "tag",
+				"why": "naps against the wall"
 			},
 			{
 				"a": 4,
+				"b": 1,
+				"type": "across",
+				"why": "wants to chat"
+			},
+			{
+				"a": 3,
 				"tag": "end",
 				"type": "tag"
 			},
 			{
-				"a": 3,
-				"tag": "lamp",
-				"type": "not_tag",
-				"why": "keeps bumping his hard hat"
-			},
-			{
-				"a": 3,
-				"b": 4,
-				"type": "other_side"
-			},
-			{
-				"a": 1,
-				"tag": "window",
-				"type": "tag",
-				"why": "puffs out the window"
-			},
-			{
 				"a": 0,
-				"b": 4,
-				"type": "next",
-				"why": "sharing a dessert"
+				"tag": "window",
+				"type": "not_tag"
 			}
 		],
 		"solution": [
 			4,
-			1,
-			5,
 			2,
 			3,
-			0
+			0,
+			5,
+			1
 		],
 		"tip": "A lamp lights its whole column. The near side faces the window."
 	},
 	{
 		"guests": [
 			{
-				"id": "snooze"
+				"id": "chilly"
+			},
+			{
+				"id": "boo"
+			},
+			{
+				"id": "smokey"
 			},
 			{
 				"id": "dj"
 			},
 			{
-				"id": "barnacle"
+				"id": "archie"
 			},
+			{
+				"id": "snooze"
+			}
+		],
+		"id": "s08",
+		"layout": {
+			"cols": 3,
+			"fire": "left",
+			"lamps": [
+				2
+			],
+			"rows": 2,
+			"windows": [
+				0,
+				1
+			]
+		},
+		"rules": [
+			{
+				"a": 2,
+				"trait": "frosty",
+				"type": "apart_trait",
+				"why": "his cigar keeps going out"
+			},
+			{
+				"a": 1,
+				"b": 2,
+				"type": "across",
+				"why": "a staring contest"
+			},
+			{
+				"a": 0,
+				"b": 2,
+				"type": "other_side",
+				"why": "a long story"
+			},
+			{
+				"a": 0,
+				"tag": "window",
+				"type": "tag",
+				"why": "loves a cool breeze"
+			},
+			{
+				"a": 3,
+				"b": 1,
+				"type": "next",
+				"why": "sharing a dessert"
+			},
+			{
+				"a": 3,
+				"tag": "window",
+				"type": "not_tag"
+			}
+		],
+		"solution": [
+			0,
+			1,
+			4,
+			2,
+			3,
+			5
+		]
+	},
+	{
+		"guests": [
 			{
 				"id": "chilly"
 			},
 			{
-				"id": "duchess"
+				"id": "smokey"
 			},
 			{
-				"id": "count"
+				"id": "bob"
+			},
+			{
+				"id": "barnacle"
+			},
+			{
+				"id": "dj"
+			},
+			{
+				"id": "granny"
 			}
 		],
-		"id": "s07",
+		"id": "s09",
 		"layout": {
 			"cols": 4,
 			"fire": "left",
@@ -392,86 +545,201 @@
 		},
 		"rules": [
 			{
-				"a": 2,
-				"trait": "fancy",
-				"type": "next_trait",
-				"why": "eyeing their jewels"
+				"a": 1,
+				"tag": "plant",
+				"type": "not_tag",
+				"why": "plants wilt near him"
 			},
 			{
 				"a": 5,
-				"trait": "smelly",
+				"trait": "loud",
 				"type": "apart_trait",
-				"why": "garlic breath? no thanks"
+				"why": "needs peace and quiet"
 			},
 			{
-				"a": 5,
-				"b": 1,
-				"type": "other_side",
-				"why": "keeping their distance"
+				"a": 0,
+				"b": 2,
+				"type": "near"
 			},
 			{
 				"a": 2,
-				"tag": "window",
-				"type": "tag",
-				"why": "watches for ships"
-			},
-			{
-				"a": 3,
-				"b": 2,
-				"type": "across",
-				"why": "a staring contest"
+				"b": 1,
+				"type": "same_side",
+				"why": "sharing the bread basket"
 			},
 			{
 				"a": 1,
+				"tag": "window",
+				"tag2": "end",
+				"type": "either",
+				"why": "puffs out the window"
+			},
+			{
+				"a": 3,
+				"tag": "end",
+				"type": "tag"
+			},
+			{
+				"a": 2,
 				"tag": "fire",
 				"type": "tag"
 			},
 			{
-				"a": 1,
-				"b": 3,
-				"type": "next"
+				"a": 5,
+				"tag": "end",
+				"type": "tag"
 			},
 			{
-				"a": 0,
-				"b": 5,
-				"type": "same_side",
-				"why": "wants to whisper"
+				"a": 4,
+				"b": 1,
+				"type": "across",
+				"why": "wants to chat"
+			},
+			{
+				"a": 4,
+				"b": 0,
+				"type": "next"
 			}
 		],
 		"solution": [
-			2,
 			4,
 			1,
-			5,
 			0,
-			3
-		]
+			3,
+			5,
+			7
+		],
+		"tip": "Some guests care about the potted plant. It stands beside one stool only."
 	},
 	{
 		"guests": [
 			{
-				"id": "boo"
+				"id": "duchess"
+			},
+			{
+				"id": "bob"
+			},
+			{
+				"id": "granny"
 			},
 			{
 				"id": "barnacle"
 			},
 			{
-				"id": "whiskers"
+				"id": "snooze"
 			},
 			{
-				"id": "duchess"
+				"id": "smokey"
+			}
+		],
+		"id": "s10",
+		"layout": {
+			"cols": 4,
+			"fire": "right",
+			"lamps": [
+				1
+			],
+			"plants": [
+				[
+					0,
+					0
+				]
+			],
+			"rows": 2,
+			"windows": [
+				2,
+				3
+			]
+		},
+		"rules": [
+			{
+				"a": 5,
+				"tag": "plant",
+				"type": "not_tag",
+				"why": "plants wilt near him"
+			},
+			{
+				"a": 3,
+				"trait": "fancy",
+				"type": "next_trait",
+				"why": "eyeing their jewels"
+			},
+			{
+				"a": 4,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "needs his beauty sleep"
+			},
+			{
+				"a": 1,
+				"tag": "end",
+				"type": "tag",
+				"why": "needs elbow room"
+			},
+			{
+				"a": 5,
+				"tag": "window",
+				"type": "tag",
+				"why": "puffs out the window"
+			},
+			{
+				"a": 2,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "needs peace and quiet"
+			},
+			{
+				"a": 4,
+				"b": 5,
+				"type": "next",
+				"why": "swapping stories"
+			},
+			{
+				"a": 3,
+				"b": 5,
+				"type": "across",
+				"why": "wants to chat"
+			},
+			{
+				"a": 1,
+				"b": 5,
+				"type": "next"
+			}
+		],
+		"solution": [
+			5,
+			3,
+			4,
+			6,
+			1,
+			2
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "whiskers"
 			},
 			{
 				"id": "archie"
 			},
 			{
-				"id": "count"
+				"id": "smokey"
 			},
 			{
-				"id": "snooze"
+				"id": "hunch"
+			},
+			{
+				"id": "chef"
+			},
+			{
+				"id": "chilly"
+			},
+			{
+				"id": "count"
 			}
 		],
-		"id": "s08",
+		"id": "s11",
 		"layout": {
 			"cols": 4,
 			"fire": "right",
@@ -486,89 +754,198 @@
 		},
 		"rules": [
 			{
-				"a": 3,
+				"a": 1,
 				"trait": "smelly",
 				"type": "apart_trait",
-				"why": "how dreadful!"
+				"why": "makes him sneeze"
 			},
 			{
 				"a": 4,
 				"trait": "furry",
 				"type": "apart_trait",
-				"why": "allergic to fur"
+				"why": "no hair in the soup!"
 			},
 			{
-				"a": 4,
-				"b": 3,
-				"type": "across",
-				"why": "wants to chat"
-			},
-			{
-				"a": 3,
-				"b": 0,
-				"c": 5,
-				"type": "between",
-				"why": "loves being in the middle"
+				"a": 6,
+				"b": 5,
+				"type": "across"
 			},
 			{
 				"a": 5,
-				"b": 3,
-				"c": 2,
-				"type": "between",
-				"why": "keeping the peace"
-			},
-			{
-				"a": 0,
 				"tag": "window",
-				"type": "not_tag"
+				"type": "tag",
+				"why": "loves a cool breeze"
 			},
 			{
 				"a": 1,
-				"b": 0,
-				"type": "across",
-				"why": "playing cards"
+				"trait": "furry",
+				"type": "apart_trait",
+				"why": "allergic to fur"
 			},
 			{
-				"a": 0,
+				"a": 5,
 				"tag": "fire",
-				"type": "not_tag"
+				"type": "not_tag",
+				"why": "would melt!"
+			},
+			{
+				"a": 3,
+				"tag": "view",
+				"type": "tag",
+				"why": "watches the door"
+			},
+			{
+				"a": 4,
+				"b": 6,
+				"c": 2,
+				"type": "between"
 			}
 		],
 		"solution": [
-			4,
-			0,
+			1,
+			3,
+			6,
 			7,
 			5,
-			1,
-			6,
-			2
+			0,
+			4
 		]
 	},
 	{
 		"guests": [
 			{
-				"id": "dj"
-			},
-			{
-				"id": "duchess"
-			},
-			{
 				"id": "hunch"
 			},
 			{
-				"id": "snooze"
+				"id": "boo"
 			},
 			{
-				"id": "chef"
+				"id": "bob"
 			},
 			{
 				"id": "granny"
 			},
 			{
-				"id": "boo"
+				"id": "dj"
+			},
+			{
+				"id": "count"
+			},
+			{
+				"id": "duchess"
 			}
 		],
-		"id": "s09",
+		"id": "s12",
+		"layout": {
+			"cols": 4,
+			"fire": "left",
+			"lamps": [
+				2
+			],
+			"rows": 2,
+			"windows": [
+				1,
+				2
+			]
+		},
+		"rules": [
+			{
+				"a": 3,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "needs peace and quiet"
+			},
+			{
+				"a": 6,
+				"trait": "dusty",
+				"type": "apart_trait",
+				"why": "her gown is spotless"
+			},
+			{
+				"a": 0,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 0,
+				"b": 3,
+				"type": "near"
+			},
+			{
+				"a": 1,
+				"b": 3,
+				"type": "near"
+			},
+			{
+				"a": 5,
+				"b": 1,
+				"type": "apart",
+				"why": "they had a quarrel"
+			},
+			{
+				"a": 4,
+				"b": 5,
+				"type": "same_side",
+				"why": "wants to whisper"
+			},
+			{
+				"a": 6,
+				"b": 0,
+				"type": "across"
+			},
+			{
+				"a": 2,
+				"tag": "end",
+				"type": "tag",
+				"why": "needs elbow room"
+			},
+			{
+				"a": 3,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 1,
+				"tag": "lamp",
+				"type": "not_tag",
+				"why": "prefers the dark"
+			}
+		],
+		"solution": [
+			0,
+			5,
+			3,
+			1,
+			6,
+			7,
+			4
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "smokey"
+			},
+			{
+				"id": "chilly"
+			},
+			{
+				"id": "hunch"
+			},
+			{
+				"id": "duchess"
+			},
+			{
+				"id": "count"
+			},
+			{
+				"id": "bob"
+			},
+			{
+				"id": "chef"
+			}
+		],
+		"id": "s13",
 		"layout": {
 			"cols": 4,
 			"fire": "left",
@@ -589,98 +966,98 @@
 		},
 		"rules": [
 			{
-				"a": 5,
-				"trait": "loud",
-				"type": "apart_trait",
-				"why": "needs peace and quiet"
+				"a": 0,
+				"tag": "plant",
+				"type": "not_tag",
+				"why": "plants wilt near him"
 			},
 			{
-				"a": 1,
+				"a": 3,
 				"trait": "smelly",
 				"type": "apart_trait",
 				"why": "how dreadful!"
 			},
 			{
-				"a": 2,
-				"tag": "lamp",
-				"type": "tag",
-				"why": "reads his clues"
-			},
-			{
-				"a": 3,
-				"tag": "end",
-				"type": "tag",
-				"why": "naps against the wall"
-			},
-			{
 				"a": 6,
-				"b": 2,
-				"type": "apart",
-				"why": "old rivals"
+				"trait": "dusty",
+				"type": "apart_trait",
+				"why": "not near the food!"
+			},
+			{
+				"a": 1,
+				"b": 3,
+				"type": "same_side",
+				"why": "wants to whisper"
 			},
 			{
 				"a": 5,
 				"b": 1,
-				"type": "near",
-				"why": "wants to chat"
+				"type": "across"
 			},
 			{
-				"a": 4,
+				"a": 6,
 				"b": 3,
-				"c": 0,
-				"type": "between",
-				"why": "loves being in the middle"
+				"type": "other_side",
+				"why": "a long story"
 			},
 			{
 				"a": 4,
 				"tag": "window",
-				"type": "not_tag"
+				"type": "not_tag",
+				"why": "sunlight!"
+			},
+			{
+				"a": 5,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 4,
+				"b": 3,
+				"type": "not_across"
 			},
 			{
 				"a": 0,
 				"b": 6,
-				"type": "apart",
-				"why": "owes them money"
+				"type": "across",
+				"why": "playing cards"
 			}
 		],
 		"solution": [
-			6,
 			7,
-			2,
-			4,
 			5,
-			3,
-			0
+			0,
+			4,
+			6,
+			1,
+			3
 		]
 	},
 	{
 		"guests": [
 			{
-				"id": "duchess"
-			},
-			{
-				"id": "hunch"
+				"id": "granny"
 			},
 			{
 				"id": "bob"
 			},
 			{
-				"id": "archie"
+				"id": "dj"
 			},
 			{
-				"id": "chef"
-			},
-			{
-				"id": "barnacle"
-			},
-			{
-				"id": "smokey"
+				"id": "snooze"
 			},
 			{
 				"id": "whiskers"
+			},
+			{
+				"id": "boo"
+			},
+			{
+				"id": "barnacle"
 			}
 		],
-		"id": "s10",
+		"id": "s14",
 		"layout": {
 			"cols": 5,
 			"fire": "right",
@@ -695,91 +1072,91 @@
 		},
 		"rules": [
 			{
-				"a": 4,
-				"trait": "furry",
-				"type": "apart_trait",
-				"why": "no hair in the soup!"
+				"a": 2,
+				"trait": "loud",
+				"type": "next_trait",
+				"why": "loves a party"
 			},
 			{
 				"a": 3,
-				"trait": "smelly",
+				"trait": "loud",
 				"type": "apart_trait",
-				"why": "makes him sneeze"
+				"why": "needs his beauty sleep"
+			},
+			{
+				"a": 5,
+				"tag": "lamp",
+				"type": "not_tag",
+				"why": "prefers the dark"
 			},
 			{
 				"a": 0,
-				"trait": "dusty",
-				"type": "apart_trait",
-				"why": "her gown is spotless"
-			},
-			{
-				"a": 2,
-				"b": 1,
+				"b": 5,
 				"type": "near"
 			},
 			{
 				"a": 3,
-				"tag": "fire",
-				"type": "not_tag"
+				"b": 5,
+				"type": "other_side"
 			},
 			{
 				"a": 0,
 				"tag": "lamp",
 				"type": "tag",
-				"why": "loves a spotlight"
+				"why": "needs light to knit"
 			},
 			{
 				"a": 6,
-				"b": 1,
-				"type": "same_side"
-			},
-			{
-				"a": 5,
 				"tag": "window",
 				"type": "tag",
 				"why": "watches for ships"
 			},
 			{
-				"a": 4,
-				"trait": "dusty",
-				"type": "apart_trait",
-				"why": "not near the food!"
-			},
-			{
 				"a": 1,
-				"b": 3,
-				"c": 0,
-				"type": "between"
-			},
-			{
-				"a": 7,
-				"b": 3,
+				"b": 2,
 				"type": "other_side"
 			},
 			{
-				"a": 5,
-				"b": 4,
-				"type": "same_side"
+				"a": 2,
+				"tag": "fire",
+				"type": "tag"
 			},
 			{
 				"a": 6,
+				"b": 1,
+				"type": "near"
+			},
+			{
+				"a": 5,
+				"b": 2,
+				"type": "same_side",
+				"why": "sharing the bread basket"
+			},
+			{
+				"a": 4,
 				"tag": "fire",
-				"type": "not_tag"
+				"type": "tag",
+				"why": "loves a warm nap"
 			}
 		],
 		"solution": [
-			7,
-			6,
-			1,
-			5,
-			4,
-			3,
+			2,
 			8,
-			0
+			4,
+			6,
+			9,
+			1,
+			3
 		]
 	},
 	{
 		"guests": [
+			{
+				"id": "granny"
+			},
+			{
+				"id": "smokey"
+			},
 			{
 				"id": "chef"
 			},
@@ -787,25 +1164,19 @@
 				"id": "archie"
 			},
 			{
-				"id": "whiskers"
+				"id": "count"
 			},
 			{
 				"id": "dj"
 			},
 			{
-				"id": "snooze"
+				"id": "whiskers"
 			},
 			{
-				"id": "barnacle"
-			},
-			{
-				"id": "smokey"
-			},
-			{
-				"id": "duchess"
+				"id": "bob"
 			}
 		],
-		"id": "s11",
+		"id": "s15",
 		"layout": {
 			"cols": 5,
 			"fire": "left",
@@ -828,100 +1199,210 @@
 		},
 		"rules": [
 			{
-				"a": 0,
-				"trait": "furry",
-				"type": "apart_trait",
-				"why": "no hair in the soup!"
-			},
-			{
-				"a": 5,
-				"trait": "fancy",
-				"type": "next_trait",
-				"why": "eyeing their jewels"
-			},
-			{
-				"a": 3,
-				"trait": "loud",
-				"type": "next_trait",
-				"why": "loves a party"
-			},
-			{
-				"a": 3,
-				"b": 5,
-				"type": "near"
-			},
-			{
-				"a": 5,
-				"tag": "view",
-				"type": "tag",
-				"why": "keeps an eye on the sea"
+				"a": 1,
+				"tag": "plant",
+				"type": "not_tag",
+				"why": "plants wilt near him"
 			},
 			{
 				"a": 2,
-				"b": 7,
-				"type": "next",
-				"why": "best buddies"
-			},
-			{
-				"a": 7,
-				"tag": "lamp",
-				"type": "tag",
-				"why": "loves a spotlight"
-			},
-			{
-				"a": 1,
-				"trait": "smelly",
+				"trait": "dusty",
 				"type": "apart_trait",
-				"why": "makes him sneeze"
-			},
-			{
-				"a": 6,
-				"tag": "window",
-				"type": "tag",
-				"why": "puffs out the window"
+				"why": "not near the food!"
 			},
 			{
 				"a": 0,
-				"tag": "end",
-				"type": "tag",
-				"why": "closest to the kitchen"
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "needs peace and quiet"
 			},
 			{
-				"a": 4,
-				"b": 6,
-				"type": "across",
-				"why": "playing cards"
+				"a": 7,
+				"trait": "fancy",
+				"type": "apart_trait",
+				"why": "too fussy for him"
+			},
+			{
+				"a": 1,
+				"tag": "end",
+				"type": "tag",
+				"why": "likes a quiet corner"
+			},
+			{
+				"a": 2,
+				"b": 4,
+				"c": 3,
+				"type": "between"
+			},
+			{
+				"a": 3,
+				"b": 7,
+				"type": "next"
+			},
+			{
+				"a": 0,
+				"b": 1,
+				"type": "same_side"
+			},
+			{
+				"a": 5,
+				"tag": "window",
+				"type": "not_tag"
+			},
+			{
+				"a": 3,
+				"b": 0,
+				"type": "across"
 			},
 			{
 				"a": 6,
+				"b": 0,
+				"type": "next",
+				"why": "old friends"
+			},
+			{
+				"a": 7,
+				"b": 5,
+				"type": "other_side"
+			},
+			{
+				"a": 4,
 				"tag": "fire",
 				"type": "tag"
 			}
 		],
 		"solution": [
-			4,
-			2,
-			9,
-			6,
-			5,
 			7,
+			5,
+			1,
+			2,
 			0,
-			8
+			9,
+			8,
+			3
 		]
 	},
 	{
 		"guests": [
 			{
-				"id": "hunch"
+				"id": "count"
+			},
+			{
+				"id": "barnacle"
+			},
+			{
+				"id": "whiskers"
+			},
+			{
+				"id": "dj"
 			},
 			{
 				"id": "snooze"
 			},
 			{
-				"id": "duchess"
+				"id": "chilly"
 			},
 			{
-				"id": "chef"
+				"id": "bob"
+			},
+			{
+				"id": "granny"
+			}
+		],
+		"id": "s16",
+		"layout": {
+			"cols": 5,
+			"fire": "right",
+			"lamps": [
+				0,
+				4
+			],
+			"rows": 2,
+			"windows": [
+				1,
+				3
+			]
+		},
+		"rules": [
+			{
+				"a": 7,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "needs peace and quiet"
+			},
+			{
+				"a": 6,
+				"trait": "fancy",
+				"type": "apart_trait",
+				"why": "too fussy for him"
+			},
+			{
+				"a": 2,
+				"trait": "frosty",
+				"type": "apart_trait",
+				"why": "hates the cold"
+			},
+			{
+				"a": 0,
+				"b": 2,
+				"type": "across",
+				"why": "a staring contest"
+			},
+			{
+				"a": 1,
+				"b": 6,
+				"type": "near",
+				"why": "wants to chat"
+			},
+			{
+				"a": 3,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 0,
+				"b": 7,
+				"type": "near"
+			},
+			{
+				"a": 5,
+				"b": 4,
+				"type": "other_side"
+			},
+			{
+				"a": 6,
+				"b": 4,
+				"c": 2,
+				"type": "between",
+				"why": "keeping the peace"
+			},
+			{
+				"a": 7,
+				"tag": "fire",
+				"type": "tag",
+				"why": "has cold hands"
+			},
+			{
+				"a": 4,
+				"tag": "window",
+				"type": "not_tag"
+			}
+		],
+		"solution": [
+			3,
+			2,
+			8,
+			9,
+			6,
+			0,
+			7,
+			4
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "count"
 			},
 			{
 				"id": "barnacle"
@@ -930,16 +1411,555 @@
 				"id": "bob"
 			},
 			{
+				"id": "duchess"
+			},
+			{
+				"id": "granny"
+			},
+			{
+				"id": "chef"
+			},
+			{
+				"id": "snooze"
+			},
+			{
+				"id": "whiskers"
+			}
+		],
+		"id": "s17",
+		"layout": {
+			"cols": 5,
+			"fire": "left",
+			"lamps": [
+				2
+			],
+			"plants": [
+				[
+					2,
+					0
+				]
+			],
+			"rows": 2,
+			"windows": [
+				0,
+				4
+			]
+		},
+		"rules": [
+			{
+				"a": 3,
+				"trait": "smelly",
+				"type": "apart_trait",
+				"why": "how dreadful!"
+			},
+			{
+				"a": 5,
+				"trait": "furry",
+				"type": "apart_trait",
+				"why": "no hair in the soup!"
+			},
+			{
+				"a": 2,
+				"trait": "fancy",
+				"type": "apart_trait",
+				"why": "too fussy for him"
+			},
+			{
+				"a": 5,
+				"tag": "end",
+				"type": "tag",
+				"why": "closest to the kitchen"
+			},
+			{
+				"a": 2,
+				"b": 5,
+				"type": "other_side"
+			},
+			{
+				"a": 6,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "needs his beauty sleep"
+			},
+			{
+				"a": 7,
+				"tag": "fire",
+				"tag2": "window",
+				"type": "either",
+				"why": "loves a warm nap"
+			},
+			{
+				"a": 3,
+				"b": 5,
+				"type": "not_across"
+			},
+			{
+				"a": 1,
+				"b": 2,
+				"type": "near",
+				"why": "has gossip to share"
+			},
+			{
+				"a": 4,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 1,
+				"b": 4,
+				"c": 0,
+				"type": "between"
+			}
+		],
+		"solution": [
+			2,
+			1,
+			6,
+			8,
+			0,
+			4,
+			9,
+			5
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "smokey"
+			},
+			{
+				"id": "duchess"
+			},
+			{
+				"id": "chilly"
+			},
+			{
+				"id": "whiskers"
+			},
+			{
+				"id": "chef"
+			},
+			{
+				"id": "count"
+			},
+			{
+				"id": "barnacle"
+			},
+			{
+				"id": "dj"
+			}
+		],
+		"id": "s18",
+		"layout": {
+			"cols": 5,
+			"fire": "right",
+			"lamps": [
+				1,
+				3
+			],
+			"rows": 2,
+			"windows": [
+				1,
+				2,
+				3
+			]
+		},
+		"rules": [
+			{
+				"a": 3,
+				"trait": "frosty",
+				"type": "apart_trait",
+				"why": "hates the cold"
+			},
+			{
+				"a": 7,
+				"trait": "loud",
+				"type": "next_trait",
+				"why": "loves a party"
+			},
+			{
+				"a": 4,
+				"trait": "furry",
+				"type": "apart_trait",
+				"why": "no hair in the soup!"
+			},
+			{
+				"a": 5,
+				"b": 3,
+				"type": "next"
+			},
+			{
+				"a": 0,
+				"trait": "frosty",
+				"type": "apart_trait",
+				"why": "his cigar keeps going out"
+			},
+			{
+				"a": 1,
+				"tag": "end",
+				"type": "tag"
+			},
+			{
+				"a": 2,
+				"tag": "window",
+				"type": "tag",
+				"why": "loves a cool breeze"
+			},
+			{
+				"a": 1,
+				"b": 7,
+				"type": "not_across",
+				"why": "still not talking"
+			},
+			{
+				"a": 6,
+				"b": 1,
+				"type": "other_side",
+				"why": "a long story"
+			},
+			{
+				"a": 6,
+				"b": 2,
+				"type": "next",
+				"why": "best buddies"
+			},
+			{
+				"a": 0,
+				"b": 4,
+				"type": "across"
+			},
+			{
+				"a": 4,
+				"tag": "window",
+				"type": "not_tag"
+			},
+			{
+				"a": 7,
+				"tag": "fire",
+				"type": "tag"
+			}
+		],
+		"solution": [
+			3,
+			5,
+			1,
+			6,
+			8,
+			7,
+			0,
+			9
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "snooze"
+			},
+			{
+				"id": "chef"
+			},
+			{
 				"id": "count"
 			},
 			{
 				"id": "whiskers"
 			},
 			{
-				"id": "chilly"
+				"id": "barnacle"
+			},
+			{
+				"id": "duchess"
+			},
+			{
+				"id": "dj"
+			},
+			{
+				"id": "archie"
 			}
 		],
-		"id": "s12",
+		"id": "s19",
+		"layout": {
+			"cols": 5,
+			"fire": "left",
+			"lamps": [
+				0,
+				4
+			],
+			"plants": [
+				[
+					3,
+					1
+				]
+			],
+			"rows": 2,
+			"windows": [
+				1,
+				3
+			]
+		},
+		"rules": [
+			{
+				"a": 6,
+				"tag": "plant",
+				"type": "not_tag",
+				"why": "the leaves tickle"
+			},
+			{
+				"a": 1,
+				"trait": "furry",
+				"type": "apart_trait",
+				"why": "no hair in the soup!"
+			},
+			{
+				"a": 7,
+				"trait": "furry",
+				"type": "apart_trait",
+				"why": "allergic to fur"
+			},
+			{
+				"a": 2,
+				"trait": "smelly",
+				"type": "apart_trait",
+				"why": "garlic breath? no thanks"
+			},
+			{
+				"a": 6,
+				"b": 1,
+				"type": "same_side"
+			},
+			{
+				"a": 0,
+				"tag": "lamp",
+				"type": "not_tag",
+				"why": "too bright to nap"
+			},
+			{
+				"a": 5,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 5,
+				"b": 6,
+				"type": "same_side"
+			},
+			{
+				"a": 1,
+				"tag": "window",
+				"type": "not_tag"
+			},
+			{
+				"a": 2,
+				"b": 7,
+				"type": "near"
+			},
+			{
+				"a": 4,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 7,
+				"tag": "end",
+				"type": "tag"
+			},
+			{
+				"a": 3,
+				"b": 5,
+				"type": "same_side"
+			},
+			{
+				"a": 0,
+				"b": 7,
+				"type": "other_side"
+			},
+			{
+				"a": 3,
+				"b": 2,
+				"type": "across"
+			}
+		],
+		"solution": [
+			7,
+			6,
+			3,
+			8,
+			0,
+			5,
+			9,
+			4
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "archie"
+			},
+			{
+				"id": "smokey"
+			},
+			{
+				"id": "chef"
+			},
+			{
+				"id": "chilly"
+			},
+			{
+				"id": "whiskers"
+			},
+			{
+				"id": "dj"
+			},
+			{
+				"id": "bob"
+			},
+			{
+				"id": "granny"
+			},
+			{
+				"id": "duchess"
+			}
+		],
+		"id": "s20",
+		"layout": {
+			"cols": 5,
+			"fire": "right",
+			"lamps": [
+				2
+			],
+			"rows": 2,
+			"windows": [
+				0,
+				2,
+				4
+			]
+		},
+		"rules": [
+			{
+				"a": 2,
+				"trait": "dusty",
+				"type": "apart_trait",
+				"why": "not near the food!"
+			},
+			{
+				"a": 4,
+				"trait": "frosty",
+				"type": "apart_trait",
+				"why": "hates the cold"
+			},
+			{
+				"a": 6,
+				"trait": "fancy",
+				"type": "apart_trait",
+				"why": "too fussy for him"
+			},
+			{
+				"a": 0,
+				"tag": "end",
+				"type": "tag"
+			},
+			{
+				"a": 7,
+				"tag": "fire",
+				"type": "tag",
+				"why": "has cold hands"
+			},
+			{
+				"a": 1,
+				"trait": "frosty",
+				"type": "apart_trait",
+				"why": "his cigar keeps going out"
+			},
+			{
+				"a": 7,
+				"b": 8,
+				"type": "near",
+				"why": "wants to chat"
+			},
+			{
+				"a": 8,
+				"tag": "window",
+				"type": "tag",
+				"why": "best light for her jewels"
+			},
+			{
+				"a": 3,
+				"b": 2,
+				"type": "same_side"
+			},
+			{
+				"a": 0,
+				"b": 2,
+				"type": "other_side",
+				"why": "keeping their distance"
+			},
+			{
+				"a": 4,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "startles easily"
+			},
+			{
+				"a": 1,
+				"b": 0,
+				"type": "apart",
+				"why": "old rivals"
+			},
+			{
+				"a": 2,
+				"b": 1,
+				"type": "not_across"
+			},
+			{
+				"a": 5,
+				"b": 2,
+				"c": 7,
+				"type": "between"
+			}
+		],
+		"solution": [
+			0,
+			3,
+			7,
+			6,
+			1,
+			8,
+			5,
+			9,
+			4
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "snooze"
+			},
+			{
+				"id": "dj"
+			},
+			{
+				"id": "chef"
+			},
+			{
+				"id": "smokey"
+			},
+			{
+				"id": "archie"
+			},
+			{
+				"id": "chilly"
+			},
+			{
+				"id": "whiskers"
+			},
+			{
+				"id": "duchess"
+			},
+			{
+				"id": "barnacle"
+			}
+		],
+		"id": "s21",
 		"layout": {
 			"cols": 5,
 			"fire": "right",
@@ -961,104 +1981,484 @@
 		},
 		"rules": [
 			{
+				"a": 8,
+				"trait": "fancy",
+				"type": "next_trait",
+				"why": "eyeing their jewels"
+			},
+			{
 				"a": 6,
-				"trait": "smelly",
-				"type": "apart_trait",
-				"why": "garlic breath? no thanks"
-			},
-			{
-				"a": 3,
-				"trait": "furry",
-				"type": "apart_trait",
-				"why": "no hair in the soup!"
-			},
-			{
-				"a": 2,
-				"trait": "dusty",
-				"type": "apart_trait",
-				"why": "her gown is spotless"
-			},
-			{
-				"a": 5,
-				"tag": "end",
-				"type": "tag",
-				"why": "needs elbow room"
-			},
-			{
-				"a": 7,
 				"trait": "frosty",
 				"type": "apart_trait",
 				"why": "hates the cold"
 			},
 			{
-				"a": 6,
-				"tag": "lamp",
-				"type": "not_tag",
-				"why": "far too bright"
+				"a": 3,
+				"trait": "frosty",
+				"type": "apart_trait",
+				"why": "his cigar keeps going out"
+			},
+			{
+				"a": 1,
+				"tag": "window",
+				"type": "tag"
 			},
 			{
 				"a": 7,
+				"b": 1,
+				"type": "near"
+			},
+			{
+				"a": 8,
+				"tag": "end",
+				"type": "tag"
+			},
+			{
+				"a": 3,
+				"tag": "window",
+				"type": "tag",
+				"why": "puffs out the window"
+			},
+			{
+				"a": 6,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "startles easily"
+			},
+			{
+				"a": 1,
+				"type": "crowd",
+				"why": "loves a crowd"
+			},
+			{
+				"a": 0,
 				"tag": "fire",
-				"tag2": "window",
-				"type": "either",
-				"why": "loves a warm nap"
+				"type": "tag"
 			},
 			{
-				"a": 4,
+				"a": 5,
+				"tag": "end",
+				"type": "tag"
+			},
+			{
+				"a": 2,
 				"b": 5,
-				"type": "near",
-				"why": "has gossip to share"
+				"type": "next",
+				"why": "best buddies"
+			}
+		],
+		"solution": [
+			4,
+			3,
+			6,
+			1,
+			2,
+			5,
+			0,
+			8,
+			9
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "archie"
 			},
 			{
-				"a": 4,
+				"id": "count"
+			},
+			{
+				"id": "chef"
+			},
+			{
+				"id": "snooze"
+			},
+			{
+				"id": "smokey"
+			},
+			{
+				"id": "barnacle"
+			},
+			{
+				"id": "whiskers"
+			},
+			{
+				"id": "duchess"
+			},
+			{
+				"id": "bob"
+			}
+		],
+		"id": "s22",
+		"layout": {
+			"cols": 5,
+			"fire": "left",
+			"lamps": [
+				1,
+				4
+			],
+			"plants": [
+				[
+					4,
+					0
+				]
+			],
+			"rows": 2,
+			"windows": [
+				0,
+				3
+			]
+		},
+		"rules": [
+			{
+				"a": 0,
+				"tag": "plant",
+				"type": "not_tag",
+				"why": "pollen!"
+			},
+			{
+				"a": 5,
 				"trait": "fancy",
 				"type": "next_trait",
 				"why": "eyeing their jewels"
 			},
 			{
 				"a": 2,
-				"b": 0,
-				"type": "near"
+				"trait": "dusty",
+				"type": "apart_trait",
+				"why": "not near the food!"
 			},
 			{
 				"a": 8,
-				"tag": "window",
-				"type": "tag",
-				"why": "loves a cool breeze"
+				"trait": "fancy",
+				"type": "apart_trait",
+				"why": "too fussy for him"
 			},
 			{
-				"a": 5,
-				"b": 8,
-				"type": "same_side",
-				"why": "sharing the bread basket"
+				"a": 4,
+				"b": 1,
+				"c": 7,
+				"type": "between",
+				"why": "loves being in the middle"
+			},
+			{
+				"a": 3,
+				"tag": "lamp",
+				"type": "not_tag",
+				"why": "too bright to nap"
+			},
+			{
+				"a": 3,
+				"type": "alone",
+				"why": "hates being woken"
+			},
+			{
+				"a": 8,
+				"tag": "lamp",
+				"type": "not_tag",
+				"why": "keeps bumping his hard hat"
+			},
+			{
+				"a": 7,
+				"tag": "window",
+				"type": "tag",
+				"why": "best light for her jewels"
+			},
+			{
+				"a": 2,
+				"tag": "window",
+				"type": "tag"
 			},
 			{
 				"a": 0,
 				"b": 8,
-				"type": "same_side",
-				"why": "sharing the bread basket"
+				"type": "apart",
+				"why": "owes them money"
+			}
+		],
+		"solution": [
+			9,
+			1,
+			0,
+			5,
+			2,
+			4,
+			8,
+			3,
+			7
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "bob"
+			},
+			{
+				"id": "granny"
+			},
+			{
+				"id": "dj"
+			},
+			{
+				"id": "whiskers"
+			},
+			{
+				"id": "duchess"
+			},
+			{
+				"id": "archie"
+			},
+			{
+				"id": "count"
+			},
+			{
+				"id": "chef"
+			},
+			{
+				"id": "snooze"
+			}
+		],
+		"id": "s23",
+		"layout": {
+			"cols": 5,
+			"fire": "left",
+			"lamps": [
+				2
+			],
+			"rows": 2,
+			"windows": [
+				1,
+				3
+			]
+		},
+		"rules": [
+			{
+				"a": 7,
+				"trait": "dusty",
+				"type": "apart_trait",
+				"why": "not near the food!"
+			},
+			{
+				"a": 3,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "startles easily"
+			},
+			{
+				"a": 5,
+				"trait": "smelly",
+				"type": "apart_trait",
+				"why": "makes him sneeze"
 			},
 			{
 				"a": 8,
-				"b": 3,
-				"type": "apart"
+				"tag": "end",
+				"type": "tag",
+				"why": "naps against the wall"
 			},
 			{
 				"a": 1,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 6,
+				"tag": "fire",
+				"type": "tag"
+			},
+			{
+				"a": 0,
+				"b": 1,
+				"type": "apart"
+			},
+			{
+				"a": 7,
+				"b": 4,
+				"type": "other_side"
+			},
+			{
+				"a": 5,
 				"b": 8,
-				"type": "other_side",
-				"why": "keeping their distance"
+				"type": "near",
+				"why": "has gossip to share"
+			},
+			{
+				"a": 2,
+				"tag": "end",
+				"type": "tag"
+			},
+			{
+				"a": 2,
+				"b": 5,
+				"type": "same_side"
+			},
+			{
+				"a": 0,
+				"trait": "fancy",
+				"type": "apart_trait",
+				"why": "too fussy for him"
+			},
+			{
+				"a": 4,
+				"b": 8,
+				"type": "other_side"
+			},
+			{
+				"a": 1,
+				"b": 5,
+				"type": "apart",
+				"why": "they argue about everything"
+			},
+			{
+				"a": 4,
+				"tag": "window",
+				"type": "tag",
+				"why": "best light for her jewels"
+			}
+		],
+		"solution": [
+			8,
+			1,
+			0,
+			2,
+			3,
+			4,
+			5,
+			6,
+			9
+		]
+	},
+	{
+		"guests": [
+			{
+				"id": "snooze"
+			},
+			{
+				"id": "bob"
+			},
+			{
+				"id": "dj"
+			},
+			{
+				"id": "granny"
+			},
+			{
+				"id": "barnacle"
+			},
+			{
+				"id": "duchess"
+			},
+			{
+				"id": "archie"
+			},
+			{
+				"id": "chef"
+			},
+			{
+				"id": "count"
+			}
+		],
+		"id": "s24",
+		"layout": {
+			"cols": 5,
+			"fire": "right",
+			"lamps": [
+				1,
+				3
+			],
+			"plants": [
+				[
+					0,
+					1
+				]
+			],
+			"rows": 2,
+			"windows": [
+				0,
+				2,
+				4
+			]
+		},
+		"rules": [
+			{
+				"a": 2,
+				"trait": "loud",
+				"type": "next_trait",
+				"why": "loves a party"
+			},
+			{
+				"a": 5,
+				"trait": "dusty",
+				"type": "apart_trait",
+				"why": "her gown is spotless"
+			},
+			{
+				"a": 7,
+				"trait": "dusty",
+				"type": "apart_trait",
+				"why": "not near the food!"
+			},
+			{
+				"a": 3,
+				"trait": "loud",
+				"type": "apart_trait",
+				"why": "needs peace and quiet"
+			},
+			{
+				"a": 7,
+				"tag": "window",
+				"type": "tag"
+			},
+			{
+				"a": 4,
+				"b": 1,
+				"c": 2,
+				"type": "between"
+			},
+			{
+				"a": 6,
+				"b": 3,
+				"type": "same_side"
+			},
+			{
+				"a": 3,
+				"tag": "fire",
+				"tag2": "lamp",
+				"type": "either",
+				"why": "has cold hands"
+			},
+			{
+				"a": 2,
+				"b": 8,
+				"type": "across"
+			},
+			{
+				"a": 4,
+				"b": 7,
+				"type": "near",
+				"why": "wants to chat"
+			},
+			{
+				"a": 6,
+				"trait": "smelly",
+				"type": "apart_trait",
+				"why": "makes him sneeze"
+			},
+			{
+				"a": 8,
+				"b": 0,
+				"type": "same_side"
 			}
 		],
 		"solution": [
 			1,
-			8,
 			6,
+			8,
+			4,
 			7,
-			5,
+			9,
 			0,
 			2,
-			9,
 			3
 		]
 	}

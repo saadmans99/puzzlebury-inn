@@ -250,7 +250,7 @@ func _give_hint(tier: int) -> void:
 			elif not facts["always"].is_empty():
 				known = "Circled digits must be in the code. "
 			var nxt := puzzle.next_clue(facts["never"], facts["always"])
-			var shared := puzzle.shared_clues()
+			var shared := puzzle.shared_clues(facts["never"])
 			var num := puzzle.number_clue()
 			flash_card("clues")
 			if nxt >= 0:

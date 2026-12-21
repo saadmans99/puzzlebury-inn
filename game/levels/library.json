@@ -1,23 +1,23 @@
 [
 	{
-		"answer": 1,
+		"answer": 2,
 		"blank": 4,
-		"explain": "Each number is three times the one before.",
-		"family": "multiply",
+		"explain": "Each number is 6 more than the one before.",
+		"family": "add",
 		"id": "b01",
 		"kind": "numbers",
 		"options": [
-			144,
-			324,
-			116,
-			216
+			28,
+			36,
+			27,
+			42
 		],
 		"terms": [
-			4,
-			12,
-			36,
-			108,
-			324
+			3,
+			9,
+			15,
+			21,
+			27
 		],
 		"tip": "What comes next? Tap the right answer. Careful: a wrong guess costs a star, like a hint."
 	},
@@ -26,179 +26,292 @@
 		"id": "b02",
 		"kind": "riddle",
 		"letters": [
-			"L",
-			"L",
+			"G",
+			"U",
 			"E",
+			"L",
 			"B",
-			"D",
-			"K"
+			"L"
 		],
 		"nudge": "It's sitting on the lobby desk.",
 		"q": "Tap me on the front desk and someone comes running. Ding!",
 		"tip": "Solve the riddle: tap letters to spell the answer. Tap a placed letter to take it back."
 	},
 	{
-		"answer": 3,
+		"answer": 0,
 		"blank": 5,
-		"explain": "The colors repeat every 3.",
+		"explain": "The shapes repeat every 3.",
 		"family": "shapes1",
 		"id": "b03",
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#f6c85f",
+				"color": "#f28b82",
 				"dots": 1,
-				"shape": "heart",
-				"turn": 180
-			},
-			{
-				"color": "#8ec5f0",
-				"dots": 1,
-				"shape": "heart",
+				"shape": "square",
 				"turn": 0
 			},
 			{
-				"color": "#f6c85f",
+				"color": "#7fd1ae",
 				"dots": 1,
-				"shape": "triangle",
+				"shape": "square",
 				"turn": 0
 			},
 			{
-				"color": "#f6c85f",
+				"color": "#f28b82",
+				"dots": 2,
+				"shape": "square",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
 				"dots": 1,
-				"shape": "heart",
+				"shape": "star",
 				"turn": 0
 			}
 		],
 		"terms": [
 			{
-				"color": "#7fd1ae",
+				"color": "#f28b82",
 				"dots": 1,
-				"shape": "heart",
+				"shape": "circle",
 				"turn": 0
 			},
 			{
 				"color": "#f28b82",
 				"dots": 1,
-				"shape": "heart",
-				"turn": 0
-			},
-			{
-				"color": "#f6c85f",
-				"dots": 1,
-				"shape": "heart",
-				"turn": 0
-			},
-			{
-				"color": "#7fd1ae",
-				"dots": 1,
-				"shape": "heart",
+				"shape": "triangle",
 				"turn": 0
 			},
 			{
 				"color": "#f28b82",
 				"dots": 1,
-				"shape": "heart",
+				"shape": "square",
 				"turn": 0
 			},
 			{
-				"color": "#f6c85f",
+				"color": "#f28b82",
 				"dots": 1,
-				"shape": "heart",
+				"shape": "circle",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 1,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 1,
+				"shape": "square",
 				"turn": 0
 			}
 		],
 		"tip": "Shapes follow patterns too. What fills the gap?"
 	},
 	{
-		"answer": 0,
+		"answer": 1,
 		"blank": 4,
-		"explain": "The jumps grow by one each time (+3, +4, +5...).",
-		"family": "grow",
+		"explain": "Each number is three times the one before.",
+		"family": "multiply",
 		"id": "b04",
 		"kind": "numbers",
 		"options": [
-			19,
-			21,
-			26,
-			16
+			216,
+			324,
+			116,
+			144
 		],
 		"terms": [
-			1,
 			4,
-			8,
+			12,
+			36,
+			108,
+			324
+		]
+	},
+	{
+		"a": "KEY",
+		"id": "b05",
+		"kind": "riddle",
+		"letters": [
+			"K",
+			"Y",
+			"H",
+			"L",
+			"E"
+		],
+		"nudge": "It hangs on a hook behind the front desk.",
+		"q": "Every guest gets one, and it only opens their door."
+	},
+	{
+		"answer": 3,
+		"blank": 5,
+		"explain": "The shapes repeat every 2.",
+		"family": "shapes1",
+		"id": "b06",
+		"kind": "shapes",
+		"options": [
+			{
+				"color": "#b58ad8",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 180
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			}
+		],
+		"terms": [
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "circle",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "circle",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "circle",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			}
+		]
+	},
+	{
+		"answer": 3,
+		"blank": 4,
+		"explain": "The jumps grow by one each time (+3, +4, +5...).",
+		"family": "grow",
+		"id": "b07",
+		"kind": "numbers",
+		"options": [
+			21,
+			31,
+			36,
+			24
+		],
+		"terms": [
+			6,
+			9,
 			13,
-			19
+			18,
+			24
 		]
 	},
 	{
 		"a": "GHOST",
-		"id": "b05",
+		"id": "b08",
 		"kind": "riddle",
 		"letters": [
-			"P",
+			"N",
 			"G",
-			"A",
 			"O",
 			"S",
-			"B",
+			"U",
 			"T",
-			"H"
+			"H",
+			"B"
 		],
 		"nudge": "Spooky and see-through.",
 		"q": "Boo is one. You can see right through me, and I say boo at night."
 	},
 	{
-		"answer": 3,
+		"answer": 0,
 		"blank": 5,
-		"explain": "The dots go 1, 3, 2, then start again. The colors repeat every 3.",
+		"explain": "Each one turns a quarter turn further. The shapes repeat every 3.",
 		"family": "shapes2",
-		"id": "b06",
+		"id": "b09",
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#f28b82",
-				"dots": 3,
-				"shape": "heart",
-				"turn": 0
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "star",
+				"turn": 90
 			},
 			{
-				"color": "#f28b82",
+				"color": "#7fd1ae",
 				"dots": 2,
-				"shape": "circle",
-				"turn": 0
+				"shape": "star",
+				"turn": 90
 			},
 			{
-				"color": "#f28b82",
-				"dots": 2,
-				"shape": "heart",
-				"turn": 180
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "diamond",
+				"turn": 90
 			},
 			{
-				"color": "#f28b82",
-				"dots": 2,
-				"shape": "heart",
-				"turn": 0
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "star",
+				"turn": 270
 			}
 		],
 		"terms": [
 			{
 				"color": "#7fd1ae",
 				"dots": 1,
-				"shape": "heart",
+				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
-				"dots": 3,
+				"color": "#7fd1ae",
+				"dots": 1,
 				"shape": "heart",
-				"turn": 0
+				"turn": 90
 			},
 			{
-				"color": "#f28b82",
-				"dots": 2,
-				"shape": "heart",
-				"turn": 0
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "star",
+				"turn": 180
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "triangle",
+				"turn": 270
 			},
 			{
 				"color": "#7fd1ae",
@@ -207,93 +320,193 @@
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
-				"dots": 3,
-				"shape": "heart",
-				"turn": 0
-			},
-			{
-				"color": "#f28b82",
-				"dots": 2,
-				"shape": "heart",
-				"turn": 0
+				"color": "#7fd1ae",
+				"dots": 1,
+				"shape": "star",
+				"turn": 90
 			}
 		]
 	},
 	{
 		"answer": 3,
-		"blank": 2,
-		"explain": "They are square numbers plus 1 (9, 16, 25...).",
-		"family": "squares",
-		"id": "b07",
+		"blank": 4,
+		"explain": "The jumps grow by one each time (+3, +4, +5...).",
+		"family": "grow",
+		"id": "b10",
 		"kind": "numbers",
 		"options": [
-			24,
-			34,
-			27,
+			40,
+			35,
+			23,
 			26
 		],
 		"terms": [
-			10,
-			17,
+			8,
+			11,
+			15,
+			20,
 			26,
-			37,
-			50,
-			65
+			33
 		],
 		"tip": "The gap can be in the middle now."
 	},
 	{
-		"a": "FOOTSTEPS",
-		"id": "b08",
+		"a": "SOUP",
+		"id": "b11",
 		"kind": "riddle",
 		"letters": [
-			"N",
-			"F",
 			"P",
-			"C",
-			"T",
-			"S",
-			"E",
-			"S",
 			"O",
-			"O",
+			"K",
+			"U",
+			"S",
 			"T",
-			"M"
+			"E"
 		],
-		"nudge": "Walk across the room and look back.",
-		"q": "The more you take, the more you leave behind, especially on a muddy lobby carpet."
+		"nudge": "Chilly's carrot nose landed in it once.",
+		"q": "Chef Gusto stirs me, tastes me, and calls me perfecto. You eat me with a spoon."
 	},
 	{
-		"answer": 0,
+		"answer": 1,
 		"blank": 5,
-		"explain": "The shapes repeat every 2. There is one more dot each time. Each one turns a quarter turn further.",
-		"family": "shapes3",
-		"id": "b09",
+		"explain": "The colors repeat every 3. There is one more dot each time.",
+		"family": "shapes2",
+		"id": "b12",
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#b58ad8",
+				"color": "#7fd1ae",
 				"dots": 6,
-				"shape": "heart",
-				"turn": 90
+				"shape": "square",
+				"turn": 0
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 6,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 5,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#8ec5f0",
+				"dots": 6,
+				"shape": "triangle",
+				"turn": 0
+			}
+		],
+		"terms": [
+			{
+				"color": "#f28b82",
+				"dots": 1,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 2,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 3,
+				"shape": "triangle",
+				"turn": 0
 			},
 			{
 				"color": "#f28b82",
-				"dots": 6,
-				"shape": "heart",
-				"turn": 90
+				"dots": 4,
+				"shape": "triangle",
+				"turn": 0
 			},
 			{
 				"color": "#b58ad8",
 				"dots": 5,
-				"shape": "heart",
-				"turn": 90
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 6,
+				"shape": "triangle",
+				"turn": 0
+			}
+		]
+	},
+	{
+		"answer": 0,
+		"blank": 4,
+		"explain": "Two patterns take turns: every other number goes up by 5, the others go down by 4.",
+		"family": "alternate",
+		"id": "b13",
+		"kind": "numbers",
+		"options": [
+			14,
+			36,
+			28,
+			27
+		],
+		"terms": [
+			4,
+			22,
+			9,
+			18,
+			14,
+			14
+		]
+	},
+	{
+		"a": "TABLE",
+		"id": "b14",
+		"kind": "riddle",
+		"letters": [
+			"P",
+			"E",
+			"A",
+			"K",
+			"N",
+			"B",
+			"L",
+			"T"
+		],
+		"nudge": "It's in the middle of the Dining Room.",
+		"q": "I have four legs but never walk. The guests eat their dinner on me."
+	},
+	{
+		"answer": 0,
+		"blank": 5,
+		"explain": "Each one turns a quarter turn further. The shapes repeat every 3.",
+		"family": "shapes2",
+		"id": "b15",
+		"kind": "shapes",
+		"options": [
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "star",
+				"turn": 270
 			},
 			{
 				"color": "#b58ad8",
-				"dots": 6,
-				"shape": "square",
+				"dots": 2,
+				"shape": "star",
+				"turn": 270
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 1,
+				"shape": "star",
+				"turn": 270
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "star",
 				"turn": 90
 			}
 		],
@@ -306,101 +519,331 @@
 			},
 			{
 				"color": "#b58ad8",
-				"dots": 2,
-				"shape": "heart",
-				"turn": 90
-			},
-			{
-				"color": "#b58ad8",
-				"dots": 3,
-				"shape": "triangle",
-				"turn": 180
-			},
-			{
-				"color": "#b58ad8",
-				"dots": 4,
+				"dots": 1,
 				"shape": "heart",
 				"turn": 270
 			},
 			{
 				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "star",
+				"turn": 180
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "triangle",
+				"turn": 90
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#b58ad8",
+				"dots": 1,
+				"shape": "star",
+				"turn": 270
+			}
+		]
+	},
+	{
+		"answer": 1,
+		"blank": 4,
+		"explain": "Two patterns take turns: every other number goes up by 2, the others go down by 3.",
+		"family": "alternate",
+		"id": "b16",
+		"kind": "numbers",
+		"options": [
+			74,
+			8,
+			73,
+			43
+		],
+		"terms": [
+			4,
+			40,
+			6,
+			37,
+			8,
+			34
+		]
+	},
+	{
+		"a": "CANDLE",
+		"id": "b17",
+		"kind": "riddle",
+		"letters": [
+			"L",
+			"I",
+			"N",
+			"A",
+			"G",
+			"C",
+			"M",
+			"K",
+			"D",
+			"E"
+		],
+		"nudge": "It has a wick and melts as it burns.",
+		"q": "I'm tall when I'm young and short when I'm old. I light Granny's room at night."
+	},
+	{
+		"answer": 1,
+		"blank": 2,
+		"explain": "The dots go 1, 3, 2, then start again. The colors repeat every 3. The shapes repeat every 2.",
+		"family": "shapes3",
+		"id": "b18",
+		"kind": "shapes",
+		"options": [
+			{
+				"color": "#7fd1ae",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 3,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 180
+			}
+		],
+		"terms": [
+			{
+				"color": "#f28b82",
+				"dots": 1,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#8ec5f0",
+				"dots": 3,
+				"shape": "star",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 2,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f28b82",
+				"dots": 1,
+				"shape": "star",
+				"turn": 0
+			},
+			{
+				"color": "#8ec5f0",
+				"dots": 3,
+				"shape": "heart",
+				"turn": 0
+			},
+			{
+				"color": "#f6c85f",
+				"dots": 2,
+				"shape": "star",
+				"turn": 0
+			}
+		]
+	},
+	{
+		"answer": 1,
+		"blank": 4,
+		"explain": "It takes turns: add 1, then double, add 1, then double...",
+		"family": "add_mul",
+		"id": "b19",
+		"kind": "numbers",
+		"options": [
+			11,
+			18,
+			17,
+			10
+		],
+		"terms": [
+			3,
+			4,
+			8,
+			9,
+			18,
+			19
+		]
+	},
+	{
+		"a": "FOOTSTEPS",
+		"id": "b20",
+		"kind": "riddle",
+		"letters": [
+			"O",
+			"N",
+			"E",
+			"O",
+			"T",
+			"A",
+			"K",
+			"S",
+			"P",
+			"T",
+			"F",
+			"S",
+			"H"
+		],
+		"nudge": "Walk across the room and look back.",
+		"q": "The more you take, the more you leave behind, especially on a muddy lobby carpet."
+	},
+	{
+		"answer": 1,
+		"blank": 4,
+		"explain": "There is one more dot each time. The colors repeat every 3. Each one turns a quarter turn further.",
+		"family": "shapes3",
+		"id": "b21",
+		"kind": "shapes",
+		"options": [
+			{
+				"color": "#8ec5f0",
+				"dots": 5,
+				"shape": "triangle",
+				"turn": 180
+			},
+			{
+				"color": "#8ec5f0",
 				"dots": 5,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
-				"dots": 6,
-				"shape": "heart",
+				"color": "#7fd1ae",
+				"dots": 5,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#8ec5f0",
+				"dots": 4,
+				"shape": "triangle",
+				"turn": 0
+			}
+		],
+		"terms": [
+			{
+				"color": "#f28b82",
+				"dots": 1,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#8ec5f0",
+				"dots": 2,
+				"shape": "triangle",
+				"turn": 270
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 3,
+				"shape": "triangle",
+				"turn": 180
+			},
+			{
+				"color": "#f28b82",
+				"dots": 4,
+				"shape": "triangle",
 				"turn": 90
+			},
+			{
+				"color": "#8ec5f0",
+				"dots": 5,
+				"shape": "triangle",
+				"turn": 0
+			},
+			{
+				"color": "#7fd1ae",
+				"dots": 6,
+				"shape": "triangle",
+				"turn": 270
 			}
 		]
 	},
 	{
 		"answer": 3,
-		"blank": 2,
-		"explain": "It takes turns: add 4, then double, add 4, then double...",
+		"blank": 3,
+		"explain": "It takes turns: add 3, then double, add 3, then double...",
 		"family": "add_mul",
-		"id": "b10",
+		"id": "b22",
 		"kind": "numbers",
 		"options": [
-			11,
-			8,
-			10,
-			12
+			16,
+			15,
+			20,
+			13
 		],
 		"terms": [
 			2,
-			6,
-			12,
-			16,
-			32,
-			36
+			5,
+			10,
+			13,
+			26,
+			29,
+			58
 		]
 	},
 	{
 		"a": "MAGNIFIER",
-		"id": "b11",
+		"id": "b23",
 		"kind": "riddle",
 		"letters": [
-			"U",
-			"M",
-			"A",
-			"N",
-			"E",
-			"I",
-			"I",
+			"S",
 			"F",
-			"H",
+			"G",
+			"L",
+			"A",
+			"I",
+			"M",
 			"R",
-			"B",
-			"C",
-			"G"
+			"I",
+			"N",
+			"K",
+			"E",
+			"U"
 		],
 		"nudge": "It's what you drag to accuse someone!",
 		"q": "Inspector Hunch looks through me to make small things big."
 	},
 	{
 		"answer": 3,
-		"blank": 3,
-		"explain": "Each number is the two before it added together.",
-		"family": "fib",
-		"id": "b12",
+		"blank": 2,
+		"explain": "The jumps double each time.",
+		"family": "double_gap",
+		"id": "b24",
 		"kind": "numbers",
 		"options": [
-			17,
-			24,
-			16,
-			20
+			5,
+			8,
+			7,
+			10
 		],
 		"terms": [
+			1,
 			4,
-			8,
-			12,
-			20,
-			32,
-			52,
-			84
+			10,
+			22,
+			46,
+			94,
+			190
 		]
 	}
 ]

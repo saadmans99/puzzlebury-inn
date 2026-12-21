@@ -26,3 +26,15 @@ Recorded: 2026-12-20
 - Deploy: double-click `F:\PuzzleProto\deploy.cmd` (or run toolchain\scripts\deploy.ps1). ~25 s build+install+launch.
 - deploy.ps1 gotchas fixed: adb server must be started detached (else callers hang on inherited handles);
   install uses --no-incremental (incremental leaves a streaming adb helper running).
+
+## Android emulator (checked 2026-12-21)
+- Not usable yet: the emulator needs the Windows feature "Windows Hypervisor Platform"
+  (HypervisorPlatform), which is Disabled here (Hyper-V and VirtualMachinePlatform also Disabled;
+  VBS is running, so AEHD can't be used either). Enabling it needs admin + a reboot, so it was not
+  done during the unattended run.
+- To enable later (admin PowerShell, then reboot):
+  `Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All`
+  then `android sdk install emulator "system-images;android-24;default;x86_64"` (and a recent
+  image), and export an extra x86_64 build for it (the shipped APK is arm64 + armv7 only).
+- Meanwhile compatibility is checked on desktop at several phone/tablet/foldable shapes
+  (docs/QA.md) plus the S22 Ultra.

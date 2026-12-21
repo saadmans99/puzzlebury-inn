@@ -167,6 +167,54 @@ func _draw_incident(r: Rect2, u: float) -> void:
 			DrawUtil.shape(self, DrawUtil.rounded_rect(Rect2(top + Vector2(-30, -16) * u, Vector2(60, 16) * u), 8 * u), Color("#b58ad8"), Color("#8a5fb0"), 2.0)
 			for k in 5:   # dotted outline where the tiara was
 				draw_circle(top + Vector2((k - 2) * 10 * u, -26 * u - absf(k - 2) * -3 * u), 2 * u, Color(Palette.INK_SOFT, 0.7))
+		"feathers":
+			var y0 := home_rect.get_center().y if home_rect.size.y > 0 else size.y - 120 * u
+			for k in 7:
+				var side := 0.07 + k * 0.045 if k < 4 else 0.76 + (k - 4) * 0.06
+				var p := Vector2(size.x * side, y0 - 40 * u + (k * 37 % 60) * u)
+				var a := -0.8 + (k * 0.53)
+				DrawUtil.shape(self, DrawUtil.ellipse(p, 6 * u, 15 * u, a), Color.WHITE, Palette.CARD_EDGE, 2.0)
+				draw_line(p - Vector2(sin(a), -cos(a)) * 13 * u, p + Vector2(sin(a), -cos(a)) * 13 * u, Palette.CARD_EDGE, 1.5 * u)
+		"cookies":
+			var jar := Rect2(top + Vector2(-22, -44) * u, Vector2(44, 44) * u)
+			DrawUtil.shape(self, DrawUtil.rounded_rect(jar, 10 * u), Color(0.85, 0.93, 1.0, 0.7), Color("#8fb3c9"), 2.0)
+			draw_rect(Rect2(jar.position + Vector2(4, -8) * u, Vector2(36, 9) * u), Color("#c98a5a"))
+			for k in 4:
+				draw_circle(top + Vector2((k - 1.5) * 9 * u, -6 * u + (k % 2) * 3 * u), 2.5 * u, Color("#c98a5a"))
+		"clock":
+			var c := Vector2(size.x * 0.8, wall_bottom - 190 * u)
+			DrawUtil.shape(self, DrawUtil.ellipse(c, 34 * u, 34 * u), Palette.CARD, Palette.WOOD_DARK, 4.0)
+			for k in 12:
+				var d := Vector2(sin(TAU * k / 12.0), -cos(TAU * k / 12.0))
+				draw_circle(c + d * 27 * u, 2 * u, Palette.INK_SOFT)
+			draw_line(c, c + Vector2(0, -20) * u, Palette.INK, 3.5 * u, true)
+			draw_line(c, c + Vector2(-13, 6) * u, Palette.INK, 4.5 * u, true)
+			draw_arc(c, 42 * u, -PI * 0.9, -PI * 0.35, 12, Palette.ACCENT, 3 * u, true)   # "turned back"
+		"socks":
+			var s := PackedVector2Array([top + Vector2(-20, -40) * u, top + Vector2(-4, -40) * u, top + Vector2(-4, -14) * u,
+				top + Vector2(20, -14) * u, top + Vector2(20, 0) * u, top + Vector2(-20, 0) * u])
+			DrawUtil.shape(self, s, Color("#f6f0e2"), Palette.INK_SOFT, 2.0)
+			for k in 3:
+				draw_line(top + Vector2(-20, -34 + k * 8) * u, top + Vector2(-4, -34 + k * 8) * u, Palette.BAD, 2.5 * u)
+			for k in 3:   # whiff lines
+				var p := top + Vector2(26 + k * 8, -30 - k * 6) * u
+				draw_arc(p, 6 * u, PI * 0.2, PI * 1.2, 8, Color("#8fae6a"), 2.5 * u, true)
+		"map":
+			var m := Rect2(top + Vector2(-34, -22) * u, Vector2(68, 22) * u)
+			DrawUtil.shape(self, DrawUtil.rounded_rect(m, 3 * u), Color("#efd9a6"), Color("#b8924a"), 2.0)
+			draw_line(m.position + Vector2(16, 6) * u, m.position + Vector2(24, 14) * u, Palette.BAD, 3 * u)
+			draw_line(m.position + Vector2(24, 6) * u, m.position + Vector2(16, 14) * u, Palette.BAD, 3 * u)
+			draw_circle(m.end - Vector2(6, 16) * u, 10 * u, Color("#c9a6c9"))   # the bite, in wall color
+		"yarn":
+			var y0 := home_rect.get_center().y if home_rect.size.y > 0 else size.y - 120 * u
+			var ball := Vector2(size.x * 0.16, y0)
+			var pts := PackedVector2Array()
+			for k in 40:
+				var t := k / 39.0
+				pts.append(ball.lerp(Vector2(size.x * 0.88, y0 - 20 * u), t) + Vector2(0, sin(t * 14.0) * 18 * u))
+			draw_polyline(pts, Color("#e0605f"), 3 * u, true)
+			DrawUtil.shape(self, DrawUtil.ellipse(ball, 18 * u, 18 * u), Color("#e0605f"), Color("#b4403f"), 2.5)
+			draw_arc(ball, 11 * u, 0.3, 2.6, 8, Color("#b4403f"), 2 * u, true)
 		"bell":
 			var b := Vector2(r.end.x - r.size.x * 0.18, r.position.y - 30 * u)
 			for a in [-0.9, -0.5, 0.5, 0.9]:

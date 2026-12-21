@@ -24,6 +24,16 @@ const RIDDLES := [
 	{"q": "I have a spine but no bones, and a hundred pages of stories.", "a": "BOOK", "nudge": "The Library is full of me."},
 	{"q": "Inspector Hunch looks through me to make small things big.", "a": "MAGNIFIER", "nudge": "It's what you drag to accuse someone!"},
 	{"q": "I'm a slice everyone wanted, but only one guest ate me.", "a": "CAKE", "nudge": "Chef Gusto baked it."},
+	{"q": "The more of me there is, the less you can see. Count Fangsworth loves me.", "a": "DARK", "nudge": "It's what you get when the lamps go out."},
+	{"q": "I have a neck but no head, and I wear a cork for a hat.", "a": "BOTTLE", "nudge": "Cap'n Barnacle puts ships inside me."},
+	{"q": "Chef Gusto stirs me, tastes me, and calls me perfecto. You eat me with a spoon.", "a": "SOUP", "nudge": "Chilly's carrot nose landed in it once."},
+	{"q": "I have one eye but I can't see. Granny Purl pulls thread through me.", "a": "NEEDLE", "nudge": "It's tiny, sharp and shiny."},
+	{"q": "I float over the inn with no wings, and I cry without eyes.", "a": "CLOUD", "nudge": "Look up at the sky on a rainy day."},
+	{"q": "Whiskers naps on me by the fire. I lie on the floor all day and never get tired.", "a": "RUG", "nudge": "The guests wait on one before they're seated."},
+	{"q": "Switch me on and the rooms glow. Switch me off and Boo comes out to play.", "a": "LIGHT", "nudge": "Lamps and the sun both give it."},
+	{"q": "I have four legs but never walk. The guests eat their dinner on me.", "a": "TABLE", "nudge": "It's in the middle of the Dining Room."},
+	{"q": "Every guest gets one, and it only opens their door.", "a": "KEY", "nudge": "It hangs on a hook behind the front desk."},
+	{"q": "I'm tall when I'm young and short when I'm old. I light Granny's room at night.", "a": "CANDLE", "nudge": "It has a wick and melts as it burns."},
 ]
 
 const DECOY_LETTERS := "AEIOURSTLNMDCBHGPK"

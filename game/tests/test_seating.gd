@@ -203,7 +203,9 @@ func test_hint_key_wish_fits_the_step(t) -> void:
 				t.check(key >= 0, "level %s: %s step has a key wish" % [p.id, e["tech"]])
 			if key >= 0:
 				var r: Dictionary = p.rules[key]
-				var involved: bool = r["a"] == g or r["b"] == g or r["c"] == g or (r["trait"] != "" and p.guest_has_trait(g, r["trait"]))
+				# "No neighbors" / "neighbors on both sides" push everyone around: they involve anyone.
+				var involved: bool = r["a"] == g or r["b"] == g or r["c"] == g or r["type"] in ["alone", "crowd"] \
+					or (r["trait"] != "" and p.guest_has_trait(g, r["trait"]))
 				t.check(involved, "level %s: key wish '%s' involves %s" % [p.id, p.rule_text(r), p.guests[g]["name"]])
 				if e["tech"] == "pair":
 					var other: int = r["b"] if r["a"] == g else r["a"]

@@ -5,7 +5,8 @@ $root  = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $godot = Join-Path $root 'toolchain\godot\Godot_v4.8-stable_win64_console.exe'
 $game  = Join-Path $root 'game'
 New-Item -ItemType Directory -Force $Out | Out-Null
-$counts = @{ seating = 12; fibbing = 8; lock = 8; library = 12 }
+$counts = @{}
+foreach ($t in "seating", "fibbing", "lock", "library") { $counts[$t] = (Get-Content (Join-Path $game "levels\$t.json") -Raw | ConvertFrom-Json).Count }
 $prefix = @{ seating = 's'; fibbing = 'f'; lock = 'k'; library = 'b' }   # same letters as the level ids
 foreach ($type in 'seating', 'fibbing', 'lock', 'library') {
     if ($Only -and $Only -ne $type) { continue }

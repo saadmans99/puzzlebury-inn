@@ -54,3 +54,17 @@ Noted, not changed (for content/polish phases):
   one by one (vase shards and mud prints were first hidden behind the suspects; moved).
 - APK 54.1 MB with launcher icon, adaptive icon (foreground/background/monochrome) and splash
   (aapt2 badging + zip listing). Phone not connected: not installed.
+
+## Pass 3 (2026-12-21, after Phase 5: 80 levels)
+
+- Packs: Dining Room 24 (score 6->96, what-ifs from 14), Lobby 16 (17->102), Safe 16 (24->87),
+  Library 24. Every level checked by tests (unique/1-2 answers, logic-solvable, ramp, hints).
+- Hand-played: Dining Room 9 (plant intro) and 24 (finale), Lobby 13-16, Safe 16, every new
+  Library sequence and riddle. All matched the engine; none needs guessing.
+  Library 24 changed from plain Fibonacci (too famous for a finale) to doubling gaps.
+- Unit tests 29/29 (key-wish test relaxed: "no neighbors"/"neighbors on both sides" involve
+  anyone). Bot 513/514; the miss was the bot's own hard-coded "12 levels" (fixed).
+- Screenshots: 80 levels x 2 phone shapes + level sheets (24 tiles in 5 columns fit 16:9).
+  Fixed: Safe hint 2 named a crossed-out digit as "shared"; turned triangles touched their dots.
+- Known/accepted: first-level tips can overlap windows or the last wish chip on 16:9 phones
+  until the first move; 4 of 6 plant wishes are Smokey's.

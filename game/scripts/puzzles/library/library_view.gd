@@ -45,8 +45,9 @@ func _draw() -> void:
 
 ## A pattern symbol inside rect r: shape + color + turn + dots.
 static func draw_symbol(ci: CanvasItem, r: Rect2, s: Dictionary) -> void:
-	var c := r.get_center()
-	var rad := minf(r.size.x, r.size.y) * 0.36
+	# A little above center and a touch smaller, so a turned shape's tip clears the dots.
+	var c := r.get_center() - Vector2(0, r.size.y * 0.05)
+	var rad := minf(r.size.x, r.size.y) * 0.33
 	var col := Color(s["color"])
 	var edge := col.darkened(0.4)
 	var pts := PackedVector2Array()

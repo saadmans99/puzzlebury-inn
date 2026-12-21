@@ -11,7 +11,7 @@ extends Node
 ##   --bot           play the whole game with the QA bot (tests/qa_bot.gd; wipes the desktop save)
 
 const SAVE_PATH := "user://save.json"
-const SAVE_VERSION := 2   # bump when level ids change meaning (old stars are dropped)
+const SAVE_VERSION := 3   # bump when level ids change meaning (old stars are dropped). 3: Phase 5 level packs
 const MENU_SCENE := "res://scenes/shell/menu.tscn"
 
 ## One entry per puzzle type ("room" of the inn).
@@ -248,8 +248,16 @@ func _load() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
 		return
 	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
-	if data is Dictionary and data.has("stars") and int(data.get("version", 0)) == SAVE_VERSION:
+	if not (data is Dictionary and data.has("stars")):
+		return
+	if int(data.get("version", 0)) == SAVE_VERSION:
 		_save = data
+	else:
+		# The level packs changed: old stars belong to other puzzles now. Settings and the
+		# daily streak still mean the same, so they carry over.
+		_save["settings"] = data.get("settings", {})
+		_save["daily"] = data.get("daily", {})
+		_write_save()
 
 
 ## Write to a temp file, then rename over the old save, so a power cut never leaves half a file.

@@ -15,18 +15,26 @@ const ALL := ["did", "not", "either", "trait", "not_trait", "honest", "fibbing",
 const TARGETS := [
 	{"n": 3, "liars": 1, "culprit_lies": true, "types": T1, "target": 17,
 		"tip": "Tap a suspect to mark them truthful or fibbing. Drag the magnifier onto whoever did it!"},
-	{"n": 4, "liars": 1, "culprit_lies": true, "types": T2, "target": 27},
+	{"n": 4, "liars": 1, "culprit_lies": true, "types": T1, "target": 22},
+	{"n": 4, "liars": 1, "culprit_lies": true, "types": T2, "target": 26},
 	{"n": 4, "liars": 1, "culprit_lies": false, "types": T2, "target": 28,
 		"tip": "One guest is fibbing, but it might not be the culprit!"},
-	{"n": 4, "liars": 1, "culprit_lies": false, "types": T3, "target": 30, "require": ["trait", "not_trait"],
+	{"n": 4, "liars": 1, "culprit_lies": false, "types": T3, "target": 31, "require": ["trait", "not_trait"],
 		"tip": "Some statements are about traits. Check who's loud, smelly, spooky..."},
-	{"n": 5, "liars": 1, "culprit_lies": false, "types": T4, "target": 40, "require": ["honest", "fibbing"],
+	{"n": 5, "liars": 1, "culprit_lies": false, "types": T3, "target": 35},
+	{"n": 5, "liars": 1, "culprit_lies": false, "types": T4, "target": 39, "require": ["honest", "fibbing"],
 		"tip": "\"X is telling the truth\" or \"X is fibbing\": if the speaker is honest, believe them about X. If the speaker fibs, the opposite is true."},
-	{"n": 5, "liars": 2, "culprit_lies": false, "types": T5, "target": 43, "require": ["near", "far"],
+	{"n": 5, "liars": 1, "culprit_lies": false, "types": T4, "target": 43},
+	{"n": 5, "liars": 2, "culprit_lies": false, "types": T5, "target": 46, "require": ["near", "far"],
 		"tip": "Where they stand matters now: \"next to me\" means right beside them in the line."},
-	{"n": 6, "liars": 2, "culprit_lies": false, "types": T5, "target": 55},
-	{"n": 6, "liars": -1, "culprit_lies": false, "types": ALL, "target": 98, "require": ["count"],
+	{"n": 5, "liars": 2, "culprit_lies": false, "types": T5, "target": 51},
+	{"n": 6, "liars": 2, "culprit_lies": false, "types": T5, "target": 56},
+	{"n": 6, "liars": 2, "culprit_lies": true, "types": T5, "target": 62},
+	{"n": 6, "liars": 3, "culprit_lies": false, "types": T5, "target": 70},
+	{"n": 6, "liars": 3, "culprit_lies": false, "types": T5, "target": 82},
+	{"n": 6, "liars": -1, "culprit_lies": false, "types": ALL, "target": 95, "require": ["count"],
 		"tip": "Nobody knows how many are fibbing this time. Listen carefully!"},
+	{"n": 6, "liars": -1, "culprit_lies": false, "types": ALL, "target": 110},
 ]
 
 
@@ -39,8 +47,8 @@ func _initialize() -> void:
 	for i in TARGETS.size():
 		var tg: Dictionary = TARGETS[i]
 		var found := []
-		for seed in 160:
-			rng.seed = hash([i, seed, "fib1"])
+		for seed in 240:
+			rng.seed = hash([i, seed, "fib2"])
 			var d := FibGenerator.generate(tg["n"], rng, {"types": tg["types"], "liars": tg["liars"], "culprit_lies": tg["culprit_lies"]})
 			if d.is_empty():
 				continue

@@ -9,17 +9,25 @@ const NUM1 := ["guess", "sum", "even", "has", "lacks"]
 const NUM2 := ["guess", "sum", "even", "has", "lacks", "bigger", "odd", "even_at", "rising", "falling", "double"]
 
 const TARGETS := [
-	{"digits": 3, "types": ["guess"], "need_nothing": true, "min": 4, "max": 6, "target": 26,
+	{"digits": 3, "types": ["guess"], "need_nothing": true, "min": 4, "max": 6, "target": 24,
 		"tip": "Find the 3-digit code: roll the dials, then press Try. Tap digits on the notepad to cross them out."},
+	{"digits": 3, "types": ["guess"], "need_nothing": true, "min": 3, "max": 5, "target": 28},
 	{"digits": 3, "types": ["guess"], "need_nothing": true, "min": 3, "max": 5, "target": 32},
-	{"digits": 3, "types": ["guess"], "need_nothing": false, "min": 3, "max": 5, "target": 38},
-	{"digits": 3, "types": NUM1, "need_nothing": false, "min": 3, "max": 6, "facts": 1, "target": 42,
+	{"digits": 3, "types": ["guess"], "need_nothing": false, "min": 3, "max": 5, "target": 36},
+	{"digits": 3, "types": NUM1, "need_nothing": false, "min": 3, "max": 6, "facts": 1, "target": 40,
 		"tip": "Some clues are about the numbers themselves, like what they add up to."},
-	{"digits": 3, "types": NUM2, "need_nothing": false, "min": 3, "max": 6, "facts": 2, "target": 48},
-	{"digits": 4, "types": ["guess"], "need_nothing": true, "min": 4, "max": 7, "target": 56,
+	{"digits": 3, "types": NUM1, "need_nothing": false, "min": 3, "max": 6, "facts": 1, "target": 43},
+	{"digits": 3, "types": NUM2, "need_nothing": false, "min": 3, "max": 6, "facts": 2, "target": 46},
+	{"digits": 3, "types": NUM2, "need_nothing": false, "min": 3, "max": 6, "facts": 2, "target": 50},
+	{"digits": 4, "types": ["guess"], "need_nothing": true, "min": 4, "max": 7, "target": 54,
 		"tip": "Four digits now! Every digit is still different."},
+	{"digits": 4, "types": ["guess"], "need_nothing": true, "min": 4, "max": 7, "target": 58},
+	{"digits": 4, "types": ["guess"], "need_nothing": false, "min": 4, "max": 7, "target": 62},
 	{"digits": 4, "types": NUM1, "need_nothing": false, "min": 4, "max": 7, "facts": 1, "target": 66},
+	{"digits": 4, "types": NUM1, "need_nothing": false, "min": 4, "max": 7, "facts": 1, "target": 70},
+	{"digits": 4, "types": NUM2, "need_nothing": false, "min": 4, "max": 8, "facts": 2, "target": 75},
 	{"digits": 4, "types": NUM2, "need_nothing": false, "min": 4, "max": 8, "facts": 2, "target": 80},
+	{"digits": 4, "types": NUM2, "need_nothing": false, "min": 4, "max": 8, "facts": 2, "target": 86},
 ]
 
 
@@ -33,7 +41,7 @@ func _initialize() -> void:
 		var tg: Dictionary = TARGETS[i]
 		var found := []
 		for seed in 120:
-			rng.seed = hash([i, seed, "lock1"])
+			rng.seed = hash([i, seed, "lock2"])
 			var d := LockGenerator.generate(tg["digits"], rng, {"types": tg["types"], "need_nothing": tg["need_nothing"],
 				"min_clues": tg["min"], "max_clues": tg["max"], "min_facts": tg.get("facts", 0)})
 			if not d.is_empty():

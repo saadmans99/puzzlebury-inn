@@ -174,7 +174,7 @@ func test_menu() -> void:
 	await tap_room("seating")
 	check(scene()._sheet != null, "tapping the Dining Room opens its level sheet")
 	var tiles := level_tiles()
-	check(tiles.size() == 12, "Dining Room sheet shows 12 levels")
+	check(tiles.size() == Game.pack("seating").size(), "Dining Room sheet shows all %d levels" % Game.pack("seating").size())
 	check(tiles.size() > 1 and tiles[1].disabled, "level 2 is locked at first")
 	await shot("menu_sheet")
 	Game._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
