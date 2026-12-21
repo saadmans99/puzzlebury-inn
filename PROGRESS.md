@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 7 done (local prep only). Phase 8 (web build, local only) next.
-**Next action:** 8.1 add a Web export preset (single-threaded), export to builds/web, serve on localhost, check in a browser
+**Current step:** Phases 8/9 done. FINAL pass next.
+**Next action:** FINAL: tests, bot, 80-level screenshots x2, perf probe, web check, APK; report; disarm watchdog (builds/watchdog.disarm); delete cron eacc2317
 **In-flight (STARTED, not finished):** none
 
 **UNATTENDED RUN (user, 2026-12-21 ~16:15, user AFK for hours):**
@@ -81,6 +81,6 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 7.1 docs/STORE.md: decisions for the user (name, package id, Smokey's cigar, age group, upload key), listing text, rating + data-safety answers, privacy policy draft
 - [x] 7.2 builds/store: 6 phone screenshots (store-shots.ps1, debug --partial/--demo_stars), feature graphic + icon (render_art.gd). Nothing uploaded.
 ## Phase 8/9: Web build (local only, not hosted); post-launch plan
-- [ ] 8.1 Web export, tested locally in Chrome (no hosting)
-- [ ] 9.1 docs/POSTLAUNCH.md
+- [x] 8.1 Web export (preset "Web", single-threaded, installable), tested locally in headless Edge via DevTools (web-check.js): runs, daily works, no console errors. Not hosted. docs/WEB.md
+- [x] 9.1 docs/POSTLAUNCH.md (vitals, content updates, releases)
 - [ ] FINAL: full QA pass, APK, report; disarm watchdog; delete cron eacc2317

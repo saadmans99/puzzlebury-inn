@@ -22,6 +22,11 @@ func _run() -> void:
 	await _render("adaptive_mono_432", Vector2i(432, 432), true, func(cv: Control): _mono(cv, 432.0))
 	await _render("splash", Vector2i(900, 900), true, func(cv: Control): _splash(cv, 900.0))
 	await _render("feature_1024x500", Vector2i(1024, 500), false, func(cv: Control): _feature(cv))
+	# Web app (home-screen) icons: full squares, the phone rounds the corners itself.
+	for px in [144, 180, 512]:
+		await _render("pwa_%d" % px, Vector2i(px, px), false, func(cv: Control):
+			_background(cv, float(px), false)
+			_icon(cv, float(px), false, true, 0.9))
 	print("art written to ", ProjectSettings.globalize_path(OUT))
 	get_tree().quit(0)
 

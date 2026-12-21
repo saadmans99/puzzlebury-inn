@@ -84,7 +84,7 @@ Store and any publishing until they are back. Everything below waits for their d
   phone screenshots `store_1_dining` ... `store_6_win` taken from the real game mid-play.
 - They show the placeholder name. After choosing the name (branding.gd GAME_TITLE), re-render:
   `godot --path game -- --tool=res://tools/render_art.gd` (icons, splash, feature graphic) and
-  `powershell -File toolchainscriptsstore-shots.ps1` (screenshots).
+  `powershell -File toolchain\scripts\store-shots.ps1` (screenshots).
 
 ## Release build (when the user is back)
 
