@@ -140,6 +140,7 @@ func _on_card_tapped(key) -> void:
 
 
 func _celebrate() -> void:
+	Sfx.play("unlock")
 	var tw := view.create_tween()
 	tw.tween_property(view, "shackle_lift", 1.0, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
@@ -198,6 +199,7 @@ func _on_try() -> void:
 
 func _shake_lock() -> void:
 	Game.buzz(30)
+	Sfx.play("wrong")
 	if _shake_tween:
 		_shake_tween.kill()
 	view.shake = 1.0

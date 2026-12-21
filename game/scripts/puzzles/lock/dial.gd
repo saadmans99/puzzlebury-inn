@@ -44,6 +44,7 @@ func _gui_input(event: InputEvent) -> void:
 func _step(d: int) -> void:
 	value += d
 	Game.buzz(6)
+	Sfx.play("dial", 1.0 + 0.03 * value)
 	changed.emit()
 
 

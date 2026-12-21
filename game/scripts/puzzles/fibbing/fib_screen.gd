@@ -245,6 +245,7 @@ func _gui_input(event: InputEvent) -> void:
 				_drag_offset = magnifier.position - event.position
 				magnifier.create_tween().tween_property(magnifier, "scale", Vector2(1.12, 1.12), 0.1)
 				Game.buzz(8)
+				Sfx.play("pick")
 			else:
 				_press_suspect = _suspect_at(event.position)
 		else:
@@ -268,6 +269,7 @@ func _drop_magnifier(p: Vector2) -> void:
 	if target < 0:
 		target = _suspect_at(p)
 	accused = target
+	Sfx.play("drop", 1.0 if target >= 0 else 0.8)
 	_place_magnifier(true)
 	after_change()
 	if not solved and accused >= 0 and marks.has(NONE):
@@ -278,6 +280,7 @@ func _drop_magnifier(p: Vector2) -> void:
 
 func _cycle_mark(i: int) -> void:
 	marks[i] = {NONE: TRUTH, TRUTH: FIB, FIB: NONE}[marks[i]]
+	Sfx.play("tap", {NONE: 1.0, TRUTH: 1.25, FIB: 0.8}[marks[i]])
 	after_change()
 	_explain_unfinished()
 

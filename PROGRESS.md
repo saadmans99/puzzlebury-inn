@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
 **Current step:** Phase 4 started (QA pass 1 done, commit 2f1d2ff).
-**Next action:** 4.1 sound effects
+**Next action:** 4.3 app icon + boot splash
 **In-flight (STARTED, not finished):** none
 
 **UNATTENDED RUN (user, 2026-12-21 ~16:15, user AFK for hours):**
@@ -61,8 +61,8 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [~] 3.7 Shots, tests, APK; GATE: user plays an early-game run  (tests 23/23, desktop shots of every screen; APK built 2026-12-21; GATE pending user play)
 - [x] QA pass 1 (docs/QA.md): bot 269 checks, hand-played all 40 levels, 9 fixes  (commit 2f1d2ff)
 ## Phase 4: Art, animation, sound polish  (started 2026-12-21, unattended run)
-- [ ] 4.1 Sound effects: synthesized offline (tools/gen_sfx.gd -> game/audio/*.wav, no licensing), Sfx autoload, hooked into every screen
-- [ ] 4.2 Music: short gentle loop synthesized offline; settings Sound/Music on/off (saved)
+- [x] 4.1 Sound effects: synthesized offline (tools/gen_audio.gd -> game/audio/*.wav, no licensing), Sfx autoload, hooked into every screen
+- [x] 4.2 Music: 46 s music-box loop synthesized offline (QOA in the APK); settings Sound/Music/Vibration (saved)  (test_audio: levels, no clicks, seamless loop; bot 274)
 - [ ] 4.3 App icon (launcher + adaptive) and boot splash in the game's style (no Godot logo)
 - [ ] 4.4 Animation polish: button press feedback, guest idle fidgets (cheap: low_processor_mode), win sparkle, Lobby props per incident (mustache portrait...), Safe notepad label
 - [ ] 4.5 QA pass 2 + APK

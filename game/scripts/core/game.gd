@@ -199,12 +199,38 @@ func start_daily() -> void:
 # --- Settings ------------------------------------------------------------------------
 
 func haptics_on() -> bool:
-	return bool(_save.get("settings", {}).get("haptics", true))
+	return _setting("haptics")
 
 
 func set_haptics(on: bool) -> void:
+	_set_setting("haptics", on)
+
+
+func sound_on() -> bool:
+	return _setting("sound")
+
+
+func set_sound(on: bool) -> void:
+	_set_setting("sound", on)
+
+
+func music_on() -> bool:
+	return _setting("music")
+
+
+func set_music(on: bool) -> void:
+	_set_setting("music", on)
+	Sfx.update_music()
+
+
+## On/off settings; everything is on until switched off.
+func _setting(key: String) -> bool:
+	return bool(_save.get("settings", {}).get(key, true))
+
+
+func _set_setting(key: String, on: bool) -> void:
 	var st: Dictionary = _save.get("settings", {})
-	st["haptics"] = on
+	st[key] = on
 	_save["settings"] = st
 	_write_save()
 
@@ -258,6 +284,7 @@ func _change(path: String) -> void:
 	if _busy:
 		return
 	_busy = true
+	Sfx.play("whoosh")
 	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tw := create_tween()
 	tw.tween_property(_fade, "color:a", 1.0, 0.18)

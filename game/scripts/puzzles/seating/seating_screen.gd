@@ -174,8 +174,10 @@ func _refresh(animate: bool) -> void:
 		if animate and m != _moods[g]:
 			if m == GuestAvatar.Mood.SAD:
 				_shake(g)
+				Sfx.play("sad")
 			elif m == GuestAvatar.Mood.HAPPY:
 				_hop(g)
+				Sfx.play("happy", 0.95 + 0.04 * (g % 4))
 		_moods[g] = m
 		tokens[g].mood = m
 	if animate:
@@ -290,6 +292,7 @@ func _on_press(p: Vector2) -> void:
 	t.z_index = 3500
 	t.create_tween().tween_property(t, "scale", Vector2(1.12, 1.12), 0.1)
 	Game.buzz(8)
+	Sfx.play("pick")
 
 
 func _on_drag(p: Vector2) -> void:
@@ -320,8 +323,10 @@ func _on_release(p: Vector2) -> void:
 		if other >= 0 and other != g:
 			pos[other] = pos[g]     # swap (goes to the rug if g came from it)
 		pos[g] = s
+		Sfx.play("drop")
 	else:
 		pos[g] = -1
+		Sfx.play("drop", 0.8)
 	after_change()
 
 

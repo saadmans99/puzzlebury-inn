@@ -15,6 +15,7 @@ func _gui_input(event: InputEvent) -> void:
 		var d := clampi(int(event.position.x / (size.x / 10.0)), 0, 9)
 		notes[d] = (notes[d] + 1) % 3
 		Game.buzz(6)
+		Sfx.play("letter", 0.9)
 		queue_redraw()
 		changed.emit()
 		accept_event()

@@ -67,6 +67,7 @@ class InnView:
 		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			for type in _rooms:
 				if (_rooms[type] as Rect2).has_point(e.position):
+					Sfx.play("tap")
 					room_tapped.emit(type)
 					accept_event()
 					return
@@ -349,21 +350,11 @@ func _open_settings() -> void:
 	t.add_theme_font_size_override("font_size", 64)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(t)
-	var haptic := Button.new()
-	haptic.focus_mode = Control.FOCUS_NONE
-	haptic.custom_minimum_size = Vector2(560, 120)
-	var card := UiTheme.rounded_box(Palette.CARD, 34, 4, Palette.ACCENT)
-	for st in ["normal", "hover", "pressed", "hover_pressed"]:
-		haptic.add_theme_stylebox_override(st, card)
-	for c in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color"]:
-		haptic.add_theme_color_override(c, Palette.ACCENT)
-	var label := func(): haptic.text = "Vibration: %s" % ("On" if Game.haptics_on() else "Off")
-	label.call()
-	haptic.pressed.connect(func():
-		Game.set_haptics(not Game.haptics_on())
-		label.call()
-		Game.buzz(25))
-	box.add_child(haptic)
+	box.add_child(_toggle("Sound", Game.sound_on, Game.set_sound))
+	box.add_child(_toggle("Music", Game.music_on, Game.set_music))
+	box.add_child(_toggle("Vibration", Game.haptics_on, func(on: bool):
+		Game.set_haptics(on)
+		Game.buzz(25)))
 	# Reset needs a second tap: no pop-up dialogs, and no accidents.
 	var reset := Button.new()
 	reset.text = "Reset progress"
@@ -387,6 +378,24 @@ func _open_settings() -> void:
 	about.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(about)
 	box.add_child(_close_button())
+
+
+## "Sound: On" style switch button.
+func _toggle(what: String, getter: Callable, setter: Callable) -> Button:
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(560, 110)
+	var card := UiTheme.rounded_box(Palette.CARD, 34, 4, Palette.ACCENT)
+	for st in ["normal", "hover", "pressed", "hover_pressed"]:
+		b.add_theme_stylebox_override(st, card)
+	for c in ["font_color", "font_pressed_color", "font_hover_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(c, Palette.ACCENT)
+	var label := func(): b.text = "%s: %s" % [what, "On" if getter.call() else "Off"]
+	label.call()
+	b.pressed.connect(func():
+		setter.call(not getter.call())
+		label.call())
+	return b
 
 
 # --- Parade --------------------------------------------------------------------------------------

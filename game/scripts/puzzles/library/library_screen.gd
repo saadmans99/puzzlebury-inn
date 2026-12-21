@@ -229,6 +229,7 @@ func _wrong(t: Control) -> void:
 	var left := FREE_HINTS - hints_used
 	hint_btn.badge = str(left) if left > 0 else "!"
 	Game.buzz(30)
+	Sfx.play("wrong")
 	t.pivot_offset = t.size / 2.0
 	var tw := t.create_tween()
 	for a in [0.06, -0.06, 0.04, -0.03, 0.0]:
@@ -252,6 +253,7 @@ func _on_letter(_t, k: int) -> void:
 	slots[slot].queue_redraw()
 	letter_tiles[k].visible = false
 	Game.buzz(6)
+	Sfx.play("letter", 0.9 + 0.05 * slot)
 	if not _slot_src.has(-1):
 		_check_word()
 
@@ -267,6 +269,7 @@ func _take_back(i: int) -> void:
 		return   # empty, or revealed by a hint
 	letter_tiles[k].visible = true
 	_slot_src[i] = -1
+	Sfx.play("tap", 0.8)
 	slots[i].value = null
 	slots[i].queue_redraw()
 

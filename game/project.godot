@@ -34,3 +34,4 @@ textures/vram_compression/import_etc2_astc=true
 
 UiTheme="*res://scripts/core/ui_theme.gd"
 Game="*res://scripts/core/game.gd"
+Sfx="*res://scripts/core/sfx.gd"

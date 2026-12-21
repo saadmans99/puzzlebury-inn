@@ -155,6 +155,7 @@ func _build_top_bar() -> void:
 			_on_restart())
 	top_bar.add_child(restart)
 	hint_btn = IconButton.new("hint")
+	hint_btn.set_meta("silent", true)   # has its own chime
 	hint_btn.badge = str(FREE_HINTS)
 	hint_btn.pressed.connect(_on_hint)
 	top_bar.add_child(hint_btn)
@@ -401,6 +402,7 @@ func _on_hint() -> void:
 	hint_presses += 1
 	var left := FREE_HINTS - hints_used
 	hint_btn.badge = str(left) if left > 0 else "!"
+	Sfx.play("hint")
 	_clear_hint()
 	_give_hint(mini(hint_presses, 3))
 
@@ -417,6 +419,7 @@ func _win() -> void:
 	var s := _stars()
 	Game.record_result(s)
 	Game.buzz(40)
+	Sfx.play("win")
 	_celebrate()
 	# Draw order: board pieces use z 0-3500; confetti and the panel sit above them.
 	var confetti := Confetti.new()
@@ -505,6 +508,7 @@ func _show_win_panel(s: int) -> void:
 		st.tween_method(stars.set_pop.bind(i), 0.0, 1.0, 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		if i < s:
 			st.tween_callback(Game.buzz.bind(10))
+			st.tween_callback(Sfx.play.bind("star", 1.0 + i * 0.16))
 
 
 func _debug_hooks() -> void:
