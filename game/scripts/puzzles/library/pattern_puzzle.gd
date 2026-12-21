@@ -8,7 +8,8 @@ extends RefCounted
 
 const FAMILIES := ["add", "multiply", "grow", "alternate", "squares", "fib", "add_mul", "double_gap"]
 const SHAPES := ["circle", "square", "triangle", "star", "heart", "diamond"]
-const COLORS := ["#f28b82", "#7fd1ae", "#8ec5f0", "#f6c85f", "#b58ad8"]
+# Checked for red-green colour blindness (worst pair deltaE 24 simulated, was 12).
+const COLORS := ["#e8716a", "#9ae0c0", "#8ec5f0", "#f6c85f", "#a070d0"]
 
 var id := ""
 var tip := ""

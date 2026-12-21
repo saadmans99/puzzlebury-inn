@@ -53,6 +53,12 @@ func play(name: String, pitch := 1.0, db := 0.0) -> void:
 	p.play()
 
 
+## The app went to the background (or came back): hold the music where it is.
+func set_paused(paused: bool) -> void:
+	if _music:
+		_music.stream_paused = paused
+
+
 ## Start or stop the music to match the setting.
 func update_music() -> void:
 	if _music.stream == null:

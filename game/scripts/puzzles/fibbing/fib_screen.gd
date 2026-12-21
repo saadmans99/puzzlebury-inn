@@ -75,7 +75,7 @@ func _build_overlay() -> void:
 	add_child(magnifier)
 	# Unmarked suspects fidget now and then (one short tween every few seconds).
 	var fidget := Timer.new()
-	fidget.wait_time = 3.1
+	fidget.wait_time = 6.0   # rare: each hop makes the game draw frames (battery)
 	fidget.autostart = true
 	fidget.timeout.connect(func():
 		var idle := []

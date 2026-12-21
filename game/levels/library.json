@@ -46,25 +46,25 @@
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "square",
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "square",
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 2,
 				"shape": "square",
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "star",
 				"turn": 0
@@ -72,37 +72,37 @@
 		],
 		"terms": [
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "circle",
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "square",
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "circle",
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "square",
 				"turn": 0
@@ -154,25 +154,25 @@
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 2,
 				"shape": "heart",
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 180
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 0
@@ -180,37 +180,37 @@
 		],
 		"terms": [
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "circle",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "circle",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "circle",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 0
@@ -264,25 +264,25 @@
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "star",
 				"turn": 90
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 2,
 				"shape": "star",
 				"turn": 90
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "diamond",
 				"turn": 90
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "star",
 				"turn": 270
@@ -290,37 +290,37 @@
 		],
 		"terms": [
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 90
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "star",
 				"turn": 180
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "triangle",
 				"turn": 270
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 1,
 				"shape": "star",
 				"turn": 90
@@ -375,19 +375,19 @@
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 6,
 				"shape": "square",
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 6,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 5,
 				"shape": "triangle",
 				"turn": 0
@@ -401,37 +401,37 @@
 		],
 		"terms": [
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 2,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 3,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 4,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 5,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 6,
 				"shape": "triangle",
 				"turn": 0
@@ -486,13 +486,13 @@
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "star",
 				"turn": 270
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 2,
 				"shape": "star",
 				"turn": 270
@@ -504,7 +504,7 @@
 				"turn": 270
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "star",
 				"turn": 90
@@ -512,37 +512,37 @@
 		],
 		"terms": [
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "triangle",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 270
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "star",
 				"turn": 180
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "triangle",
 				"turn": 90
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 0
 			},
 			{
-				"color": "#b58ad8",
+				"color": "#a070d0",
 				"dots": 1,
 				"shape": "star",
 				"turn": 270
@@ -599,7 +599,7 @@
 		"kind": "shapes",
 		"options": [
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 2,
 				"shape": "heart",
 				"turn": 0
@@ -625,7 +625,7 @@
 		],
 		"terms": [
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "heart",
 				"turn": 0
@@ -643,7 +643,7 @@
 				"turn": 0
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "star",
 				"turn": 0
@@ -727,7 +727,7 @@
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 5,
 				"shape": "triangle",
 				"turn": 0
@@ -741,7 +741,7 @@
 		],
 		"terms": [
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 1,
 				"shape": "triangle",
 				"turn": 0
@@ -753,13 +753,13 @@
 				"turn": 270
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 3,
 				"shape": "triangle",
 				"turn": 180
 			},
 			{
-				"color": "#f28b82",
+				"color": "#e8716a",
 				"dots": 4,
 				"shape": "triangle",
 				"turn": 90
@@ -771,7 +771,7 @@
 				"turn": 0
 			},
 			{
-				"color": "#7fd1ae",
+				"color": "#9ae0c0",
 				"dots": 6,
 				"shape": "triangle",
 				"turn": 270

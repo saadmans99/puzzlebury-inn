@@ -7,6 +7,7 @@ config/name="Puzzle Game"
 run/main_scene="res://scenes/shell/menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/low_processor_mode=true
+run/max_fps=60
 config/quit_on_go_back=false
 config/icon="res://art/icons/icon_192.png"
 boot_splash/bg_color=Color(0.964706, 0.937255, 0.894118, 1)

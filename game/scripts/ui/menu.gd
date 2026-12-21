@@ -225,7 +225,7 @@ func _ready() -> void:
 	parade_space.resized.connect(_layout_parade)
 	_layout_parade.call_deferred()
 	var timer := Timer.new()
-	timer.wait_time = 1.4
+	timer.wait_time = 3.0   # each hop draws frames; idle menus should mostly sleep (battery)
 	timer.autostart = true
 	timer.timeout.connect(_hop_someone)
 	if Game.debug_args.has("room"):

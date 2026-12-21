@@ -13,47 +13,65 @@ var wall_bottom := 600.0
 var desk_rect := Rect2()
 var home_rect := Rect2()           # where the magnifier rests
 var incident := ""                 # FibPuzzle.INCIDENTS key: a prop shows what happened
-var highlight := -1:               # suspect spot to glow (hints)
+var highlight := -1:               # suspect spot to glow (hints, magnifier drag)
 	set(v):
-		highlight = v
-		queue_redraw()
+		if v != highlight:          # dragging sets it every frame: redraw only on a change
+			highlight = v
+			queue_redraw()
+
+const PAPER := Color("#efe2f0")
+# Wallpaper and floor are tiled textures made once (one draw call each instead of ~800 shapes).
+static var _paper_tex: ImageTexture
+static var _floor_tex: ImageTexture
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	if _paper_tex == null:
+		_paper_tex = _make_paper()
+		_floor_tex = _make_floor()
+
+
+## 64x64 tile: diamonds on the corners and in the middle, so rows alternate when tiled.
+static func _make_paper() -> ImageTexture:
+	var img := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	img.fill(PAPER)
+	var dot := PAPER.darkened(0.05)
+	for cy in [0, 32, 64]:
+		for cx in [0, 32, 64]:
+			if (cx == 32) != (cy == 32):
+				continue   # centers at the corners and in the middle only
+			for dy in range(-9, 10):
+				for dx in range(-9 + absi(dy), 10 - absi(dy)):
+					var x: int = cx + dx
+					var y: int = cy + dy
+					if x >= 0 and x < 64 and y >= 0 and y < 64:
+						img.set_pixel(x, y, dot)
+	return ImageTexture.create_from_image(img)
+
+
+## 180x180 tile: four 90 px checker squares.
+static func _make_floor() -> ImageTexture:
+	var img := Image.create(180, 180, false, Image.FORMAT_RGBA8)
+	img.fill(Color("#ead9c2"))
+	img.fill_rect(Rect2i(90, 0, 90, 90), Color("#dcc5a8"))
+	img.fill_rect(Rect2i(0, 90, 90, 90), Color("#dcc5a8"))
+	return ImageTexture.create_from_image(img)
 
 
 func _draw() -> void:
 	var w := size.x
 	var u := token_size / 100.0
 	# Wallpaper with a soft diamond pattern, wainscot, checkered floor.
-	var paper := Color("#efe2f0")
-	draw_rect(Rect2(0, 0, w, wall_bottom), paper)
-	var step := 64.0
-	var y := 0.0
-	var row := 0
-	while y < wall_bottom:
-		var x := (step / 2.0 if row % 2 == 1 else 0.0)
-		while x < w:
-			draw_colored_polygon(PackedVector2Array([Vector2(x, y - 9), Vector2(x + 9, y), Vector2(x, y + 9), Vector2(x - 9, y)]), paper.darkened(0.05))
-			x += step
-		y += step / 2.0
-		row += 1
+	draw_texture_rect(_paper_tex, Rect2(0, 0, w, wall_bottom), true)
 	var wain := Rect2(0, wall_bottom - 90, w, 90)
 	draw_rect(wain, Color("#c9a6c9"))
 	draw_rect(Rect2(0, wain.position.y, w, 8), Color("#b48db4"))
-	var tile := 90.0
-	var fy := wall_bottom
-	var r := 0
-	while fy < size.y:
-		var fx := 0.0
-		var k := r
-		while fx < w:
-			draw_rect(Rect2(fx, fy, tile, tile), Color("#ead9c2") if k % 2 == 0 else Color("#dcc5a8"))
-			fx += tile
-			k += 1
-		fy += tile
-		r += 1
+	# The checker starts at the wall's foot (the texture tiles from the canvas origin).
+	draw_set_transform(Vector2(0, wall_bottom))
+	draw_texture_rect(_floor_tex, Rect2(0, 0, w, size.y - wall_bottom), true)
+	draw_set_transform(Vector2.ZERO)
 
 	if desk_rect.size.x > 0:
 		_draw_portrait(Rect2(desk_rect.position.x + desk_rect.size.x * 0.1, desk_rect.position.y - 190 * u * 0.9, 120 * u, 140 * u * 0.9), u)

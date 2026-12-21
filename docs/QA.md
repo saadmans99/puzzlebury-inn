@@ -68,3 +68,26 @@ Noted, not changed (for content/polish phases):
   Fixed: Safe hint 2 named a crossed-out digit as "shared"; turned triangles touched their dots.
 - Known/accepted: first-level tips can overlap windows or the last wish chip on 16:9 phones
   until the first move; 4 of 6 plant wishes are Smokey's.
+
+## Pass 4 (2026-12-21, after Phase 6: hardening, performance, compatibility)
+
+- Save file: tests/test_save.gd (garbage, wrong types, old version, round trip): a damaged save
+  starts fresh instead of crashing; an old version keeps settings + daily streak. Tests 32/32.
+- Performance (tools/perf_probe.gd, desktop; builds/qa/perf.txt):
+  - idle redraws per second, before -> after: menu 40.6 -> 9.8, Dining Room 28.3 -> 9.3,
+    Lobby 19.8 -> 8.1 (Safe/Library ~0.5). Causes: idle hops too frequent and rendering at the
+    screen's full rate; hops are rarer and the game caps at 60 fps.
+  - Lobby magnifier drag: 10.7 -> 3.7 ms per frame, draw calls 1604 -> 653 (the highlight
+    redrew the whole lobby on every finger move; wallpaper/floor are now tiled textures).
+  - Dining Room floorboards in one draw call. Its room still redraws when a dragged guest
+    crosses into another stool's zone (~6 ms desktop); accepted (user found dragging smooth).
+- Release build test (signed with the debug key via env vars, preset untouched): 50.1 MB,
+  not debuggable, minSdk 24, arm64 + armv7. A Play app bundle would give players ~half.
+- Compatibility: no emulator (Windows Hypervisor Platform is off; enabling needs a reboot, see
+  ENVIRONMENT.md). Desktop matrix instead: 16:9, S22 shape, 21:9, foldable (840x960), tablet
+  (768x1024) on menu, Dining Room 24, Lobby 16, Safe 16, Library 23, a win panel: all usable.
+  On tablet/foldable the Dining Room wish list shows ~3 guests before scrolling (accepted).
+- Accessibility: wish dots have tick/cross marks; Lobby badges have words. Library pattern
+  colours simulated for protanopia/deuteranopia: worst pair was deltaE 11.9 (blue/purple),
+  palette changed so the worst is 24.0. Level files remapped; re-bake is byte-identical.
+- Bot 514/514 over all 80 levels. APK 54.1 MB (debug). Phone not connected.

@@ -26,6 +26,7 @@ const ROOMS := {
 		"scene": "res://scenes/puzzles/library.tscn"},
 }
 
+var save_path := SAVE_PATH # tests point this at a scratch file
 var packs := {}            # type -> Array of level dictionaries
 var current_type := "seating"
 var current := 0
@@ -72,12 +73,17 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		var scene := get_tree().current_scene
-		if scene and scene.has_method("on_back"):
-			scene.on_back()
-		else:
-			get_tree().quit()
+	match what:
+		NOTIFICATION_WM_GO_BACK_REQUEST:
+			var scene := get_tree().current_scene
+			if scene and scene.has_method("on_back"):
+				scene.on_back()
+			else:
+				get_tree().quit()
+		NOTIFICATION_APPLICATION_PAUSED:
+			Sfx.set_paused(true)    # phone locked / app switched: no music in the background
+		NOTIFICATION_APPLICATION_RESUMED:
+			Sfx.set_paused(false)
 
 
 # --- Levels & progress -----------------------------------------------------------
@@ -245,11 +251,15 @@ func reset_progress() -> void:
 
 
 func _load() -> void:
-	if not FileAccess.file_exists(SAVE_PATH):
+	if not FileAccess.file_exists(save_path):
 		return
-	var data = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))
+	var data = JSON.parse_string(FileAccess.get_file_as_string(save_path))
 	if not (data is Dictionary and data.has("stars")):
-		return
+		return   # unreadable: start fresh rather than crash
+	# Anything of the wrong type (hand-edited, damaged) is replaced by an empty one.
+	for key in ["stars", "settings", "daily"]:
+		if not (data.get(key, {}) is Dictionary):
+			data[key] = {}
 	if int(data.get("version", 0)) == SAVE_VERSION:
 		_save = data
 	else:
@@ -262,7 +272,7 @@ func _load() -> void:
 
 ## Write to a temp file, then rename over the old save, so a power cut never leaves half a file.
 func _write_save() -> void:
-	var tmp := SAVE_PATH + ".tmp"
+	var tmp := save_path + ".tmp"
 	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		push_warning("Could not write save: %d" % FileAccess.get_open_error())
@@ -270,7 +280,7 @@ func _write_save() -> void:
 	f.store_string(JSON.stringify(_save))
 	f.close()
 	var from := ProjectSettings.globalize_path(tmp)
-	var to := ProjectSettings.globalize_path(SAVE_PATH)
+	var to := ProjectSettings.globalize_path(save_path)
 	if DirAccess.rename_absolute(from, to) != OK:
 		DirAccess.remove_absolute(to)
 		DirAccess.rename_absolute(from, to)

@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 5: QA pass 3 running (bot 513/514 = bot expectation fixed; screenshots of 80 levels x 2 shapes).
-**Next action:** review QA pass 3 sheets, commit, then Phase 6 (emulator NOT possible: Windows Hypervisor Platform disabled, enabling needs reboot -> desktop resolution matrix instead)
+**Current step:** Phase 6 done. Phase 7 (local store prep) next.
+**Next action:** 7.1 STORE.md exists (draft); 7.2 render store screenshots + feature graphic into builds/store
 **In-flight (STARTED, not finished):** none
 
 **UNATTENDED RUN (user, 2026-12-21 ~16:15, user AFK for hours):**
@@ -70,13 +70,13 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 5.1 Dining Room: 24 levels, score 6->96, what-ifs from level 14, plant wishes (generator option require_tag), hand-solved s09 + s24
 - [x] 5.2 Lobby 16 (6 new incidents + props; hand-solved f13-f16), Safe 16 (hand-solved l16), Library 24 (10 new riddles; finale = doubling gaps)
 - [x] 5.3 Level sheet 5 columns for 24-level rooms (fits 16:9); SAVE_VERSION 3 (old stars dropped, settings + daily kept); floor gate stays 12 stars
-- [ ] 5.4 QA pass 3 (hand-solve the new hardest levels) + APK
+- [x] 5.4 QA pass 3 (docs/QA.md) + APK 54.1 MB
 ## Phase 6: Hardening and compatibility
-- [ ] 6.1 App lifecycle (pause/resume/quit save), save corruption recovery, back button everywhere
-- [ ] 6.2 Performance: redraw/battery check (low_processor_mode), memory, APK size, release export
-- [ ] 6.3 Compatibility matrix: emulator if virtualization allows, else desktop resolutions (small/large/tablet)
-- [ ] 6.4 Accessibility: touch target sizes, colorblind-safe states, text sizes
-- [ ] 6.5 QA pass 4 + APK
+- [x] 6.1 Save corruption recovery + type checks (test_save.gd), music pauses with the app, back button covered by the bot
+- [x] 6.2 Performance: tools/perf_probe.gd; idle redraws /4, Lobby drag 3x faster, 60 fps cap; release test APK 50.1 MB
+- [x] 6.3 Compatibility: emulator impossible without reboot (WHPX off); desktop matrix 16:9, 19.3:9, 21:9, foldable, tablet: OK
+- [x] 6.4 Accessibility: colour-blind-safe pattern palette (deltaE 12 -> 24), states have marks/words, targets ~7-8 mm+
+- [x] 6.5 QA pass 4 (docs/QA.md) + APK 54.1 MB
 ## Phase 7: Store prep (LOCAL ONLY: no Play Console, no upload; naming decided by user later)
 - [ ] 7.1 docs/STORE.md: listing text draft, name ideas, content-rating + data-safety answers, privacy policy draft
 - [ ] 7.2 Store screenshots + feature graphic rendered locally

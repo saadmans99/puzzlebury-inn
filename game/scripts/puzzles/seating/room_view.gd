@@ -46,17 +46,19 @@ func _draw() -> void:
 		draw_rect(Rect2(x, 0, stripe * 0.5, wall_bottom), Palette.WALL.darkened(0.025))
 		x += stripe
 	draw_rect(Rect2(0, wall_bottom, w, size.y - wall_bottom), Palette.FLOOR)
+	# All floorboard lines in one call (this view redraws while a guest is dragged over stools).
+	var boards := PackedVector2Array()
 	var y := wall_bottom + 60.0
 	var row := 0
 	while y < size.y:
-		draw_line(Vector2(0, y), Vector2(w, y), Palette.FLOOR_LINE, 3.0)
-		var off := 140.0 if row % 2 == 0 else 0.0
-		var bx := off
+		boards.append_array([Vector2(0, y), Vector2(w, y)])
+		var bx := 140.0 if row % 2 == 0 else 0.0
 		while bx < w:
-			draw_line(Vector2(bx, y - 60), Vector2(bx, y), Palette.FLOOR_LINE, 3.0)
+			boards.append_array([Vector2(bx, y - 60), Vector2(bx, y)])
 			bx += 280.0
 		y += 60.0
 		row += 1
+	draw_multiline(boards, Palette.FLOOR_LINE, 3.0)
 	draw_rect(Rect2(0, wall_bottom - 10, w, 22), Palette.WALL_TRIM)
 	draw_rect(Rect2(0, wall_bottom + 10, w, 4), Palette.WALL_TRIM.darkened(0.08))
 

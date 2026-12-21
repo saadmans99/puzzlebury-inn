@@ -74,7 +74,7 @@ func _build_overlay() -> void:
 		_moods.append(GuestAvatar.Mood.NEUTRAL)
 	# Now and then a waiting guest fidgets on the rug (cheap: one short tween every few seconds).
 	var fidget := Timer.new()
-	fidget.wait_time = 2.6
+	fidget.wait_time = 5.5   # rare: each hop makes the game draw frames (battery)
 	fidget.autostart = true
 	fidget.timeout.connect(func():
 		var waiting := []
