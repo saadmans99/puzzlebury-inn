@@ -159,6 +159,15 @@ func _win_panel_y(panel_h: float) -> float:
 	return top_bar.position.y + top_bar.size.y + 24
 
 
+## A near miss: the right code with the last dial off by one, tried, so the clues light up.
+func _debug_partial(_fraction: float) -> void:
+	for i in dials.size():
+		dials[i].value = puzzle.solution[i]
+	dials[-1].value = puzzle.solution[-1] + 1
+	_on_try()
+	hide_toast()
+
+
 func _debug_solve() -> void:
 	for i in dials.size():
 		dials[i].value = puzzle.solution[i]

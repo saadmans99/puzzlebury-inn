@@ -78,11 +78,13 @@ Store and any publishing until they are back. Everything below waits for their d
 > your device and is deleted when you uninstall the game. The game does not use the internet,
 > advertising or analytics. Contact: [your email].
 
-## Store graphics
+## Store graphics (rendered locally, Phase 7.2; in builds/store/, not committed)
 
-- App icon 512x512: render from `art/icons/icon_1024.png` (made by tools/render_art.gd).
-- Feature graphic 1024x500 and phone screenshots: rendered locally in Phase 7.2
-  (`builds/store/`), from the real game.
+- `icon_1024.png` (scale to 512x512 for Play), `feature_1024x500.png`, and six 1080x1920
+  phone screenshots `store_1_dining` ... `store_6_win` taken from the real game mid-play.
+- They show the placeholder name. After choosing the name (branding.gd GAME_TITLE), re-render:
+  `godot --path game -- --tool=res://tools/render_art.gd` (icons, splash, feature graphic) and
+  `powershell -File toolchainscriptsstore-shots.ps1` (screenshots).
 
 ## Release build (when the user is back)
 

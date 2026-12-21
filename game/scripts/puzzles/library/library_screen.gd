@@ -195,6 +195,17 @@ func _celebrate() -> void:
 		tw.tween_property(t, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
+func _debug_partial(fraction: float) -> void:
+	_tip_showing = false
+	hide_toast()
+	if kind == "riddle":
+		for i in int(round(answer.length() * fraction)):
+			for k in letter_tiles.size():
+				if letter_tiles[k].visible and letter_tiles[k].value == answer[i]:
+					_on_letter(letter_tiles[k], k)
+					break
+
+
 func _debug_solve() -> void:
 	if kind == "riddle":
 		for i in answer.length():

@@ -198,6 +198,14 @@ func _win_panel_y(panel_h: float) -> float:
 	return top_bar.position.y + top_bar.size.y + 24
 
 
+func _debug_partial(fraction: float) -> void:
+	for i in int(round(marks.size() * fraction)):
+		marks[i] = FIB if puzzle.solution["liars"].has(i) else TRUTH
+	_tip_showing = false
+	hide_toast()
+	_refresh(false)
+
+
 func _debug_solve() -> void:
 	accused = puzzle.solution["culprit"]
 	for i in marks.size():

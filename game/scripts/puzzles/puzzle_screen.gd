@@ -131,6 +131,11 @@ func _debug_solve() -> void:
 	pass
 
 
+## Store screenshots: show the puzzle part-way solved (fraction 0..1). Desktop debug only.
+func _debug_partial(_fraction: float) -> void:
+	pass
+
+
 # --- Shell -------------------------------------------------------------------------
 
 func _build_top_bar() -> void:
@@ -516,6 +521,8 @@ func _debug_hooks() -> void:
 	await get_tree().process_frame
 	if Game.debug_args.has("solve"):
 		_debug_solve()
+	if Game.debug_args.has("partial"):
+		_debug_partial(float(Game.debug_args["partial"]))
 	if Game.debug_args.has("hint"):
 		for i in int(Game.debug_args["hint"]):
 			_on_hint()

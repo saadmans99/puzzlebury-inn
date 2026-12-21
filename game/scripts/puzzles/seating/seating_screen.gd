@@ -239,6 +239,15 @@ func _debug_solve() -> void:
 	after_change()
 
 
+func _debug_partial(fraction: float) -> void:
+	for g in int(round(pos.size() * fraction)):
+		pos[g] = puzzle.solution[g]
+	_tip_showing = false
+	hide_toast()
+	_refresh(false)
+	_place_tokens(false)
+
+
 # --- Tokens --------------------------------------------------------------------
 
 func _anchor(g: int) -> Vector2:

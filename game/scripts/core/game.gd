@@ -57,6 +57,10 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		var kv := a.trim_prefix("--").split("=", true, 1)
 		debug_args[kv[0]] = kv[1] if kv.size() > 1 else "1"
+	if debug_args.has("demo_stars"):   # store screenshots: a menu with some progress (never saved)
+		for type in ROOMS:
+			for i in mini(int(debug_args["demo_stars"]), pack(type).size()):
+				_save["stars"][level_id(type, i)] = 3 if i % 4 != 3 else 2
 	if debug_args.has("type"):
 		current_type = debug_args["type"]
 	if debug_args.has("level"):

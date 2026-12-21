@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** Phase 6 done. Phase 7 (local store prep) next.
-**Next action:** 7.1 STORE.md exists (draft); 7.2 render store screenshots + feature graphic into builds/store
+**Current step:** Phase 7 done (local prep only). Phase 8 (web build, local only) next.
+**Next action:** 8.1 add a Web export preset (single-threaded), export to builds/web, serve on localhost, check in a browser
 **In-flight (STARTED, not finished):** none
 
 **UNATTENDED RUN (user, 2026-12-21 ~16:15, user AFK for hours):**
@@ -78,8 +78,8 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 6.4 Accessibility: colour-blind-safe pattern palette (deltaE 12 -> 24), states have marks/words, targets ~7-8 mm+
 - [x] 6.5 QA pass 4 (docs/QA.md) + APK 54.1 MB
 ## Phase 7: Store prep (LOCAL ONLY: no Play Console, no upload; naming decided by user later)
-- [ ] 7.1 docs/STORE.md: listing text draft, name ideas, content-rating + data-safety answers, privacy policy draft
-- [ ] 7.2 Store screenshots + feature graphic rendered locally
+- [x] 7.1 docs/STORE.md: decisions for the user (name, package id, Smokey's cigar, age group, upload key), listing text, rating + data-safety answers, privacy policy draft
+- [x] 7.2 builds/store: 6 phone screenshots (store-shots.ps1, debug --partial/--demo_stars), feature graphic + icon (render_art.gd). Nothing uploaded.
 ## Phase 8/9: Web build (local only, not hosted); post-launch plan
 - [ ] 8.1 Web export, tested locally in Chrome (no hosting)
 - [ ] 9.1 docs/POSTLAUNCH.md

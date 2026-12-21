@@ -16,11 +16,12 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	await _render("icon_1024", Vector2i(1024, 1024), true, func(cv: Control): _icon(cv, 1024.0, true, true))
 	await _render("icon_192", Vector2i(192, 192), true, func(cv: Control): _icon(cv, 192.0, true, true))
-	# Adaptive icon: the launcher masks it (circle, squircle...); keep the art in the middle 61%.
+	# Adaptive icon: the launcher masks it (circle, squircle...); keep the art in the middle ~2/3.
 	await _render("adaptive_fg_432", Vector2i(432, 432), true, func(cv: Control): _icon(cv, 432.0, false, true, 0.74))
 	await _render("adaptive_bg_432", Vector2i(432, 432), false, func(cv: Control): _background(cv, 432.0, false))
 	await _render("adaptive_mono_432", Vector2i(432, 432), true, func(cv: Control): _mono(cv, 432.0))
 	await _render("splash", Vector2i(900, 900), true, func(cv: Control): _splash(cv, 900.0))
+	await _render("feature_1024x500", Vector2i(1024, 500), false, func(cv: Control): _feature(cv))
 	print("art written to ", ProjectSettings.globalize_path(OUT))
 	get_tree().quit(0)
 
@@ -111,6 +112,44 @@ func _mono(cv: Control, s: float) -> void:
 		var tw := font.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		cv.draw_string(font, bc + Vector2(-tw / 2.0, fs * 0.36), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0, 0, 0, 1)))
 	cv.queue_redraw()
+
+
+## Play Store feature graphic: the title over a row of guests (re-render once the name is chosen).
+func _feature(cv: Control) -> void:
+	cv.draw.connect(func():
+		cv.draw_rect(Rect2(0, 0, 1024, 500), Palette.ACCENT)
+		for k in 15:
+			cv.draw_rect(Rect2(k * 70.0, 0, 35, 500), Color(1, 1, 1, 0.035))
+		cv.draw_rect(Rect2(0, 380, 1024, 120), Color(Palette.ACCENT_DARK, 0.9))
+		cv.draw_rect(Rect2(0, 376, 1024, 8), Color(1, 1, 1, 0.12)))
+	cv.queue_redraw()
+	var title := Label.new()
+	title.text = Branding.GAME_TITLE
+	title.add_theme_font_override("font", UiTheme.title_font)
+	title.add_theme_font_size_override("font_size", 110)
+	title.add_theme_color_override("font_color", Color.WHITE)
+	title.add_theme_constant_override("outline_size", 18)
+	title.add_theme_color_override("font_outline_color", Palette.ACCENT_DARK)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.size = Vector2(1024, 140)
+	title.position = Vector2(0, 40)
+	cv.add_child(title)
+	var sub := Label.new()
+	sub.text = "Cozy logic puzzles at the inn"
+	sub.add_theme_font_size_override("font_size", 40)
+	sub.add_theme_color_override("font_color", Color(1, 1, 1, 0.9))
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub.size = Vector2(1024, 60)
+	sub.position = Vector2(0, 170)
+	cv.add_child(sub)
+	var ids := ["barnacle", "duchess", "smokey", "hunch", "count", "chilly", "bob"]
+	for k in ids.size():
+		var a := GuestAvatar.new()
+		a.setup({"id": ids[k]})
+		a.mood = GuestAvatar.Mood.HAPPY if k % 2 == 0 else GuestAvatar.Mood.NEUTRAL
+		a.size = Vector2(150, 150)
+		a.position = Vector2(42 + k * 136, 262 + (12 if k % 2 else 0))
+		cv.add_child(a)
 
 
 func _splash(cv: Control, s: float) -> void:
