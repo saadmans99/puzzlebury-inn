@@ -89,16 +89,17 @@ static func shapes_level(varying: int, n: int, rng: RandomNumberGenerator) -> Di
 				rules["color"] = ["cycle", cyc]
 				why.append("the colors repeat every %d" % cyc.size())
 			"turn":
-				var step: int = [90, 45, -90][rng.randi_range(0, 2)]
+				# Quarter turns only: hearts at 45 degrees read as blobs, squares as diamonds (QA).
+				var step: int = [90, 90, -90][rng.randi_range(0, 2)]
 				rules["turn"] = ["step", step]
-				why.append("each one turns a little more (%d degrees)" % absi(step))
+				why.append("each one turns a quarter turn further")
 			"dots":
 				if rng.randf() < 0.5:
 					rules["dots"] = ["step", 1]
-					why.append("one more dot each time")
+					why.append("there is one more dot each time")
 				else:
 					rules["dots"] = ["cycle", [1, 3, 2]]
-					why.append("the dots go 1, 3, 2 and repeat")
+					why.append("the dots go 1, 3, 2, then start again")
 	var terms := []
 	for i in n:
 		terms.append(PatternPuzzle.shape_at(rules, base, i))
@@ -127,7 +128,7 @@ static func shapes_level(varying: int, n: int, rng: RandomNumberGenerator) -> Di
 		if PatternPuzzle.same_shape(opts[i], right):
 			answer = i
 	return {"kind": "shapes", "family": "shapes%d" % varying, "terms": terms, "blank": blank, "options": opts,
-		"answer": answer, "explain": "Look closely: " + ", and ".join(why) + "."}
+		"answer": answer, "explain": " ".join(why.map(func(w: String): return w.substr(0, 1).to_upper() + w.substr(1) + "."))}
 
 
 static func riddle_level(index: int, decoys: int, rng: RandomNumberGenerator) -> Dictionary:
@@ -135,7 +136,12 @@ static func riddle_level(index: int, decoys: int, rng: RandomNumberGenerator) ->
 	var letters := []
 	for ch in str(r["a"]):
 		letters.append(ch)
-	for _k in decoys:
-		letters.append(DECOY_LETTERS[rng.randi_range(0, DECOY_LETTERS.length() - 1)])
+	# Decoys: different letters that aren't in the answer (QA: GHOST got three extra T's).
+	var pool := []
+	for ch in DECOY_LETTERS:
+		if not letters.has(ch):
+			pool.append(ch)
+	SeatingGenerator._shuffle(pool, rng)
+	letters.append_array(pool.slice(0, decoys))
 	SeatingGenerator._shuffle(letters, rng)
 	return {"kind": "riddle", "q": r["q"], "a": r["a"], "nudge": r["nudge"], "letters": letters}

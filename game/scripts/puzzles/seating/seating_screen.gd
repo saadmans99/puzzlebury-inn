@@ -434,7 +434,7 @@ func _hint_deduce(tier: int, e: Dictionary) -> void:
 					extra = " Which wish rules out the others?"
 				show_toast("%s can only be on a glowing seat.%s" % [name, extra], 4.5)
 			elif not rules.is_empty():
-				var r: Dictionary = puzzle.rules[rules[-1]]
+				var r: Dictionary = puzzle.rules[e["key"] if e.get("key", -1) >= 0 else rules[-1]]
 				flash_card(r["a"])
 				show_toast("The key wish: %s" % puzzle.rule_text(r), 4.5)
 			else:
@@ -445,14 +445,22 @@ func _hint_deduce(tier: int, e: Dictionary) -> void:
 
 ## Tier-1 wording: point at the reasoning, not the seat.
 func _think_text(e: Dictionary, g: int, name: String, rules: Array) -> String:
-	var r: Dictionary = puzzle.rules[rules[0]] if not rules.is_empty() else {}
+	# The wish behind the final step, not the first one that narrowed this guest down.
+	var key: int = e.get("key", -1)
+	if key < 0 and not rules.is_empty():
+		key = rules[-1]
+	var r: Dictionary = puzzle.rules[key] if key >= 0 else {}
 	match e["tech"]:
 		"direct":
 			return "Start with %s. Their wishes leave only a few seats." % name
 		"single", "only_seat":
 			return "Every guest needs a seat. Look at what's left: is there a spot only %s can take?" % name
 		"pair":
-			var other: int = r["b"] if r["a"] == g else r["a"]
+			var other: int = -1
+			if int(r.get("b", -1)) >= 0:
+				other = r["b"] if r["a"] == g else r["a"]
+			if other < 0 or other == g:
+				return "Who does %s want close by, or far away? Where could both of them fit?" % name
 			return "%s and %s are linked. Where could both of them fit?" % [name, _gname(other)]
 		"group":
 			match r.get("type", ""):

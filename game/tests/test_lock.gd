@@ -62,3 +62,25 @@ func test_shipped_levels(t) -> void:
 		t.equal(sols.size(), 1, "level %s has one code" % p.id)
 		if sols.size() == 1:
 			t.equal(Array(sols[0]), Array(p.solution), "level %s stored code" % p.id)
+
+
+## Hint 2 marks only what single clues say: always true, and never the whole code
+## (QA: the old hint circled exactly the code's digits).
+func test_hint_facts_are_true_but_not_the_answer(t) -> void:
+	var locks: Array = JSON.parse_string(FileAccess.get_file_as_string("res://levels/lock.json"))
+	var rng := RandomNumberGenerator.new()
+	for k in 12:   # plus some daily-style locks
+		rng.seed = hash("daily-lock-%d" % k)
+		var d := LockGenerator.generate(3, rng, {"types": ["guess", "sum", "even", "has", "lacks"], "min_facts": 1, "min_clues": 3, "max_clues": 6})
+		if not d.is_empty():
+			locks.append(d)
+	for d in locks:
+		var p := LockPuzzle.from_dict(d)
+		var f := p.direct_facts()
+		for v in f["never"]:
+			t.check(not p.solution.has(v), "%s: crossed %d is really not in the code" % [p.id, v])
+		for v in f["always"]:
+			t.check(p.solution.has(v), "%s: circled %d is really in the code" % [p.id, v])
+		t.check((f["always"] as Array).size() < p.digits, "%s: hint 2 doesn't circle the whole code" % p.id)
+		var nxt := p.next_clue(f["never"], f["always"])
+		t.check(nxt >= 0 or not p.shared_clues().is_empty() or p.number_clue() >= 0, "%s: hint 2 has a clue to point at" % p.id)

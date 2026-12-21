@@ -214,22 +214,87 @@ func clue_text(c: Dictionary) -> String:
 
 # --- Difficulty & hints ----------------------------------------------------------------
 
-## Digits that can't be in the code at all, and digits that must be, given only the clues
-## a person can read directly (nothing-right guesses, has/lacks, and digits never possible).
-func digit_facts() -> Dictionary:
-	var sols := solutions()
-	var possible := {}
-	for code in sols:
-		for v in code:
-			possible[v] = true
-	var never := []
-	var always := []
-	for d in 10:
-		if not possible.has(d):
-			never.append(d)
-		elif sols.all(func(code): return code.has(d)):
-			always.append(d)
-	return {"never": never, "always": always}
+## Digits a person can rule out or in by reading one clue at a time, without chaining clues:
+## nothing-right guesses, has/lacks, "none of the digits are even", guesses where every digit
+## counts. Hint 2 marks these; it must not hand over the code (QA: the old version circled
+## exactly the code's digits).
+func direct_facts() -> Dictionary:
+	var never := {}
+	var always := {}
+	for c in clues:
+		match c["type"]:
+			"lacks":
+				never[c["d"]] = true
+			"has":
+				always[c["d"]] = true
+			"guess":
+				var hits: int = c["right"] + c["close"]
+				for v in c["g"]:
+					if hits == 0:
+						never[v] = true
+					elif hits == digits:
+						always[v] = true
+			"even":
+				for v in 10:
+					if (c["n"] == 0 and v % 2 == 0) or (c["n"] == digits and v % 2 == 1):
+						never[v] = true
+	var nv := never.keys()
+	var al := always.keys()
+	nv.sort()
+	al.sort()
+	return {"never": nv, "always": al}
+
+
+## The first guess clue that the known digits settle: the rest of its digits are now all in
+## the code or all out. -1 if there is none.
+func next_clue(never: Array, always: Array) -> int:
+	for i in clues.size():
+		var c: Dictionary = clues[i]
+		if c["type"] != "guess":
+			continue
+		var hits: int = c["right"] + c["close"]
+		var yes := 0
+		var unknown := 0
+		for v in c["g"]:
+			if always.has(v):
+				yes += 1
+			elif not never.has(v):
+				unknown += 1
+		if unknown > 0 and (yes == hits or yes + unknown == hits):
+			return i
+	return -1
+
+
+## The first clue about the numbers themselves (sum, order, odd/even...) that single-clue
+## reading doesn't use up. -1 if none.
+func number_clue() -> int:
+	for i in clues.size():
+		var c: Dictionary = clues[i]
+		match c["type"]:
+			"sum", "rising", "falling", "bigger", "double", "odd", "even_at":
+				return i
+			"even":
+				if c["n"] != 0 and c["n"] != digits:
+					return i
+	return -1
+
+
+## The two guess clues (not "nothing is right") that share the most digits:
+## [i, j, [digits]], or [] if none share any.
+func shared_clues() -> Array:
+	var best := []
+	var useful := func(c: Dictionary) -> bool: return c["type"] == "guess" and c["right"] + c["close"] > 0
+	for i in clues.size():
+		for j in range(i + 1, clues.size()):
+			if not useful.call(clues[i]) or not useful.call(clues[j]):
+				continue
+			var common := []
+			for v in clues[i]["g"]:
+				if (clues[j]["g"] as PackedInt32Array).has(v):
+					common.append(v)
+			if common.size() > (0 if best.is_empty() else (best[2] as Array).size()):
+				best = [i, j, common]
+	return best
 
 
 ## Difficulty: narrow the code down like a person would - always use the clue that

@@ -529,7 +529,8 @@ func _find_what_if(D: Array) -> Array:
 # --- Hints -----------------------------------------------------------------------
 
 ## The next deduction from a (consistent) partial seating.
-## Returns {kind, guest, rules: [rule indices], tech, seats: candidate seats to show, seat: answer}
+## Returns {kind, guest, rules: [rule indices], tech, key: rule of the final step (-1 if none),
+## seats: candidate seats to show, seat: answer}
 ## kind: "deduce" (logic pins a waiting guest down), "what_if", "free", or "done".
 func explain(pos: PackedInt32Array) -> Dictionary:
 	var D := domains(pos)
@@ -561,7 +562,7 @@ func explain(pos: PackedInt32Array) -> Dictionary:
 			if j < k and (st["after"] as PackedInt32Array).size() > 1:
 				before = st["after"]
 		return {"kind": "deduce", "guest": g, "rules": rule_ids, "tech": step["tech"],
-			"seats": before, "seat": answer[g]}
+			"key": step["rule"], "seats": before, "seat": answer[g]}
 
 	# Logic stalls: a what-if is needed, or the remaining choice is free.
 	var ruled := _find_what_if(D)

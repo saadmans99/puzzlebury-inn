@@ -61,6 +61,33 @@ func test_rule_status(t) -> void:
 	t.equal(p.rule_status(between, pos, occ), S.PENDING)
 	t.equal(p.rule_status(SeatingPuzzle.make_rule("crowd", 0), pos, occ), S.PENDING)
 	t.equal(p.rule_status(SeatingPuzzle.make_rule("alone", 1), pos, occ), S.OK)
+	# Red as soon as it can't come true: both of Duchess's side seats are taken by others.
+	var pos2 := PackedInt32Array([3, 4, 5, -1])   # Smokey, Duchess, Chilly along the near side
+	var occ2 := p.occupancy(pos2)
+	t.equal(p.rule_status(SeatingPuzzle.make_rule("next", 1, 3), pos2, occ2), S.BROKEN, "no free seat beside Duchess for Bob")
+	t.equal(p.rule_status(SeatingPuzzle.make_rule("near", 1, 3), pos2, occ2), S.PENDING, "Bob could still sit across")
+	var between2 := SeatingPuzzle.make_rule("between", 1, 0)
+	between2["c"] = 3
+	t.equal(p.rule_status(between2, pos2, occ2), S.BROKEN, "Chilly took a side seat Bob would need")
+
+
+## A partial seating copied from a valid answer never shows a red wish.
+func test_no_false_red_on_the_way_to_an_answer(t) -> void:
+	var data = JSON.parse_string(FileAccess.get_file_as_string(LEVELS_PATH))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 11
+	for d in data:
+		var p := SeatingPuzzle.from_dict(d)
+		for sol in SeatingLogic.new(p).solutions([], 5):
+			for trial in 25:
+				var pos := p.empty_assignment()
+				for g in p.guest_count():
+					if rng.randf() < 0.5:
+						pos[g] = sol[g]
+				var occ := p.occupancy(pos)
+				for r in p.rules:
+					if p.rule_status(r, pos, occ) == S.BROKEN:
+						t.check(false, "level %s: '%s' red although the seating can still work" % [p.id, p.rule_text(r)])
 
 
 func test_engine_matches_brute_force(t) -> void:
@@ -156,3 +183,31 @@ func test_hints_point_to_a_real_answer(t) -> void:
 		pos2[e["guest"]] = e["seat"]
 		t.check(SeatingLogic.new(p).count_solutions(SeatingLogic.new(p).domains(pos2), 1) == 1, "level %s hinted seat keeps the table solvable" % p.id)
 		t.check((e["seats"] as PackedInt32Array).has(e["seat"]), "level %s candidate seats include the answer" % p.id)
+
+
+## Hints name the wish behind the deduction. A "pair" step must come from a wish that links
+## the hinted guest to someone else (QA found "DJ Wub and DJ Wub are linked").
+func test_hint_key_wish_fits_the_step(t) -> void:
+	var data = JSON.parse_string(FileAccess.get_file_as_string(LEVELS_PATH))
+	var steps := 0
+	for d in data:
+		var p := SeatingPuzzle.from_dict(d)
+		var pos := p.empty_assignment()
+		for _n in p.guest_count():
+			var e := SeatingLogic.new(p).explain(pos)
+			if not e.has("guest"):
+				break
+			var g: int = e["guest"]
+			var key: int = e.get("key", -1)
+			if e["kind"] == "deduce" and e["tech"] in ["direct", "pair", "group"]:
+				t.check(key >= 0, "level %s: %s step has a key wish" % [p.id, e["tech"]])
+			if key >= 0:
+				var r: Dictionary = p.rules[key]
+				var involved: bool = r["a"] == g or r["b"] == g or r["c"] == g or (r["trait"] != "" and p.guest_has_trait(g, r["trait"]))
+				t.check(involved, "level %s: key wish '%s' involves %s" % [p.id, p.rule_text(r), p.guests[g]["name"]])
+				if e["tech"] == "pair":
+					var other: int = r["b"] if r["a"] == g else r["a"]
+					t.check(r["b"] >= 0 and other != g, "level %s: pair step names a second guest (%s)" % [p.id, p.rule_text(r)])
+			pos[g] = e["seat"]
+			steps += 1
+	t.check(steps > 50, "walked enough hint steps (%d)" % steps)

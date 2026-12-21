@@ -8,6 +8,7 @@ extends Node
 ##   --solve         auto-solve (to see the win screen)
 ##   --hint=N        press the hint button N times
 ##   --shot=PATH     save a screenshot after ~1.5 s (--wait=S to change) and quit
+##   --bot           play the whole game with the QA bot (tests/qa_bot.gd; wipes the desktop save)
 
 const SAVE_PATH := "user://save.json"
 const SAVE_VERSION := 2   # bump when level ids change meaning (old stars are dropped)
@@ -64,6 +65,8 @@ func _ready() -> void:
 		start_daily.call_deferred()
 	if debug_args.has("shot"):
 		get_tree().create_timer(float(debug_args.get("wait", "1.5"))).timeout.connect(_debug_shot)
+	if debug_args.has("bot") and ResourceLoader.exists("res://tests/qa_bot.gd"):   # desktop QA only (tests/ isn't exported)
+		add_child(load("res://tests/qa_bot.gd").new())
 
 
 func _notification(what: int) -> void:
@@ -151,15 +154,22 @@ var is_daily := false
 var daily_level := {}
 
 
+## The player's local calendar date. Everything daily (room, puzzle, streak) follows it, so the
+## puzzle changes at the player's midnight, not at UTC midnight (QA: in UTC+6 the room switched
+## at 6 a.m. and the streak read 0 right after solving).
 func today() -> String:
 	return Time.get_date_string_from_system()
 
 
+## Day number of a "YYYY-MM-DD" date (days since 1970-01-01).
+static func day_number(date: String) -> int:
+	return int(Time.get_unix_time_from_datetime_string(date) / 86400)
+
+
 ## Each day picks a room in turn and generates a fresh puzzle from the date.
 func daily_type() -> String:
-	var day := int(Time.get_unix_time_from_system() / 86400.0)
 	var rooms := ROOMS.keys()
-	return rooms[day % rooms.size()]
+	return rooms[posmod(day_number(today()), rooms.size())]
 
 
 func daily_done() -> bool:
@@ -169,13 +179,11 @@ func daily_done() -> bool:
 ## Days in a row with a solved daily puzzle (ending today or yesterday).
 func daily_streak() -> int:
 	var done: Dictionary = _save.get("daily", {})
-	var t := Time.get_unix_time_from_system()
+	var day := day_number(today())
+	if not done.has(today()):
+		day -= 1
 	var n := 0
-	var offset := 0 if done.has(today()) else 1
-	while true:
-		var key := Time.get_date_string_from_unix_time(int(t) - (n + offset) * 86400)
-		if not done.has(key):
-			break
+	while done.has(Time.get_date_string_from_unix_time((day - n) * 86400)):
 		n += 1
 	return n
 

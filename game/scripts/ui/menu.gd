@@ -252,7 +252,8 @@ func _daily_card() -> Control:
 	var done := Game.daily_done()
 	var streak := Game.daily_streak()
 	var room := Game.room_name(Game.daily_type())
-	btn.text = ("Daily puzzle: %s  ✓ solved" % room) if done else ("Daily puzzle: %s" % room)
+	# Only characters the bundled fonts have (no "✓": it would depend on the phone's fallback font).
+	btn.text = ("Daily puzzle: %s — solved!" % room) if done else ("Daily puzzle: %s" % room)
 	if streak > 0:
 		btn.text += "\n%d day streak!" % streak
 	btn.add_theme_font_size_override("font_size", 44)

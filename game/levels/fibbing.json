@@ -204,7 +204,7 @@
 			"bob",
 			"dj"
 		],
-		"tip": "\"X is telling the truth\": if the speaker is honest, so is X."
+		"tip": "\"X is telling the truth\" or \"X is fibbing\": if the speaker is honest, believe them about X. If the speaker fibs, the opposite is true."
 	},
 	{
 		"culprit_lies": false,

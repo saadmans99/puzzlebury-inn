@@ -1,0 +1,45 @@
+# QA log (primary checking before the user's play-test)
+
+How each pass is done (repeat after every phase):
+1. `tests/run_tests.gd`: unit tests (logic engines, shipped levels, hints, daily).
+2. `toolchain/scripts/qa-bot.ps1`: the bot (`tests/qa_bot.gd`) plays the whole game through real
+   tap/drag input: menu, every level of every room, hints, restart, back, swaps, wrong guesses,
+   daily, settings, reset. Screenshots in `builds/qa/bot/`.
+3. `toolchain/scripts/qa-shots.ps1`: screenshots of every level at 720x1544 (S22 Ultra shape) and
+   720x1280 (16:9 phone); `tools/contact_sheet.gd` tiles them for review.
+4. Play the levels as a player: dump the level text, solve by hand, judge wording/fairness/ramp.
+5. `tools/time_daily.gd`: on-device daily generator timing.
+
+## Pass 1 (2026-12-21, after Phase 3)
+
+Played by hand: all 12 Dining Room, 8 Lobby, 8 Safe, 12 Library levels. Every hand solution
+matched the engine; the late Dining Room levels (9, 12) and Safe 8 need real what-if reasoning
+and are fair. Bot: 269 checks pass. Daily generator: worst 223 ms (desktop), no fallbacks.
+
+Found and fixed:
+- Dining Room hint 1 said "DJ Wub and DJ Wub are linked" (used the first wish, not the one behind
+  the deduction). explain() now returns `key`; test walks every hint step of every level.
+- Safe hint 2 circled exactly the code's digits (gave the answer away on 3-digit locks). Now it
+  marks only what single clues say and points at the next clue to re-read (or two clues that
+  share digits, or a number clue). Test: facts true, never the whole code.
+- Library: a wrong guess also advanced the hint step, so after 2 wrong guesses the first hint
+  press gave the answer. Hint step and star cost are counted separately now.
+- Lobby: accusing before marking everyone gave no feedback; a fully marked but wrong case gave
+  none either. Now a message says what's missing / doesn't fit (without solving it).
+- Daily: room of the day and the streak used UTC while the puzzle seed used the local date
+  (UTC+6: room changed at 6 a.m., streak read 0 right after solving). All local now; test added.
+- Library 9: hearts turned 45 degrees looked like blobs, a turned square like a diamond. Quarter
+  turns only. Riddle decoys: distinct letters not in the answer (GHOST had three extra T's).
+  Shape rules explained in short sentences.
+- Lobby 5 tip only explained "X is telling the truth" but the level uses "X is fibbing".
+- Wish wording: "wants to sit on the same/other side of the table as/from X".
+- Wish dots turn red as soon as a wish can't come true any more (both side seats taken, someone
+  else in a "between" seat...). Test: a partial seating from a real answer never shows red.
+- Daily button used a check mark the bundled fonts don't have (phone would depend on fallback).
+
+Noted, not changed (for content/polish phases):
+- 16:9 phones: Dining Room 10-12 wish lists need scrolling while seating guests.
+- On 16:9 phones the first-level tips in Dining Room 5/6 overlap the windows/lamp (tip only).
+- Plants are drawn but no wish uses them.
+- Lobby 7 is about a mustache on the portrait, but the portrait has none.
+- The Safe notepad has no label.

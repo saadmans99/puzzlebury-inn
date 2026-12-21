@@ -270,11 +270,34 @@ func _drop_magnifier(p: Vector2) -> void:
 	accused = target
 	_place_magnifier(true)
 	after_change()
+	if not solved and accused >= 0 and marks.has(NONE):
+		show_toast("Now mark everyone as truthful or fibbing. The case closes when it all fits.", 3.5)
+	else:
+		_explain_unfinished()
 
 
 func _cycle_mark(i: int) -> void:
 	marks[i] = {NONE: TRUTH, TRUTH: FIB, FIB: NONE}[marks[i]]
 	after_change()
+	_explain_unfinished()
+
+
+## Everyone is marked but the case didn't close: say what doesn't fit (without solving it).
+func _explain_unfinished() -> void:
+	if solved or marks.has(NONE):
+		return
+	if accused < 0:
+		show_toast("Everyone's marked. Now drag the magnifier onto whoever did it!", 3.5)
+		return
+	var fibs := marks.count(FIB)
+	if puzzle.liars >= 0 and fibs != puzzle.liars:
+		show_toast("Exactly %d %s fibbing, but you've marked %d." % [puzzle.liars, "is" if puzzle.liars == 1 else "are", fibs], 3.5)
+	elif puzzle.culprit_lies and marks[accused] == TRUTH:
+		show_toast("The culprit is one of the fibbers.", 3.0)
+	elif lines.any(func(d): return d.status == StatusDot.BROKEN):
+		show_toast("The red statements don't fit your marks.", 3.0)
+	else:
+		show_toast("Something doesn't add up yet. Check who you've accused.", 3.0)
 
 
 # --- Hints -------------------------------------------------------------------

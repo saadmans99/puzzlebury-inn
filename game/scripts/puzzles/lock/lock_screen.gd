@@ -223,12 +223,35 @@ func _give_hint(tier: int) -> void:
 			else:
 				show_toast("Find two clues that share a digit. If a digit is in one clue's right place, what does the other clue say about it?", 5.0)
 		2:
-			var facts := puzzle.digit_facts()
+			# Only what single clues say outright, plus a pointer to the clue to read next.
+			var facts := puzzle.direct_facts()
 			for d in facts["never"]:
 				notepad.set_note(d, NotePad.CROSSED)
 			for d in facts["always"]:
 				notepad.set_note(d, NotePad.CIRCLED)
-			show_toast("The circled digits are in the code; the crossed ones aren't. Now, where does each one go?", 5.0)
+			var known := ""
+			if not facts["never"].is_empty():
+				known = "Crossed-out digits can't be in the code"
+				if not facts["always"].is_empty():
+					known += "; circled ones must be"
+				known += ". "
+			elif not facts["always"].is_empty():
+				known = "Circled digits must be in the code. "
+			var nxt := puzzle.next_clue(facts["never"], facts["always"])
+			var shared := puzzle.shared_clues()
+			var num := puzzle.number_clue()
+			flash_card("clues")
+			if nxt >= 0:
+				show_toast(known + "Now read the clue %s again: what's left of it?" % _digits_text(puzzle.clues[nxt]["g"]), 5.5)
+			elif not shared.is_empty():
+				var common: Array = shared[2]
+				show_toast(known + "The clues %s and %s share %s. If %s were in the code, where could it go?" % [
+					_digits_text(puzzle.clues[shared[0]]["g"]), _digits_text(puzzle.clues[shared[1]]["g"]),
+					_and_list(common), str(common[0])], 6.0)
+			elif num >= 0:
+				show_toast(known + "Now use this clue with what you know: \"%s\"" % puzzle.clue_text(puzzle.clues[num]), 5.5)
+			else:
+				show_toast(known + "Pick a clue and ask: which digit could be the right one here?", 5.0)
 		_:
 			for i in dials.size():
 				if not dials[i].locked:
@@ -238,6 +261,19 @@ func _give_hint(tier: int) -> void:
 					show_toast("The %s digit is %d." % [puzzle._pos(i), puzzle.solution[i]], 2.5)
 					return
 			show_toast("All dials are set. Press Try!", 2.5)
+
+
+## "6 2 1 3" (a guess as the player sees it on the tiles).
+static func _digits_text(g: PackedInt32Array) -> String:
+	return " ".join(Array(g).map(func(v): return str(v)))
+
+
+## "4", "4 and 9", "4, 9 and 1".
+static func _and_list(items: Array) -> String:
+	var s := items.map(func(v): return str(v))
+	if s.size() == 1:
+		return s[0]
+	return ", ".join(s.slice(0, s.size() - 1)) + " and " + s[-1]
 
 
 ## Messages go just under the clue cards (hints talk about the clues, so never cover them).

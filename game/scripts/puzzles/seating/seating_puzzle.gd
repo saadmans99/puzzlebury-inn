@@ -261,6 +261,9 @@ func rule_status(rule: Dictionary, pos: PackedInt32Array, occ: PackedInt32Array)
 	if PAIR.has(type):
 		var sb := pos[rule["b"]]
 		if sb < 0:
+			# Still waiting, but every seat that would work may already be taken by others.
+			if type in ["next", "across", "near"] and not _free_seat_where(type, sa, occ):
+				return Status.BROKEN
 			return Status.PENDING
 		return Status.OK if pair_ok(type, sa, sb) else Status.BROKEN
 	match type:
@@ -269,19 +272,27 @@ func rule_status(rule: Dictionary, pos: PackedInt32Array, occ: PackedInt32Array)
 			var sc := pos[rule["c"]]
 			if neighbors[sa].size() < 2:
 				return Status.BROKEN
+			for n in neighbors[sa]:
+				if occ[n] >= 0 and occ[n] != rule["b"] and occ[n] != rule["c"]:
+					return Status.BROKEN   # someone else took a side seat
+			for s in [sb, sc]:
+				if s >= 0 and not neighbors[sa].has(s):
+					return Status.BROKEN
 			if sb < 0 or sc < 0:
 				return Status.PENDING
-			return Status.OK if neighbors[sa].has(sb) and neighbors[sa].has(sc) else Status.BROKEN
+			return Status.OK
 		"apart_trait":
 			for n in neighbors[sa]:
 				if occ[n] >= 0 and guest_has_trait(occ[n], rule["trait"]):
 					return Status.BROKEN
 			return Status.OK
 		"next_trait":
+			var open := false
 			for n in neighbors[sa]:
 				if occ[n] >= 0 and guest_has_trait(occ[n], rule["trait"]):
 					return Status.OK
-			return Status.BROKEN if _all_seated(trait_members(rule["trait"], a), pos) else Status.PENDING
+				open = open or occ[n] < 0
+			return Status.BROKEN if not open or _all_seated(trait_members(rule["trait"], a), pos) else Status.PENDING
 		"across_trait":
 			var x := across[sa]
 			if x < 0:
@@ -306,6 +317,14 @@ func rule_status(rule: Dictionary, pos: PackedInt32Array, occ: PackedInt32Array)
 			return Status.BROKEN if _all_seated(PackedInt32Array(range(guest_count())), pos) else Status.PENDING
 	push_error("Unknown rule type %s" % type)
 	return Status.PENDING
+
+
+## Is there an empty seat t with pair relation `type` to seat s?
+func _free_seat_where(type: String, s: int, occ: PackedInt32Array) -> bool:
+	for t in seat_count():
+		if occ[t] < 0 and pair_ok(type, s, t):
+			return true
+	return false
 
 
 func _all_seated(gs: PackedInt32Array, pos: PackedInt32Array) -> bool:
@@ -345,8 +364,8 @@ func rule_text(rule: Dictionary, name_fmt := Callable(), with_owner := true, tra
 		"apart": body = "won't sit next to %s" % b
 		"across": body = "wants to sit across from %s" % b
 		"not_across": body = "won't sit across from %s" % b
-		"same_side": body = "wants the same side of the table as %s" % b
-		"other_side": body = "wants the other side of the table from %s" % b
+		"same_side": body = "wants to sit on the same side of the table as %s" % b
+		"other_side": body = "wants to sit on the other side of the table from %s" % b
 		"near": body = "wants to be next to or across from %s" % b
 		"between": body = "wants to sit between %s and %s" % [b, c]
 		"next_trait": body = "wants to sit next to someone %s" % t

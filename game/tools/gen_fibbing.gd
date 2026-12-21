@@ -21,7 +21,7 @@ const TARGETS := [
 	{"n": 4, "liars": 1, "culprit_lies": false, "types": T3, "target": 30, "require": ["trait", "not_trait"],
 		"tip": "Some statements are about traits. Check who's loud, smelly, spooky..."},
 	{"n": 5, "liars": 1, "culprit_lies": false, "types": T4, "target": 40, "require": ["honest", "fibbing"],
-		"tip": "\"X is telling the truth\": if the speaker is honest, so is X."},
+		"tip": "\"X is telling the truth\" or \"X is fibbing\": if the speaker is honest, believe them about X. If the speaker fibs, the opposite is true."},
 	{"n": 5, "liars": 2, "culprit_lies": false, "types": T5, "target": 43, "require": ["near", "far"],
 		"tip": "Where they stand matters now: \"next to me\" means right beside them in the line."},
 	{"n": 6, "liars": 2, "culprit_lies": false, "types": T5, "target": 55},

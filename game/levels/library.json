@@ -27,11 +27,11 @@
 		"kind": "riddle",
 		"letters": [
 			"L",
-			"I",
+			"L",
 			"E",
 			"B",
-			"L",
-			"L"
+			"D",
+			"K"
 		],
 		"nudge": "It's sitting on the lobby desk.",
 		"q": "Tap me on the front desk and someone comes running. Ding!",
@@ -40,7 +40,7 @@
 	{
 		"answer": 3,
 		"blank": 5,
-		"explain": "Look closely: the colors repeat every 3.",
+		"explain": "The colors repeat every 3.",
 		"family": "shapes1",
 		"id": "b03",
 		"kind": "shapes",
@@ -136,14 +136,14 @@
 		"id": "b05",
 		"kind": "riddle",
 		"letters": [
-			"T",
-			"O",
+			"P",
 			"G",
-			"T",
+			"A",
+			"O",
 			"S",
-			"H",
+			"B",
 			"T",
-			"T"
+			"H"
 		],
 		"nudge": "Spooky and see-through.",
 		"q": "Boo is one. You can see right through me, and I say boo at night."
@@ -151,7 +151,7 @@
 	{
 		"answer": 3,
 		"blank": 5,
-		"explain": "Look closely: the dots go 1, 3, 2 and repeat, and the colors repeat every 3.",
+		"explain": "The dots go 1, 3, 2, then start again. The colors repeat every 3.",
 		"family": "shapes2",
 		"id": "b06",
 		"kind": "shapes",
@@ -248,18 +248,18 @@
 		"id": "b08",
 		"kind": "riddle",
 		"letters": [
-			"R",
+			"N",
+			"F",
+			"P",
+			"C",
 			"T",
-			"O",
+			"S",
 			"E",
 			"S",
-			"P",
-			"L",
-			"T",
-			"S",
 			"O",
-			"F",
-			"H"
+			"O",
+			"T",
+			"M"
 		],
 		"nudge": "Walk across the room and look back.",
 		"q": "The more you take, the more you leave behind, especially on a muddy lobby carpet."
@@ -267,7 +267,7 @@
 	{
 		"answer": 0,
 		"blank": 5,
-		"explain": "Look closely: the shapes repeat every 2, and one more dot each time, and each one turns a little more (45 degrees).",
+		"explain": "The shapes repeat every 2. There is one more dot each time. Each one turns a quarter turn further.",
 		"family": "shapes3",
 		"id": "b09",
 		"kind": "shapes",
@@ -276,25 +276,25 @@
 				"color": "#b58ad8",
 				"dots": 6,
 				"shape": "heart",
-				"turn": 225
+				"turn": 90
 			},
 			{
 				"color": "#f28b82",
 				"dots": 6,
 				"shape": "heart",
-				"turn": 225
+				"turn": 90
 			},
 			{
 				"color": "#b58ad8",
 				"dots": 5,
 				"shape": "heart",
-				"turn": 225
+				"turn": 90
 			},
 			{
 				"color": "#b58ad8",
 				"dots": 6,
 				"shape": "square",
-				"turn": 225
+				"turn": 90
 			}
 		],
 		"terms": [
@@ -308,31 +308,31 @@
 				"color": "#b58ad8",
 				"dots": 2,
 				"shape": "heart",
-				"turn": 45
+				"turn": 90
 			},
 			{
 				"color": "#b58ad8",
 				"dots": 3,
 				"shape": "triangle",
-				"turn": 90
+				"turn": 180
 			},
 			{
 				"color": "#b58ad8",
 				"dots": 4,
 				"shape": "heart",
-				"turn": 135
+				"turn": 270
 			},
 			{
 				"color": "#b58ad8",
 				"dots": 5,
 				"shape": "triangle",
-				"turn": 180
+				"turn": 0
 			},
 			{
 				"color": "#b58ad8",
 				"dots": 6,
 				"shape": "heart",
-				"turn": 225
+				"turn": 90
 			}
 		]
 	},
@@ -363,19 +363,19 @@
 		"id": "b11",
 		"kind": "riddle",
 		"letters": [
+			"U",
 			"M",
-			"S",
-			"F",
-			"T",
-			"I",
-			"I",
-			"R",
-			"D",
-			"E",
-			"G",
-			"H",
+			"A",
 			"N",
-			"A"
+			"E",
+			"I",
+			"I",
+			"F",
+			"H",
+			"R",
+			"B",
+			"C",
+			"G"
 		],
 		"nudge": "It's what you drag to accuse someone!",
 		"q": "Inspector Hunch looks through me to make small things big."

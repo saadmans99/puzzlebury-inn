@@ -9,7 +9,8 @@ const SIDE := 30.0
 const FREE_HINTS := 3
 
 var level := {}            # this level's data (Game.level_data())
-var hints_used := 0
+var hints_used := 0        # star cost: hint presses plus wrong guesses (Library)
+var hint_presses := 0      # picks the hint step; wrong guesses must not skip ahead to the answer
 var solved := false
 
 var top_bar: HBoxContainer
@@ -397,10 +398,11 @@ func _on_hint() -> void:
 	if solved:
 		return
 	hints_used += 1
+	hint_presses += 1
 	var left := FREE_HINTS - hints_used
 	hint_btn.badge = str(left) if left > 0 else "!"
 	_clear_hint()
-	_give_hint(mini(hints_used, 3))
+	_give_hint(mini(hint_presses, 3))
 
 
 func _stars() -> int:
