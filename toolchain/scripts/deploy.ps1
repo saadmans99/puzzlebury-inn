@@ -1,12 +1,12 @@
 # One-command build + install + launch on the connected phone (S22 Ultra).
-# Usage:  powershell -ExecutionPolicy Bypass -File F:\PuzzleProto\toolchain\scripts\deploy.ps1 [-NoInstall]
+# Usage:  powershell -ExecutionPolicy Bypass -File toolchain\scripts\deploy.ps1 [-NoInstall]
 param([switch]$NoInstall)
 $ErrorActionPreference = 'Stop'
 $root   = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $godot  = Join-Path $root 'toolchain\godot\Godot_v4.8-stable_win64_console.exe'
 $adb    = Join-Path $root 'toolchain\android-sdk\platform-tools\adb.exe'
-$apk    = Join-Path $root 'builds\debug\puzzleproto-debug.apk'
-$pkg    = 'com.placeholder.puzzleproto'
+$apk    = Join-Path $root 'builds\debug\puzzleburyinn-debug.apk'
+$pkg    = 'com.saadmans99.puzzleburyinn'
 
 New-Item -ItemType Directory -Force (Split-Path $apk) | Out-Null
 if (Test-Path $apk) { Remove-Item $apk }

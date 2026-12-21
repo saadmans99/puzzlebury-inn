@@ -5,18 +5,9 @@ Store and any publishing until they are back. Everything below waits for their d
 
 ## Decisions only the user can make
 
-1. **Game name.** The prototype is "Puzzle Game" / PuzzleProto. Ideas to react to (check each on
-   the Play Store and with a trademark search before choosing):
-   - Puzzle Inn
-   - The Puzzling Inn
-   - Riddle Lodge
-   - Inn-quisitive
-   - Seat & Sleuth
-   - Brainy Guesthouse
-   - Guests & Riddles
-   - The Clever Inn
-2. **Package id** (permanent on Play once uploaded), e.g. `com.<yourname>.<gamename>`. Today it
-   is `com.placeholder.puzzleproto`. Changing it = edit export_presets.cfg `package/unique_name`.
+1. ~~Game name~~ **Decided 2026-12-21: Puzzlebury Inn.** Before Play, still search the Play Store and a
+   trademark database for it.
+2. ~~Package id~~ **Decided: `com.saadmans99.puzzleburyinn`** (permanent once uploaded to Play).
 3. **Smokey's cigar.** Tobacco imagery is a question on the content-rating form (IARC) and can
    raise the age rating. Options: keep it, or restyle Smokey (e.g. a chimney sweep with a sooty
    brush: still "smelly", still funny). One avatar + two text lines to change.
@@ -74,7 +65,7 @@ Store and any publishing until they are back. Everything below waits for their d
 
 ## Privacy policy (draft, needs a public URL when submitting)
 
-> [Game name] does not collect, store or share any personal data. All progress is saved only on
+> Puzzlebury Inn does not collect, store or share any personal data. All progress is saved only on
 > your device and is deleted when you uninstall the game. The game does not use the internet,
 > advertising or analytics. Contact: [your email].
 
@@ -82,7 +73,7 @@ Store and any publishing until they are back. Everything below waits for their d
 
 - `icon_1024.png` (scale to 512x512 for Play), `feature_1024x500.png`, and six 1080x1920
   phone screenshots `store_1_dining` ... `store_6_win` taken from the real game mid-play.
-- They show the placeholder name. After choosing the name (branding.gd GAME_TITLE), re-render:
+- Rendered with the final name (Puzzlebury Inn). After any later change to branding.gd, re-render:
   `godot --path game -- --tool=res://tools/render_art.gd` (icons, splash, feature graphic) and
   `powershell -File toolchain\scripts\store-shots.ps1` (screenshots).
 

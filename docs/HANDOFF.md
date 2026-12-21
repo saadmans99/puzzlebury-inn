@@ -1,51 +1,39 @@
-# Hand-off: unattended run, 2026-12-21 (Phases 4-9 + QA after each)
+# Hand-off (2026-12-21): Puzzlebury Inn 0.1.0, project paused for play-testing
 
-Build ready: `builds/debug/puzzleproto-debug.apk`, version 0.1.0 (54.2 MB debug).
-Install: plug in the S22 Ultra, double-click `F:\PuzzleProto\deploy.cmd` (builds, installs,
-launches). The phone was not connected during the run, so this build is not on it yet.
+The project is paused while the user plays it for a few days and then decides between Google
+Play and the web. Nothing has been uploaded or published (the GitHub repo is private).
 
-**Your stars reset once** on the first start of this build: the level packs changed (save
-version 3). Sound/music/vibration settings and the daily streak are kept.
+## Share with friends (Android)
+- `builds/share/PuzzleburyInn-0.1.0.apk` (25.9 MB): 64-bit phones, i.e. nearly every phone
+  from the last several years. Send this one.
+- `builds/share/PuzzleburyInn-0.1.0-all-phones.apk` (50.2 MB): also runs on old/cheap
+  32-bit phones. Use it if the first one says "app not installed / not compatible".
+- On the friend's phone: open the file, allow "install unknown apps" for the app it was opened
+  from (WhatsApp, Files...). Play Protect may warn about an unknown developer: "Install anyway".
+- Rebuild after changes: `toolchain/scripts/build-share.ps1`. Raise `version/code` (and
+  `version/name`) in `game/export_presets.cfg` first, or phones won't accept it as an update.
 
-## What changed
-- Phase 4: synthesized sound effects + a music-box loop (Settings: Sound / Music / Vibration),
-  app icon (launcher, adaptive, themed) and splash drawn from the game's own art, buttons that
-  squish, waiting guests that fidget, a prop for each Lobby case (mustache, mud, shards...),
-  a label on the Safe's notepad.
-- Phase 5: 80 levels. Dining Room 24 (plants now matter from level 9, "what-if" thinking from
-  level 14, the last few are head-scratchers), Lobby 16 (6 new cases), Safe 16, Library 24
-  (10 new riddles). Every level checked by the solver; the hardest ones also solved by hand.
-- Phase 6: a damaged save can't crash the game; music pauses when the app is in the
-  background; battery: the idle game draws ~4x fewer frames and runs at 60 fps; Lobby dragging
-  ~3x cheaper; colour-blind-safe Library colours; checked on 16:9, 21:9, foldable and tablet
-  shapes.
-- Phase 7 (local only): store text drafts, store screenshots + feature graphic in
-  `builds/store/`. Nothing uploaded.
-- Phase 8/9 (local only): a web version (for iPhones, no Apple fee) that runs in a browser
-  on this PC; post-launch plan. Nothing hosted.
-- QA after every phase: docs/QA.md (passes 1-4 + final). The bot (tests/qa_bot.gd) plays all
-  80 levels through real taps/drags: 514 checks pass. Unit tests 32/32.
+## The signing key (important)
+`secrets/puzzleburyinn-release.keystore` + password in `secrets/release-key.txt`. Not in git.
+**Back both up somewhere safe outside this PC** (e.g. a USB stick or a password manager).
+Every future version must be signed with this key, or friends' phones refuse the update. It can
+also be your Google Play upload key later.
 
-## Please check when you play (things a desktop bot can't judge)
-1. Sound and music: volume balance on the phone speaker, anything annoying or too quiet.
-2. The new icon and splash on your home screen / app drawer (themed icons too, if you use them).
-3. Difficulty climb in each room, especially Dining Room 14-24 and Lobby 14-16.
-4. Dragging feel in the Dining Room and the Lobby magnifier (performance work was measured on
-   desktop; the phone is the real test).
-5. Hints: hint 1 should make you think, 2 nudge, 3 reveal (Safe hint 2 was reworked).
-6. Drop screenshots of anything odd into `issues/` (or run `pull-issues.cmd`).
+## On the S22 Ultra
+- "Puzzlebury Inn" (com.saadmans99.puzzleburyinn) is installed from the shareable APK.
+- The old "Puzzle Game" (com.placeholder.puzzleproto) is still installed beside it; uninstall it
+  whenever you like (it's a different app now).
+- `deploy.cmd` installs the debug build of the same package. A debug build is signed with a
+  different key, so switching between the debug and the shared build needs an uninstall first.
 
-## Decisions only you can make (details in docs/STORE.md)
-- The real game name and package id (permanent on Play).
-- Keep Smokey's cigar? (tobacco imagery can raise the age rating)
-- Target age group (under-13 means Google's Families rules).
-- When to create the Play developer account and your upload key; when to host the web version.
+## When you come back
+- Read `PROGRESS.md` (resume rules), then decide: Play Store (docs/STORE.md) or web
+  (docs/WEB.md). Drop screenshots of problems into `issues/` (or run `pull-issues.cmd`).
+- Still open: Smokey's cigar (age rating), target age group, store account, web hosting,
+  emulator testing (docs/ENVIRONMENT.md), small known items in docs/QA.md.
 
-## Not done, and why
-- Android emulator matrix: needs "Windows Hypervisor Platform" turned on + a reboot (would have
-  ended the unattended run). How-to in docs/ENVIRONMENT.md.
-- App bundle (.aab) for Play: needs your upload key and final name first.
-- Real iPhone test of the web version: no iPhone here.
-- Known/accepted: on 16:9 phones and tablets the longest Dining Room wish lists need scrolling;
-  first-level tips can overlap the windows until the first move; 4 of 6 plant wishes are
-  Smokey's ("plants wilt near him").
+## What the game has (0.1.0)
+80 levels (Dining Room 24, Lobby 16, Safe 16, Library 24) + a daily puzzle, 3-step hints,
+synthesized sound and music, app icon and splash, settings (sound, music, vibration, reset).
+QA: unit tests 32/32; the bot plays all 80 levels through real input (514 checks); history of
+every pass in docs/QA.md.

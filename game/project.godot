@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 
-config/name="Puzzle Game"
+config/name="Puzzlebury Inn"
 run/main_scene="res://scenes/shell/menu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/low_processor_mode=true

@@ -177,7 +177,7 @@ func _ready() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(title)
 	var sub := Label.new()
-	sub.text = "prototype"
+	sub.text = "test version"
 	sub.add_theme_color_override("font_color", Palette.INK_SOFT)
 	sub.add_theme_font_size_override("font_size", 38)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -375,7 +375,7 @@ func _open_settings() -> void:
 			Game.goto_menu())
 	box.add_child(reset)
 	var about := Label.new()
-	about.text = "%s v%s (prototype)\nMade with Godot Engine (MIT license).\nFonts: Nunito and Fredoka (SIL Open Font License)." % [Branding.GAME_TITLE, Branding.VERSION]
+	about.text = "%s v%s (test version)\nMade with Godot Engine (MIT license).\nFonts: Nunito and Fredoka (SIL Open Font License)." % [Branding.GAME_TITLE, Branding.VERSION]
 	about.add_theme_color_override("font_color", Palette.INK_SOFT)
 	about.add_theme_font_size_override("font_size", 28)
 	about.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

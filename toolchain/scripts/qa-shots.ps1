@@ -1,6 +1,6 @@
 # QA: desktop screenshots of every level (initial state) at a phone-like window size.
-# Usage: powershell -File qa-shots.ps1 -Res 720x1544 -Out F:\PuzzleProto\builds\qa\tall [-Extra "--hint=2"]
-param([string]$Res = '720x1544', [string]$Out = 'F:\PuzzleProto\builds\qa\tall', [string]$Extra = '', [string]$Only = '')
+# Usage: powershell -File qa-shots.ps1 -Res 720x1544 -Out builds\qa\tall [-Extra "--hint=2"]
+param([string]$Res = '720x1544', [string]$Out = (Join-Path (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)) 'builds\qa\tall'), [string]$Extra = '', [string]$Only = '')
 $root  = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $godot = Join-Path $root 'toolchain\godot\Godot_v4.8-stable_win64_console.exe'
 $game  = Join-Path $root 'game'

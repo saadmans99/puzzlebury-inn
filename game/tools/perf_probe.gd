@@ -18,7 +18,7 @@ func _run() -> void:
 		await _measure(pick[0], pick[0], pick[1])
 	var report := "\n".join(lines)
 	print(report)
-	var f := FileAccess.open("F:/PuzzleProto/builds/qa/perf.txt", FileAccess.WRITE)
+	var f := FileAccess.open(ProjectSettings.globalize_path("res://").path_join("../builds/qa/perf.txt").simplify_path(), FileAccess.WRITE)
 	if f:
 		f.store_string(report + "\n")
 	get_tree().quit(0)

@@ -1,4 +1,4 @@
-# Shutdown watchdog for unattended work (user's instruction, 2026-12-21): if the Claude session
+# Shutdown watchdog for unattended work (user's instruction, 2026-12-21): if the work session
 # stops (usage limit) and doesn't come back within ~1 hour, turn the PC off.
 # Liveness = newest write time of any project file (game, docs, builds, PROGRESS.md...): real work
 # always writes files; failed/empty check-ins don't.
@@ -24,7 +24,7 @@ while ($true) {
     $idle = ((Get-Date) - $newest.Maximum).TotalMinutes
     if ($idle -ge $IdleMinutes) {
         Log ("no activity for {0:N0} min (last write {1}); shutting down" -f $idle, $newest.Maximum)
-        & shutdown.exe /s /t 120 /c "PuzzleProto: the Claude session has been idle for over an hour (usage limit). Shutting down as requested. Run 'shutdown /a' to cancel."
+        & shutdown.exe /s /t 120 /c "Puzzlebury Inn: the work session has been idle for over an hour (usage limit). Shutting down as requested. Run 'shutdown /a' to cancel."
         Remove-Item $pidf -ErrorAction SilentlyContinue
         exit 0
     }

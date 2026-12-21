@@ -2,7 +2,7 @@
 # Uses the Android CLI (sdkmanager is deprecated); package list from the Godot 4.8 Android export docs.
 # cmdline-tools is NOT in the list: updating it from its own running android.exe fails (file lock).
 $ErrorActionPreference = 'Continue'
-$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # F:\PuzzleProto
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)   # the project folder
 $env:JAVA_HOME = Join-Path $root 'toolchain\jdk17\jdk-17.0.21.1+2'
 $sdk = Join-Path $root 'toolchain\android-sdk'
 $cli = Join-Path $sdk 'cmdline-tools\latest\bin\android.exe'

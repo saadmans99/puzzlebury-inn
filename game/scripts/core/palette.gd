@@ -1,6 +1,6 @@
 class_name Palette
 extends RefCounted
-## Shared colors for the prototype look: cream room, plum ink, pastel guests.
+## Shared colors for the look: cream room, plum ink, pastel guests.
 
 const BG := Color("#f6efe4")
 const WALL := Color("#f4e6d4")

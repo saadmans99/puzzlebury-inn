@@ -8,15 +8,15 @@ The user wants a 2D brain-teaser game for Google Play. Update from the latest me
 - Dev machine today: Node 22, npm 10, Git, Java 21. **Not installed:** Godot, Android Studio/SDK, art/audio tools.
 - Design direction (user-confirmed): inspired by "Is This Seat Taken?" (everyday situations with clever rules, cute minimal art), but **an original game**. Real **deduction brain teasers**, not organizing games. **Several puzzle types mixed across levels, harder as you go up** (who-sits-where reasoning, riddles, number puzzles like opening a lock). Daily puzzle and a hint system that never gives the full answer.
 
-## Naming: prototype names only
-No real game name yet. The project, folder, and anything in-game that needs a name use **placeholders** until we start testing and pick a name together:
-- Project/folder/repo: `PuzzleProto` (`F:\PuzzleProto`).
-- In-game title and store-facing text: literal placeholder "Puzzle Game" (single constant in `scripts/core/branding.gd`, so one edit renames everything later).
-- Android package id: `com.placeholder.puzzleproto` (a throwaway for sideloaded builds). **The package id becomes permanent once uploaded to Play**, so the final name and id are chosen before Phase 7, and name availability on Play is checked then.
-- Placeholder character names ("Guest A", "Guest B", or simple temporary names) and a placeholder app icon, replaced at the naming step.
+## Naming (decided 2026-12-21: **Puzzlebury Inn**)
+Placeholder names were used until the user had played the builds; the name was then chosen:
+- Project/folder/repo: Puzzlebury Inn (`F:\PuzzleburyInn`, GitHub `saadmans99/puzzlebury-inn`).
+- In-game title and store-facing text: "Puzzlebury Inn" (single constant in `scripts/core/branding.gd`).
+- Android package id: `com.saadmans99.puzzleburyinn`. **It becomes permanent once uploaded to Play.**
+- Characters got real names and costumes in feedback round 1; the app icon is Inspector Hunch.
 
-## Concept (working setting, name TBD)
-A cozy inn with quirky guests (the setting is also a placeholder, judged at the Phase 1 gate). Each **floor = a chapter**, each **room = a puzzle** of a different type. Later floors combine types (e.g. a lock code is the leftover clue of a seating puzzle).
+## Concept
+A cozy inn with quirky guests (setting confirmed at the Phase 1 gate). Each **floor = a chapter**, each **room = a puzzle** of a different type. Later floors combine types (e.g. a lock code is the leftover clue of a seating puzzle).
 
 | Type | Core deduction | Room |
 |---|---|---|
@@ -52,11 +52,11 @@ Why: best fit for "good visuals + efficient" in 2D. Built-in tweens, particles, 
 | VS Code + godot-tools (optional) | script editing |
 | Git + GitHub repo | versioning, privacy-policy page via Pages later |
 
-## Single project folder: `F:\PuzzleProto` (everything lives here)
-Everything for this project goes in this one folder: game project, docs, plan copy, installers, portable tools, keystore backup, builds. Where a tool allows a custom location (Godot portable, Android SDK, GUT, JDK zip), it is installed **inside** `F:\PuzzleProto\toolchain\` so the folder is self-contained. Tools that must install system-wide (e.g. Android Studio's own installer, if used) have their installer saved in `F:\PuzzleProto\toolchain\installers\` and the exact install path recorded in `docs\ENVIRONMENT.md`. Nothing for this project is written outside it except the project memory note and the Windows-registered Android Studio, if chosen.
+## Single project folder: `F:\PuzzleburyInn` (everything lives here)
+Everything for this project goes in this one folder: game project, docs, plan copy, installers, portable tools, keystore backup, builds. Where a tool allows a custom location (Godot portable, Android SDK, GUT, JDK zip), it is installed **inside** `F:\PuzzleburyInn\toolchain\` so the folder is self-contained. Tools that must install system-wide (e.g. Android Studio's own installer, if used) have their installer saved in `F:\PuzzleburyInn\toolchain\installers\` and the exact install path recorded in `docs\ENVIRONMENT.md`. Nothing for this project is written outside it except the project memory note and the Windows-registered Android Studio, if chosen.
 
 ```
-F:\PuzzleProto\
+F:\PuzzleburyInn\
   README.md                  # what this is, how to resume
   PROGRESS.md                # resume checkpoint log (see below)
   docs\{PLAN.md, ENVIRONMENT.md, DECISIONS.md, FEEDBACK.md}   # PLAN.md = copy of this plan
@@ -66,7 +66,7 @@ F:\PuzzleProto\
   secrets\                   # signing keystore + passwords note (git-ignored, back up elsewhere)
 ```
 
-Game project layout (`F:\PuzzleProto\game`):
+Game project layout (`F:\PuzzleburyInn\game`):
 
 ```
 project.godot
@@ -117,7 +117,7 @@ You can reorder, add, or cut any phase at each gate, so you shape the game on yo
 ## Defaults I'll use unless you say otherwise
 1. Test device is only your S22 Ultra over USB; other phone types are covered by emulators.
 2. Free, no ads at launch.
-3. No real name yet (placeholders above); the name and the inn setting are decided together after you've tested builds, before Phase 7.
+3. Name decided 2026-12-21 after the user tested the builds: **Puzzlebury Inn** (see Naming above).
 4. Closed-test testers (12+ with Android) are only needed at Phase 7; start thinking about who.
 
 ## Interruption safety (token limit or power loss)
@@ -125,11 +125,11 @@ Design so any stop is recoverable and the resume point is verified, not assumed:
 1. **PROGRESS.md is the single source of truth.** It holds the phase checklist with granular steps, each marked `[ ]` / `[x]` and tagged with a date, plus a "Current step" and "Next action" header. I update it **right after each step finishes**, and write "STARTED: <step>" **before** any long or risky step (downloads, installs, exports), so an interruption shows exactly what was in flight.
 2. **Resume protocol (first thing every session):** read README + PROGRESS.md, then **re-verify reality, not the log**: check each completed step's evidence (file exists, tool `--version` works, `git status`/`git log`, APK present and `adb devices` sees the phone, tests pass). If a step marked done fails verification, mark it `[ ]` and redo it; if a "STARTED" step has no completion, treat it as unfinished and clean up partial files (e.g. truncated downloads checked by size/hash) before repeating.
 3. **Idempotent setup scripts** in `toolchain\scripts\` (download with hash check, skip if present, resume or restart partial downloads), so rerunning is always safe.
-4. **Git checkpoints:** repo at `F:\PuzzleProto`, a commit at the end of every step with a descriptive message; builds/tools/secrets are git-ignored. Phase gates get tags (`phase-0-done`, ...). `FEEDBACK.md` records your change/add/remove requests so they survive a stop.
-5. **Memory pointer:** the project memory note records "project at F:\PuzzleProto, read PROGRESS.md first" so a fresh session finds it, even with no conversation context.
+4. **Git checkpoints:** repo at `F:\PuzzleburyInn`, a commit at the end of every step with a descriptive message; builds/tools/secrets are git-ignored. Phase gates get tags (`phase-0-done`, ...). `FEEDBACK.md` records your change/add/remove requests so they survive a stop.
+5. **Memory pointer:** the project memory note records "project at F:\PuzzleburyInn, read PROGRESS.md first" so a fresh session finds it, even with no conversation context.
 6. **No half-writes:** write files in small steps; important JSON (save data, levels) is written to a temp file then renamed.
 
 ## First steps after approval
-1. Create `F:\PuzzleProto` with README, PROGRESS.md (all phases as checklists, Phase 0 expanded), docs (copy of this plan), and `git init`, **before installing anything**.
+1. Create `F:\PuzzleburyInn` with README, PROGRESS.md (all phases as checklists, Phase 0 expanded), docs (copy of this plan), and `git init`, **before installing anything**.
 2. Update the project memory (drop iPhone 7 constraint, Godot choice, phases, S22 Ultra test device, folder + resume protocol).
 3. Begin Phase 0 step by step, updating PROGRESS.md after each step.

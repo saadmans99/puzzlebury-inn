@@ -3,21 +3,25 @@ extends Node
 ## and checks what happens: menu, every level of every room, hints, restart, back, wrong
 ## guesses, the daily puzzle and settings. Screenshots go to --bot_out.
 ## Run (desktop, not headless):
-##   godot --path game --resolution 720x1544 -- --bot --bot_out=F:/PuzzleProto/builds/qa/bot
+##   godot --path game --resolution 720x1544 -- --bot [--bot_out=DIR]   (default: builds/qa/bot)
 ## Wipes the desktop save (stars) first.
 
-var out_dir := "F:/PuzzleProto/builds/qa/bot"
+var out_dir := ProjectSettings.globalize_path("res://").path_join("../builds/qa/bot").simplify_path()
 var fails: Array[String] = []
 var passes := 0
 var _t0 := 0
 
 
 func _ready() -> void:
+	# Someone may be using the PC meanwhile: the real mouse must not reach this window (its
+	# clicks and moves land between the bot's simulated taps). Clicks pass through to whatever
+	# is behind it; the bot's own input is pushed straight into the viewport.
+	DisplayServer.window_set_mouse_passthrough(PackedVector2Array([Vector2.ZERO, Vector2(1, 0), Vector2(0, 1)]))
 	out_dir = str(Game.debug_args.get("bot_out", out_dir))
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	_t0 = Time.get_ticks_msec()
 	# A broken step (null node...) stops its coroutine; don't hang forever.
-	get_tree().create_timer(600.0).timeout.connect(func():
+	get_tree().create_timer(900.0).timeout.connect(func():
 		print("QA BOT: TIMEOUT, stuck after %d passed, %d failed" % [passes, fails.size()])
 		get_tree().quit(2))
 	_run.call_deferred()
@@ -105,12 +109,20 @@ func find_button(text_prefix: String) -> Button:
 	return hits[0] if not hits.is_empty() else null
 
 
+## After a scene change: wait until the fade is over (it swallows taps by design), however slow the PC is.
+func settle() -> void:
+	await wait(0.3)
+	while Game._busy:
+		await frames(1)
+	await wait(0.25)
+
+
 func goto_next_level() -> void:
 	var next := find_button("Next")
 	check(next != null, "win panel has a Next button")
 	if next:
 		await tap_node(next)
-		await wait(0.9)
+		await settle()
 
 
 func press_hint(s: Node) -> void:
@@ -182,7 +194,7 @@ func test_menu() -> void:
 	check(scene()._sheet == null or not is_instance_valid(scene()._sheet), "back button closes the level sheet")
 	await tap_room("seating")
 	await tap_node(level_tiles()[0])
-	await wait(0.9)
+	await settle()
 	check(scene().scene_file_path == Game.ROOMS["seating"]["scene"] and Game.current == 0, "tile 1 opens Dining Room 1")
 
 
@@ -301,11 +313,11 @@ func play_room_seating() -> void:
 				# Leave mid-level with the back button and come back through the menu.
 				await seat_guest(s, 0, 0)
 				await tap_node(s.top_bar.get_child(0))
-				await wait(0.9)
+				await settle()
 				check(scene().scene_file_path == Game.MENU_SCENE, "s09: back button returns to the menu")
 				await tap_room("seating")
 				await tap_node(level_tiles()[8])
-				await wait(0.9)
+				await settle()
 				s = scene()
 				check(Game.current == 8 and s.pos.count(-1) == s.pos.size(), "s09: reopening starts fresh")
 			11:
@@ -323,7 +335,7 @@ func test_floor_unlock() -> void:
 	print("\n== First floor")
 	var levels := find_button("Levels")
 	await tap_node(levels)
-	await wait(0.9)
+	await settle()
 	check(Game.total_stars() >= 12 and Game.floor_unlocked(1), "first floor opens at 12+ stars (have %d)" % Game.total_stars())
 	await shot("menu_floor_open")
 
@@ -353,7 +365,7 @@ func play_room_fibbing() -> void:
 	print("\n== Lobby")
 	await tap_room("fibbing")
 	await tap_node(level_tiles()[0])
-	await wait(0.9)
+	await settle()
 	for i in Game.pack("fibbing").size():
 		var s := scene()
 		var label := "f%02d" % (i + 1)
@@ -391,7 +403,7 @@ func play_room_fibbing() -> void:
 		if i < Game.pack("fibbing").size() - 1:
 			await goto_next_level()
 	await tap_node(find_button("Levels"))
-	await wait(0.9)
+	await settle()
 
 
 # --- Safe ---------------------------------------------------------------------------------------
@@ -415,7 +427,7 @@ func play_room_lock() -> void:
 	print("\n== Safe")
 	await tap_room("lock")
 	await tap_node(level_tiles()[0])
-	await wait(0.9)
+	await settle()
 	for i in Game.pack("lock").size():
 		var s := scene()
 		var label := "k%02d" % (i + 1)
@@ -469,7 +481,7 @@ func play_room_lock() -> void:
 		if i < Game.pack("lock").size() - 1:
 			await goto_next_level()
 	await tap_node(find_button("Levels"))
-	await wait(0.9)
+	await settle()
 
 
 # --- Library -----------------------------------------------------------------------------------
@@ -486,7 +498,7 @@ func play_room_library() -> void:
 	print("\n== Library")
 	await tap_room("library")
 	await tap_node(level_tiles()[0])
-	await wait(0.9)
+	await settle()
 	for i in Game.pack("library").size():
 		var s := scene()
 		var label := "b%02d" % (i + 1)
@@ -534,7 +546,7 @@ func play_room_library() -> void:
 		if i < Game.pack("library").size() - 1:
 			await goto_next_level()
 	await tap_node(find_button("Levels"))
-	await wait(0.9)
+	await settle()
 
 
 # --- Daily & settings ------------------------------------------------------------------------------
@@ -568,7 +580,7 @@ func test_daily() -> void:
 	check(find_button("Next") == null, "daily win has no Next button")
 	check(Game.daily_done() and Game.daily_streak() == 1, "daily marked done, streak 1 (got %d)" % Game.daily_streak())
 	await tap_node(find_button("Levels"))
-	await wait(0.9)
+	await settle()
 	var again := find_button("Daily puzzle")
 	check(again != null and "solved" in again.text, "menu shows the daily as solved: %s" % (again.text.replace("\n", " | ") if again else "?"))
 	await shot("menu_daily_done")
@@ -601,6 +613,6 @@ func test_settings() -> void:
 	await tap_node(reset)
 	check(Game.total_stars() > 0 and reset.text.begins_with("Tap again"), "first reset tap only asks again")
 	await tap_node(reset)
-	await wait(0.9)
+	await settle()
 	check(Game.total_stars() == 0 and not Game.floor_unlocked(1), "second tap erases the stars and locks the first floor")
 	check(Game.haptics_on() == was, "settings survive a reset")

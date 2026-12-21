@@ -1,7 +1,7 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** ALL PHASES DONE (unattended run 2026-12-21). Waiting for the user: install 0.1.0 (deploy.cmd), play, decide name/package/store items. Read docs/HANDOFF.md.
-**Next action:** user play-test + decisions (docs/HANDOFF.md, docs/STORE.md). Do NOT upload or publish anything without the user.
+**Current step:** PAUSED (2026-12-21). Named Puzzlebury Inn; shareable APKs built (builds/share, signed with secrets/ key); pushed to GitHub saadmans99/puzzlebury-inn (private). User plays for a few days, then decides Play Store vs web.
+**Next action:** wait for the user. Read docs/HANDOFF.md. Never upload/publish without the user. Commits must NOT carry assistant attribution (user rule).
 **In-flight (STARTED, not finished):** none
 
 **UNATTENDED RUN (2026-12-21, finished ~17:35; watchdog disarmed, cron deleted):**
@@ -14,7 +14,7 @@
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
 
 ## Phase 0: Toolchain and "hello phone"
-- [x] 0.1 Create F:\PuzzleProto skeleton, README, PROGRESS, docs/PLAN.md copy, git init  (evidence: folder + `git log`)
+- [x] 0.1 Create F:\PuzzleburyInn skeleton, README, PROGRESS, docs/PLAN.md copy, git init  (evidence: folder + `git log`)
 - [x] 0.2 Record existing environment in docs/ENVIRONMENT.md
 - [x] 0.3 Godot 4.8-stable editor (self-contained, toolchain/godot) + export templates 4.8.stable  (evidence: `godot --version`, editor_data/export_templates/4.8.stable/version.txt)
 - [x] 0.4 JDK 17 in toolchain/jdk17  (evidence: `java -version`) -> 17.0.21.1+2 at toolchain/jdk17/jdk-17.0.21.1+2
@@ -84,3 +84,9 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 8.1 Web export (preset "Web", single-threaded, installable), tested locally in headless Edge via DevTools (web-check.js): runs, daily works, no console errors. Not hosted. docs/WEB.md
 - [x] 9.1 docs/POSTLAUNCH.md (vitals, content updates, releases)
 - [x] FINAL: QA pass (tests 32, bot 514, 160 screenshots, web check), APK 0.1.0; docs/HANDOFF.md; watchdog disarmed; cron deleted
+## After the unattended run (2026-12-21, user back)
+- [x] 0.1.0 installed on the S22 Ultra (debug), ran cleanly
+- [x] Name chosen: Puzzlebury Inn; title, app label, package com.saadmans99.puzzleburyinn, docs, scripts, splash/feature/store art, web build renamed; folder F:\PuzzleburyInn
+- [x] Release key (secrets/, git-ignored) + toolchain/scripts/build-share.ps1: PuzzleburyInn-0.1.0.apk (arm64, 25.9 MB) and -all-phones (50.2 MB), signature verified; installed on the phone
+- [x] QA after rename: tests 32/32, bot 514/514 (bot now ignores the real mouse, waits for transitions)
+- [x] GitHub: private repo saadmans99/puzzlebury-inn; history rewritten before the first push so the user is the only contributor

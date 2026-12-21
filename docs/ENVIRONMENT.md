@@ -9,21 +9,21 @@ Recorded: 2026-12-20
 - adb on PATH: none
 - godot on PATH: none
 
-## Project toolchain (all inside F:\PuzzleProto\toolchain, verified by SHA)
+## Project toolchain (all inside F:\PuzzleburyInn\toolchain, verified by SHA)
 - Godot 4.8-stable (4.8.stable.official.6b1d9928d), self-contained mode (`._sc_`), data in toolchain/godot/editor_data
 - Export templates 4.8.stable in toolchain/godot/editor_data/export_templates/4.8.stable
 - JDK: Temurin 17.0.21.1+2 at toolchain/jdk17/jdk-17.0.21.1+2 (system Java 21 untouched)
 - Android cmdline-tools 17093898 at toolchain/android-sdk/cmdline-tools/latest
 - SDK packages per Godot 4.8 docs: platform-tools, build-tools 36.1.0, platforms android-36, NDK 29.0.14206865, CMake 3.22.1
 
-## Files outside F:\PuzzleProto (unavoidable / standard)
+## Files outside F:\PuzzleburyInn (unavoidable / standard)
 - `C:\Users\pc\.android\` (~260 MB): Google's Android CLI unpacks itself here (`bin\android-cli.exe`, `cli\`). Analytics is opted out (`analytics.settings` hasOptedIn=false). adb also keeps its USB-debugging key pair (`adbkey`) here, the standard location. Safe to delete when the project is finished; it is re-created on demand.
 - Note: `sdkmanager` is deprecated and forwards to the Android CLI (`android sdk install ...`). Do not include `cmdline-tools/latest` in an install run: it tries to overwrite its own running exe and aborts the whole run.
 
 ## Phone deploy (verified 2026-12-21)
 - Device: Samsung S22 Ultra SM-S908U, Adreno 730, screen 1440x3088, game view 1080x2316.
 - Phone settings: Developer options on, USB debugging on, Auto Blocker off, USB mode "Transfer files".
-- Deploy: double-click `F:\PuzzleProto\deploy.cmd` (or run toolchain\scripts\deploy.ps1). ~25 s build+install+launch.
+- Deploy: double-click `F:\PuzzleburyInn\deploy.cmd` (or run toolchain\scripts\deploy.ps1). ~25 s build+install+launch.
 - deploy.ps1 gotchas fixed: adb server must be started detached (else callers hang on inherited handles);
   install uses --no-incremental (incremental leaves a streaming adb helper running).
 
