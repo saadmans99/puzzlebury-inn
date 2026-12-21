@@ -11,3 +11,4 @@
 - 2026-12-21: User: do all remaining phases (4-9) unattended with QA after each; nothing uploaded or published.
 - 2026-12-21: Name: **Puzzlebury Inn**. Package `com.saadmans99.puzzleburyinn`, folder `F:\PuzzleburyInn`, GitHub repo `saadmans99/puzzlebury-inn` (private). The user is the only contributor: commits carry no assistant attribution.
 - 2026-12-21: Sharing route for now: a release APK sent directly to friends (`toolchain/scripts/build-share.ps1`, signing key in `secrets/`). Play Store / web hosting decided later, after a few days of play.
+- 2026-12-21: Repo made public. Code MIT; content (name, characters, art, audio, levels) all rights reserved (LICENSE, LICENSE-CONTENT.md). Phone serial scrubbed from files and history.

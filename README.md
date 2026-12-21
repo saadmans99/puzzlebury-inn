@@ -13,6 +13,10 @@ guessing needed); hints nudge before they reveal. No ads, no accounts, no intern
 
 Status: test version 0.1.0 (sideloaded APK). Not on Google Play yet.
 
+## License
+Source code: MIT (`LICENSE`). Game content (name, characters, art, audio, levels, riddles) is
+all rights reserved (`LICENSE-CONTENT.md`).
+
 ## Layout
 - `game/`       Godot project (scripts, levels, art, audio, tests, offline tools)
 - `docs/`       plan, decisions, QA log, store and web notes, hand-off
