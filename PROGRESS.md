@@ -1,8 +1,15 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** STOPPED after Phase 3 (user instruction). Build installed on S22 Ultra 2026-12-21 and smoke-tested on the phone (menu, room sheets, Lobby tap+drag, Dining drag, daily riddle; no errors). Waiting for user play-test.
-**Next action:** user installs (deploy.cmd), plays all 4 rooms + daily, posts issues/feedback; then apply feedback; Phase 4 (art/sound polish) only when user says go
+**Current step:** Phase 4 started (QA pass 1 done, commit 2f1d2ff).
+**Next action:** 4.1 sound effects
 **In-flight (STARTED, not finished):** none
+
+**UNATTENDED RUN (user, 2026-12-21 ~16:15, user AFK for hours):**
+- Do ALL remaining phases 4-9; after EACH phase run the full QA pass from docs/QA.md (tests, bot, screenshots at 2 phone shapes, hand-play new levels, daily timing). User does the final check.
+- NO Play Store, uploads, hosting or publishing of any kind until the user is back. Phase 7 = local prep only.
+- Shutdown watchdog running (toolchain/scripts/watchdog.ps1, pid in builds/watchdog.pid, log builds/watchdog.log): PC shuts down after 70 min with no project file writes (= stopped by usage limit, reset > 1 h). Disarm with builds/watchdog.disarm when finished.
+- Auto-resume check-in: session cron job eacc2317 (every 20 min, fires only when idle). Delete it when finished.
+- Phone is not connected: build APKs; install only if `adb devices` shows the S22 Ultra.
 
 Convention: `STARTED: <step>` is written before long steps (downloads/installs/exports); `[x]` only after the evidence check passes.
 
@@ -52,8 +59,28 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] 3.5 Daily puzzle: date-seeded, random room, generated on device; streak count  (rooms rotate by day; streak; tests)
 - [x] 3.6 Settings: haptics on/off, reset progress, about/credits (OFL fonts, Godot MIT)  (vibration on/off, two-tap reset, about)
 - [~] 3.7 Shots, tests, APK; GATE: user plays an early-game run  (tests 23/23, desktop shots of every screen; APK built 2026-12-21; GATE pending user play)
-## Phase 4: Art, animation, sound polish  [not started]
-## Phase 5: Content and balance  [not started]
-## Phase 6: Hardening and compatibility (emulator matrix)  [not started]
-## Phase 7: Play Store prep and closed test (naming decided before this)  [not started]
-## Phase 8/9: Optional iOS web app; post-launch  [not started]
+- [x] QA pass 1 (docs/QA.md): bot 269 checks, hand-played all 40 levels, 9 fixes  (commit 2f1d2ff)
+## Phase 4: Art, animation, sound polish  (started 2026-12-21, unattended run)
+- [ ] 4.1 Sound effects: synthesized offline (tools/gen_sfx.gd -> game/audio/*.wav, no licensing), Sfx autoload, hooked into every screen
+- [ ] 4.2 Music: short gentle loop synthesized offline; settings Sound/Music on/off (saved)
+- [ ] 4.3 App icon (launcher + adaptive) and boot splash in the game's style (no Godot logo)
+- [ ] 4.4 Animation polish: button press feedback, guest idle fidgets (cheap: low_processor_mode), win sparkle, Lobby props per incident (mustache portrait...), Safe notepad label
+- [ ] 4.5 QA pass 2 + APK
+## Phase 5: Content and balance
+- [ ] 5.1 Dining Room to ~24 levels (plant wishes, smooth climb, compact cards on short screens)
+- [ ] 5.2 Lobby to ~16, Safe to ~16, Library to ~24 (more original riddles)
+- [ ] 5.3 Floor gates / menu for the bigger packs; difficulty ramp tests
+- [ ] 5.4 QA pass 3 (hand-solve the new hardest levels) + APK
+## Phase 6: Hardening and compatibility
+- [ ] 6.1 App lifecycle (pause/resume/quit save), save corruption recovery, back button everywhere
+- [ ] 6.2 Performance: redraw/battery check (low_processor_mode), memory, APK size, release export
+- [ ] 6.3 Compatibility matrix: emulator if virtualization allows, else desktop resolutions (small/large/tablet)
+- [ ] 6.4 Accessibility: touch target sizes, colorblind-safe states, text sizes
+- [ ] 6.5 QA pass 4 + APK
+## Phase 7: Store prep (LOCAL ONLY: no Play Console, no upload; naming decided by user later)
+- [ ] 7.1 docs/STORE.md: listing text draft, name ideas, content-rating + data-safety answers, privacy policy draft
+- [ ] 7.2 Store screenshots + feature graphic rendered locally
+## Phase 8/9: Web build (local only, not hosted); post-launch plan
+- [ ] 8.1 Web export, tested locally in Chrome (no hosting)
+- [ ] 9.1 docs/POSTLAUNCH.md
+- [ ] FINAL: full QA pass, APK, report; disarm watchdog; delete cron eacc2317
