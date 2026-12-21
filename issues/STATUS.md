@@ -8,3 +8,4 @@ Drop new screenshots in this folder (or run pull-issues.cmd). Fixed ones move to
 | (found in on-phone test, 2026-12-21) | Dining Room: the level tip covered the first wish card until the first move | Fixed: messages go on the wall between wishes and windows |
 | (found in on-phone test, 2026-12-21) | Lobby: "?" badges under suspects tiny on the phone | Fixed: bigger badges |
 | (found in on-phone test, 2026-12-21) | Lobby: magnifier covered the accused's face | Fixed: hovers above their head |
+| (reported 2026-12-22) | Dining Room: wishes below the fold only reachable by tapping the cut-off card (jumps); no smooth scroll | Fixed in 0.1.1: drag/flick scrolling on all card lists, menu and sheets; tapped cards glide into view |

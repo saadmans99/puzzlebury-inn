@@ -11,7 +11,7 @@ puzzle, 80 levels plus a new daily puzzle every day:
 Every level is generated offline and checked by a logic solver (unique or few answers, no
 guessing needed); hints nudge before they reveal. No ads, no accounts, no internet.
 
-Status: test version 0.1.0 (sideloaded APK). Not on Google Play yet.
+Status: test version 0.1.1 (sideloaded APK). Not on Google Play yet.
 
 ## License
 Source code: MIT (`LICENSE`). Game content (name, characters, art, audio, levels, riddles) is

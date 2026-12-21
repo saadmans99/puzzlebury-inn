@@ -93,4 +93,24 @@ func _build_theme() -> Theme:
 	panel.shadow_size = 6
 	panel.shadow_offset = Vector2(0, 6)
 	t.set_stylebox("panel", "PanelContainer", panel)
+
+	# Lists that scroll: a slim rounded grip, and a soft shade at an edge with more beyond it.
+	var track := StyleBoxEmpty.new()
+	track.content_margin_left = 6
+	track.content_margin_right = 6
+	t.set_stylebox("scroll", "VScrollBar", track)
+	t.set_stylebox("scroll_focus", "VScrollBar", track)
+	t.set_stylebox("grabber", "VScrollBar", rounded_box(Color(Palette.INK, 0.22), 6))
+	t.set_stylebox("grabber_highlight", "VScrollBar", rounded_box(Color(Palette.INK, 0.34), 6))
+	t.set_stylebox("grabber_pressed", "VScrollBar", rounded_box(Color(Palette.INK, 0.34), 6))
+	var shade := Gradient.new()
+	shade.set_color(0, Color(Palette.INK, 0.0))
+	shade.set_color(1, Color(Palette.INK, 0.16))
+	var hint := GradientTexture2D.new()
+	hint.gradient = shade
+	hint.width = 4
+	hint.height = 44
+	hint.fill_from = Vector2(0, 0)
+	hint.fill_to = Vector2(0, 1)
+	t.set_icon("scroll_hint_vertical", "ScrollContainer", hint)
 	return t

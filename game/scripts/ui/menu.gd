@@ -59,18 +59,29 @@ class InnView:
 	signal room_tapped(type: String)
 	const ROOM_COLORS := {"seating": Color("#f4e6d4"), "fibbing": Color("#efe2f0"), "lock": Color("#dfe9da"), "library": Color("#f1e4d0")}
 	var _rooms := {}       # type -> Rect2
+	var scroll: DragScroll # the menu list: a drag over the inn scrolls it, it doesn't open a room
+	var _pressed_room := ""
 
 	func _ready() -> void:
 		custom_minimum_size = Vector2(0, 980)
+		mouse_filter = Control.MOUSE_FILTER_PASS
 
+	## A room opens when the finger lifts on the room it went down on, without scrolling.
 	func _gui_input(e: InputEvent) -> void:
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-			for type in _rooms:
-				if (_rooms[type] as Rect2).has_point(e.position):
-					Sfx.play("tap")
-					room_tapped.emit(type)
-					accept_event()
-					return
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			var type := _room_at(e.position)
+			if e.pressed:
+				_pressed_room = type
+			elif type != "" and type == _pressed_room and not (scroll and scroll.dragged):
+				_pressed_room = ""
+				Sfx.play("tap")
+				room_tapped.emit(type)
+
+	func _room_at(p: Vector2) -> String:
+		for type in _rooms:
+			if (_rooms[type] as Rect2).has_point(p):
+				return type
+		return ""
 
 	func _draw() -> void:
 		var w := size.x
@@ -158,9 +169,9 @@ var _sheet: Control
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
-	var scroll := ScrollContainer.new()
+	# Fits a 16:9 phone; shorter screens scroll.
+	var scroll := DragScroll.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 0)
@@ -194,6 +205,7 @@ func _ready() -> void:
 	root.add_child(gap)
 
 	var inn := InnView.new()
+	inn.scroll = scroll
 	inn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	inn.room_tapped.connect(_open_room)
 	inn.resized.connect(inn.queue_redraw)
@@ -224,6 +236,9 @@ func _ready() -> void:
 		_parade.append(a)
 	parade_space.resized.connect(_layout_parade)
 	_layout_parade.call_deferred()
+	# The wall/floor behind the parade is drawn here, so it follows the list when it scrolls.
+	scroll.get_v_scroll_bar().value_changed.connect(func(_v): _layout_parade())
+	scroll.track_buttons.call_deferred()
 	var timer := Timer.new()
 	timer.wait_time = 3.0   # each hop draws frames; idle menus should mostly sleep (battery)
 	timer.autostart = true
@@ -290,15 +305,28 @@ func _panel(dim: Control) -> VBoxContainer:
 	dim.add_child(center)
 	var panel := PanelContainer.new()
 	var sb := UiTheme.rounded_box(Palette.CARD, 48, 4, Palette.CARD_EDGE)
-	sb.content_margin_left = 40
-	sb.content_margin_right = 40
+	sb.content_margin_left = 30
+	sb.content_margin_right = 30
 	sb.content_margin_top = 30
-	sb.content_margin_bottom = 40
+	sb.content_margin_bottom = 28
 	panel.add_theme_stylebox_override("panel", sb)
 	center.add_child(panel)
+	# A sheet taller than the screen (short phones, big rooms) scrolls instead of spilling off.
+	var scroll := DragScroll.new()
+	panel.add_child(scroll)
+	var pad := MarginContainer.new()   # the list clips: keep button shadows inside it
+	for side in ["left", "right"]:
+		pad.add_theme_constant_override("margin_" + side, 10)
+	pad.add_theme_constant_override("margin_bottom", 12)
+	scroll.add_child(pad)
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 22)
-	panel.add_child(box)
+	pad.add_child(box)
+	pad.minimum_size_changed.connect(func():
+		# Room above and below for the camera hole / gesture bar (and the panel's own margins).
+		var m := pad.get_combined_minimum_size()
+		scroll.custom_minimum_size = Vector2(m.x, minf(m.y, get_viewport_rect().size.y - 360.0)))
+	scroll.track_buttons.call_deferred()
 	return box
 
 

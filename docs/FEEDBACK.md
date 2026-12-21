@@ -31,3 +31,20 @@
 - Phase 3: Library (number/shape patterns + riddles: 12 levels), inn map menu (ground floor: Lobby, Dining Room;
   first floor: Library, Safe - opens at 12 stars), daily puzzle (rotates rooms, streak), settings (vibration, reset).
 - Win screen fix from issues/ (guests drew over the panel).
+
+## Play-test round 2 (0.1.0, played 2026-12-22)
+1. Levels with many wishes: the list doesn't fit, and the only way to see the hidden wishes was to
+   tap the half-visible card at the bottom, which jumped the list there. Not smooth. Wants real
+   scrolling wherever it is needed.
+
+### Round 2 changes made (0.1.1, 2026-12-22)
+- Cause: each wish card kept the touch to itself, so the list never saw a drag (Godot's own touch
+  scrolling only works when the touch reaches the list).
+- New `DragScroll` list (scripts/ui/drag_scroll.gd): drag anywhere on it (cards, buttons, gaps) and it
+  follows the finger 1:1, glides after a flick and stops on a touch. A touch only counts as a tap if
+  the finger didn't move the list, so scrolling never flashes a card or opens a level by accident.
+- Tapping a cut-off card glides it into view instead of jumping. A soft shade at the top/bottom edge
+  and a slim grip on the right show there is more to see.
+- Same list on every puzzle screen (only the Dining Room overflows today: levels 12, 13, 17-21, 23,
+  24 on the S22; 9 and 11-24 on a 16:9 phone), the main menu (scrolls on short screens) and the
+  level/settings sheets (scroll if taller than the screen).

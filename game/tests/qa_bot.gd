@@ -95,6 +95,30 @@ func drag(a: Vector2, b: Vector2, steps := 8) -> void:
 	await frames(2)
 
 
+## A slow drag that rests before the finger lifts (no flick, so no glide).
+func slow_drag(a: Vector2, b: Vector2, steps := 15) -> void:
+	_mouse(a, true)
+	await frames(1)
+	for i in range(1, steps + 1):
+		_move(a.lerp(b, float(i) / steps))
+		await frames(1)
+	await wait(0.2)
+	_mouse(b, false)
+	await frames(2)
+
+
+## Finger goes down, slides away and comes back, then lifts where it started.
+func wiggle(a: Vector2, d: Vector2) -> void:
+	_mouse(a, true)
+	await frames(1)
+	for f in [0.33, 0.66, 1.0, 0.66, 0.33, 0.0]:
+		_move(a + d * f)
+		await frames(1)
+	await wait(0.1)
+	_mouse(a, false)
+	await frames(2)
+
+
 func find_all(root: Node, pred: Callable) -> Array:
 	var out := []
 	for c in root.get_children():
@@ -192,6 +216,22 @@ func test_menu() -> void:
 	Game._notification(NOTIFICATION_WM_GO_BACK_REQUEST)
 	await frames(3)
 	check(scene()._sheet == null or not is_instance_valid(scene()._sheet), "back button closes the level sheet")
+	# A finger that slides (to scroll) is not a tap: no room opens, no level starts.
+	var inn := inn_view()
+	var room_c: Vector2 = inn.get_global_rect().position + (inn._rooms["seating"] as Rect2).get_center()
+	await wiggle(room_c, Vector2(0, 80))
+	check(scene()._sheet == null, "sliding a finger over a room doesn't open it")
+	await tap_room("seating")
+	var tile0: Button = level_tiles()[0]
+	await wiggle(tile0.get_global_rect().get_center(), Vector2(0, 80))
+	await wait(0.3)
+	check(scene().scene_file_path == Game.MENU_SCENE and scene()._sheet != null, "sliding a finger on a level tile doesn't start the level")
+	check(is_equal_approx(tile0.scale.x, 1.0), "the slid-on tile springs back to full size")
+	await tap_node(tile0)
+	await settle()
+	check(scene().scene_file_path == Game.ROOMS["seating"]["scene"], "a plain tap on the same tile still opens the level")
+	await tap_node(scene().top_bar.get_child(0))
+	await settle()
 	await tap_room("seating")
 	await tap_node(level_tiles()[0])
 	await settle()
@@ -322,6 +362,8 @@ func play_room_seating() -> void:
 				check(Game.current == 8 and s.pos.count(-1) == s.pos.size(), "s09: reopening starts fresh")
 			11:
 				await shot("s12_start")
+			22:
+				await test_card_scroll(s, label)   # the longest wish list (tools/list_room.gd)
 		await finish_seating(s)
 		await win_wait(s, label)
 		check(Game.stars("seating", i) == want_stars, "%s: %d stars saved (got %d)" % [label, want_stars, Game.stars("seating", i)])
@@ -329,6 +371,71 @@ func play_room_seating() -> void:
 			await goto_next_level()
 		else:
 			check(find_button("Next") == null, "s12: last level has no Next button")
+
+
+## A long wish list scrolls with the finger, starting on a card or not; a drag is not a tap;
+## a flick glides on; tapping a cut-off card glides it into view (no jump).
+func test_card_scroll(s: Node, label: String) -> void:
+	var sc: DragScroll = s.cards_scroll
+	var room: float = sc.get_v_scroll_bar().max_value - sc.get_v_scroll_bar().page
+	check(room > 120, "%s: the wish list is longer than its space (%d px more)" % [label, room])
+	var r := sc.get_global_rect()
+	var flashed := func() -> int:
+		var n := 0
+		for k in s.card_style:
+			n += int((s.card_style[k] as StyleBoxFlat).border_width_top > 3)
+		return n
+	await shot(label + "_list_top")
+
+	# Slow drag up, starting on a card: the list follows the finger and stops when it stops.
+	var a := Vector2(r.get_center().x, r.end.y - 60)
+	var dist := minf(260.0, r.size.y - 120)
+	await slow_drag(a, a - Vector2(0, dist))
+	var want := minf(room, dist - DragScroll.SLOP)
+	check(absf(sc.scroll_vertical - want) < 30, "%s: dragging a card scrolls the list with the finger (%d, want ~%d)" % [label, sc.scroll_vertical, want])
+	await wait(0.4)
+	check(absf(sc.scroll_vertical - want) < 30, "%s: a slow drag doesn't glide on" % label)
+	check(flashed.call() == 0 and s.pos.count(-1) == s.pos.size(), "%s: a drag is not a tap (no card flashes, nobody moves)" % label)
+	await shot(label + "_list_dragged")
+
+	# Flick down: the list keeps gliding after the finger lifts, then stops.
+	var at := sc.scroll_vertical
+	await drag(a - Vector2(0, dist), a - Vector2(0, dist - 120), 4)
+	var lifted := sc.scroll_vertical
+	await wait(0.8)
+	check(lifted < at and sc.scroll_vertical < lifted - 20, "%s: a flick glides on (%d -> %d -> %d)" % [label, at, lifted, sc.scroll_vertical])
+	var settled := sc.scroll_vertical
+	await wait(0.3)
+	check(sc.scroll_vertical == settled, "%s: the glide comes to a stop" % label)
+	await slow_drag(a - Vector2(0, dist), a)   # back to the top
+	await wait(0.2)
+
+	# Tap a card that is cut off at the bottom: it glides fully into view and flashes.
+	var cut = null
+	var cut_y := INF
+	for k in s.card_of:
+		var cr: Rect2 = (s.card_of[k] as Control).get_global_rect()
+		if cr.end.y > r.end.y + 4 and cr.position.y < cut_y:
+			cut = k
+			cut_y = cr.position.y
+	check(cut != null, "%s: a wish card is cut off at the bottom" % label)
+	if cut == null:
+		return
+	sc.scroll_vertical = clampi(sc.scroll_vertical + int(cut_y - (r.end.y - 50)), 0, int(room))   # 50 px of it showing
+	await frames(2)
+	var card: Control = s.card_of[cut]
+	var before := sc.scroll_vertical
+	await tap(Vector2(card.get_global_rect().get_center().x, card.get_global_rect().position.y + 20))
+	await frames(3)
+	var mid := sc.scroll_vertical
+	await wait(0.6)
+	var cr2 := card.get_global_rect()
+	check(cr2.end.y <= r.end.y + 1 and cr2.position.y >= r.position.y - 1, "%s: a tapped cut-off card comes fully into view" % label)
+	check(mid > before and mid < sc.scroll_vertical, "%s: it glides there, no jump (%d -> %d -> %d)" % [label, before, mid, sc.scroll_vertical])
+	check(flashed.call() == 1, "%s: the tapped card flashes" % label)
+	await shot(label + "_list_tapped")
+	await slow_drag(a - Vector2(0, dist), a)
+	await wait(1.6)   # flash over
 
 
 func test_floor_unlock() -> void:

@@ -99,3 +99,20 @@ Noted, not changed (for content/polish phases):
 - Web build: runs in headless Edge (~2 s to start), daily puzzle opens, no console errors.
 - APK 0.1.0 (versionCode 2), 54.2 MB debug. Phone not connected: not installed.
 - Issues folder: nothing new from the user.
+
+## Pass after play-test round 2 (2026-12-22, 0.1.1)
+
+- Scrolling lists (docs/FEEDBACK.md round 2). `tools/list_room.gd` measures how much of each level's
+  card list is out of sight: only Dining Room levels overflow (worst: level 23, 336 px hidden at
+  the S22 shape, 732 px at 16:9).
+- Bot: 10 new checks. On Dining Room 23: a slow drag that starts on a card moves the list with the
+  finger and doesn't glide; a drag is never a tap (no card flash, no guest moves); a flick glides
+  on and stops; a tapped cut-off card glides fully into view (no jump) and flashes. On the menu:
+  sliding a finger over a room or a level tile opens nothing, the tile springs back, a plain tap
+  still opens the level.
+- Unit tests 32/32. Bot 524/524 at 720x1544 (S22 shape) and at 720x1280 (16:9). Menu, level and
+  settings sheets checked by screenshot (also at a tablet shape: they fit; the list clips, so the
+  sheet got inner padding for button shadows).
+- Web build re-exported (local only, not hosted): runs in headless Edge, no console errors.
+- 0.1.1 share APKs (release key, same certificate) installed on the S22 as an update; the phone is
+  PIN-locked, so the feel on the real screen is for the user to check.

@@ -1,6 +1,6 @@
 # PROGRESS (single source of truth; update right after each step)
 
-**Current step:** PAUSED (2026-12-21). Named Puzzlebury Inn; shareable APKs built (builds/share, signed with secrets/ key); pushed to GitHub saadmans99/puzzlebury-inn (private). User plays for a few days, then decides Play Store vs web.
+**Current step:** PAUSED (2026-12-22). 0.1.1 (smooth scrolling lists) built, installed on the S22 as an update, pushed to GitHub saadmans99/puzzlebury-inn (public). User plays for a few days, then decides Play Store vs web.
 **Next action:** wait for the user. Read docs/HANDOFF.md. Never upload/publish without the user. Commits must NOT carry assistant attribution (user rule).
 **In-flight (STARTED, not finished):** none
 
@@ -90,3 +90,8 @@ Convention: `STARTED: <step>` is written before long steps (downloads/installs/e
 - [x] Release key (secrets/, git-ignored) + toolchain/scripts/build-share.ps1: PuzzleburyInn-0.1.0.apk (arm64, 25.9 MB) and -all-phones (50.2 MB), signature verified; installed on the phone
 - [x] QA after rename: tests 32/32, bot 514/514 (bot now ignores the real mouse, waits for transitions)
 - [x] GitHub: private repo saadmans99/puzzlebury-inn; history rewritten before the first push so the user is the only contributor
+- [x] Repo made public: phone serial scrubbed from history, MIT for code (LICENSE), content all rights reserved (LICENSE-CONTENT.md)
+## Play-test round 2 (2026-12-22)
+- [x] Long wish lists: drag-to-scroll anywhere on the list (cards included), flick glide, tap = no movement, tapped card glides into view; menu + level sheets scroll the same way (ui/drag_scroll.gd)  (docs/FEEDBACK.md round 2)
+- [x] QA: tests 32/32, bot 524/524 at 720x1544 and 720x1280 (10 new scroll/tap checks); tools/list_room.gd: only Dining Room lists overflow; web build re-exported + checked (local only)
+- [x] 0.1.1 (versionCode 3): share APKs rebuilt with the release key (0.1.0 ones in builds/share/old); installed on the S22 over 0.1.0 (progress kept). On-phone feel check: user (phone PIN-locked)

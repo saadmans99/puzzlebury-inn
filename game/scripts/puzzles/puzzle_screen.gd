@@ -16,7 +16,7 @@ var solved := false
 var top_bar: HBoxContainer
 var title_label: Label
 var hint_btn: IconButton
-var cards_scroll: ScrollContainer
+var cards_scroll: DragScroll
 var cards_box: VBoxContainer
 var toast: PanelContainer
 var toast_label: Label
@@ -34,8 +34,7 @@ func _ready() -> void:
 	_setup()
 	_build_board()
 	_build_top_bar()
-	cards_scroll = ScrollContainer.new()
-	cards_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	cards_scroll = DragScroll.new()
 	add_child(cards_scroll)
 	cards_box = VBoxContainer.new()
 	cards_box.add_theme_constant_override("separation", 10)
@@ -240,8 +239,11 @@ func make_card(key, guest_id := "", face := 76.0, parent: Control = null) -> VBo
 	sb.content_margin_top = 6
 	sb.content_margin_bottom = 8
 	card.add_theme_stylebox_override("panel", sb)
+	# Touches pass on to the list, so a drag that starts on a card scrolls it. A tap counts
+	# when the finger lifts without having moved the list.
+	card.mouse_filter = Control.MOUSE_FILTER_PASS
 	card.gui_input.connect(func(e: InputEvent):
-		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+		if e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT and not cards_scroll.dragged:
 			_on_card_tapped(key))
 	card_of[key] = card
 	card_style[key] = sb
@@ -352,7 +354,7 @@ func flash_card(key) -> void:
 	sb.border_color = Palette.ACCENT
 	sb.set_border_width_all(6)
 	card.queue_redraw()
-	cards_scroll.ensure_control_visible(card)
+	cards_scroll.reveal(card)
 	get_tree().create_timer(1.6).timeout.connect(func():
 		sb.border_color = Palette.CARD_EDGE
 		sb.set_border_width_all(3)
